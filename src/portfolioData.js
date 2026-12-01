@@ -25,8 +25,8 @@ export const portfolio = {
     title: { ko: "측정으로 고르고 검증해\n출시까지 마치는 신입 개발자", en: "I make evidence-based decisions\nand test before release" },
     summary: { ko: "DB 조회 개선, 2억 4천만 건 데이터 검증, 앱 정식 출시를 해냈습니다. AI 코딩 도구를 활용하되 요구사항과 검증 기준을 정하고 테스트로 반영 여부를 판단합니다.", en: "I improved DB queries, verified 240M records, and shipped an app to production. I use AI coding tools, but I set requirements and validation criteria and let tests decide what is adopted." },
     openSource: {
-      ko: "CLI 인증에 환경변수로 지정한 서버 주소를 쓰도록 고친 logfire PR #2260은 테스트와 문서를 포함해 2026년 10월에 병합됐습니다.",
-      en: "My logfire PR #2260 merged in October 2026 with a change to use the server URL from an environment variable for CLI authentication, plus tests and docs.",
+      ko: "로그와 실행 흐름을 확인하는 오픈소스 도구 logfire에서 CLI 인증에 환경변수로 지정한 서버 주소를 쓰도록 고친 PR #2260이 테스트와 문서를 포함해 2026년 10월에 병합됐습니다.",
+      en: "My PR #2260 to the open-source logging and execution-tracing tool logfire merged in October 2026, updating CLI authentication to use the server URL from an environment variable, plus tests and docs.",
     },
     profileRole: { ko: "신입 개발자", en: "Junior Software Developer" },
     photoAlt: { ko: "조지관 프로필 사진", en: "Portrait of Jigwan Joe" },
@@ -181,7 +181,7 @@ export const portfolio = {
           "en": "2024 course project / personal rebuild in Oct 2026"
         },
         "lead": {
-          "ko": "웹 주문 흐름을 재구축하면서 Oracle 생성 주문 60만 건에서 실행계획으로 인덱스 사용 여부를 확인하고 DB 블록 읽기 수를 비교해 후보를 골랐습니다. 선정한 인덱스로 상세 조회의 DB 블록 읽기가 6,285에서 14로 줄었습니다.",
+          "ko": "웹 주문 흐름을 재구축하면서 Oracle 생성 주문 60만 건에서 실행계획으로 인덱스 사용 여부를 확인하고 DB 블록 읽기 수를 비교해 인덱스를 선정했습니다. 선정한 인덱스로 상세 조회의 DB 블록 읽기가 6,285에서 14로 줄었습니다.",
           "en": "In the order-flow rebuild, I checked execution plans to see which indexes Oracle used and compared DB block reads on 600,000 generated orders to select the indexes. The selected index reduced order-detail DB block reads from 6,285 to 14."
         },
         "tech": [
@@ -443,7 +443,7 @@ export const portfolio = {
       {
         anchor: "project-traceverity", title: "TraceVerity", titleLines: ["TraceVerity"], subtitle: { ko: "업무 이벤트 로그에서 처리 시간과 재작업을 조회하는 분석 도구", en: "Analyze processing times and rework in business event logs" }, type: [{ ko: "개인", en: "Personal" }, { ko: "프로세스 분석", en: "Process Intelligence" }], period: { ko: "2026.09~2026.10", en: "2026.09 — 2026.10" },
         role: { ko: "계산 기준과 AI 조회 권한을 정하고 도구 안내와 성능 수정안은 검증 결과를 비교해 반영했습니다.", en: "I set calculation rules and AI access limits, then applied tool guidance and performance changes after comparing test results." }, visibleResultIndexes: [1, 2],
-        lead: { ko: "업무 로그의 지표를 한 곳에서 계산하고 웹과 AI가 같은 결과만 쓰도록 정했습니다. AI 도구 안내는 고정 질문으로 비교해 반영했고 성능 수정은 병목을 측정한 뒤 적용했습니다.", en: "I chose one shared calculation path for business-log metrics so the web and AI use the same results. I compared AI tool guidance on fixed questions before applying it, and measured the bottleneck before applying the performance changes." },
+        lead: { ko: "업무 로그의 지표를 한 곳에서 계산하고 웹과 AI가 같은 결과만 쓰도록 정했습니다. AI 도구 안내는 고정 질문으로 비교해 반영했고 성능 수정은 측정 결과로 병목을 확인한 뒤 적용했습니다.", en: "I chose one shared calculation path for business-log metrics so the web and AI use the same results. I compared AI tool guidance on fixed questions before applying it, and confirmed the bottleneck from measurements before applying the performance changes." },
         tech: ["Python", "DuckDB", "FastAPI", "React", "Power BI", "MCP", "PM4Py"],
         details: [
           { label: { ko: "계산 경로 통일", en: "One calculation path" }, copy: { ko: "계산이 갈라지지 않도록 Python과 DuckDB로 만든 공통 계산 엔진에서 지표를 만들고 웹과 AI가 읽게 했습니다. 업무 로그 분석 라이브러리 PM4Py로 실제 로그 2종의 처리 경로, 단계 간 이동, 소요 시간과 재작업을 독립 계산해 정의를 맞춘 뒤 대조했습니다.", en: "To prevent divergent calculations, I required the web and AI to read metrics from a shared Python/DuckDB calculation engine. PM4Py, a business-event-log analysis library, independently recalculated paths, transitions, durations, and rework on two real logs for comparison after aligning definitions." } },
