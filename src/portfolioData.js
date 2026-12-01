@@ -24,6 +24,10 @@ export const portfolio = {
     eyebrow: ["BACKEND", "DATA", "AI SERVICES", "VERIFIED BY TESTS"],
     title: { ko: "측정으로 고르고 검증해\n출시까지 마치는 신입 개발자", en: "I make evidence-based decisions\nand test before release" },
     summary: { ko: "DB 조회 개선, 2억 4천만 건 데이터 검증, 앱 정식 출시를 해냈습니다. AI 코딩 도구를 활용하되 요구사항과 검증 기준을 정하고 테스트로 반영 여부를 판단합니다.", en: "I improved DB queries, verified 240M records, and shipped an app to production. I use AI coding tools, but I set requirements and validation criteria and let tests decide what is adopted." },
+    openSource: {
+      ko: "CLI 인증에 환경변수로 지정한 서버 주소를 쓰도록 고친 logfire PR #2260은 테스트와 문서를 포함해 2026년 10월에 병합됐습니다.",
+      en: "My logfire PR #2260 merged in October 2026 with a change to use the server URL from an environment variable for CLI authentication, plus tests and docs.",
+    },
     profileRole: { ko: "신입 개발자", en: "Junior Software Developer" },
     photoAlt: { ko: "조지관 프로필 사진", en: "Portrait of Jigwan Joe" },
     quickFacts: [
@@ -75,10 +79,10 @@ export const portfolio = {
         "value": { "ko": "AI 기능은 시험으로 확인한 뒤 반영합니다", "en": "I ship AI features only after testing them" },
         "label": {
           "ko": "지원 정책 검색 서비스 혜택나침반은 출처별 시험 질문으로, 업무 이벤트 로그 분석 도구 TraceVerity의 AI 답변은 고정 질문으로 평가해 결과가 나아진 개선안만 반영했습니다.",
-          "en": "I evaluated the policy search service BenefitCompass and the AI in the business event-log analysis tool TraceVerity on fixed test questions and adopted only changes that improved results."
+          "en": "I evaluated the policy search service BenefitCompass and the AI in the business event-log analysis tool TraceVerity on fixed test questions and applied only changes that improved results."
         },
         "stats": [
-          { "ko": "혜택나침반: 출처별 고정 질문으로 검색 후보를 비교해 두 출처 모두 나아진 보정 채택", "en": "BenefitCompass: compared search candidates on fixed questions for each source; adopted the boost that improved both" },
+          { "ko": "혜택나침반: 출처별 고정 질문으로 후보를 비교해 두 출처에서 개선을 확인한 키워드 보정을 반영했습니다.", "en": "BenefitCompass: I compared candidates on fixed questions for each source and applied keyword boosting after it improved results on both." },
           { "ko": "TraceVerity: 도구 안내 수정 후 두 연결 방식 모두 수치와 근거 기록 번호가 맞는 답이 증가", "en": "TraceVerity: revised tool guidance increased answers with correct values and evidence IDs on both connection methods" }
         ],
         "projects": [
@@ -119,7 +123,7 @@ export const portfolio = {
       },
       {
         title: { ko: "AI 개선안은 평가로 고릅니다", en: "Evaluate AI changes before adoption" },
-        copy: { ko: "지원 정책 검색 서비스 혜택나침반은 출처별 고정 질문으로 후보를 비교했습니다. 업무 이벤트 로그 분석 도구 TraceVerity의 AI는 고정 12문항을 연결 방식별로 3회씩 평가해, 수치와 근거 기록 번호가 맞는 답이 늘어난 안내문을 채택했습니다.", en: "I compared candidates for the policy search service BenefitCompass using fixed questions for each source. For the AI in the business event-log analysis tool TraceVerity, I evaluated 12 fixed questions three times per connection method and adopted guidance that improved answers with correct values and evidence IDs." },
+        copy: { ko: "지원 정책 검색 서비스 혜택나침반은 출처별 고정 질문으로 후보를 비교했습니다. 업무 이벤트 로그 분석 도구 TraceVerity에서는 연결 방식별로 고정 12문항을 3회씩 평가해 안내문을 비교하고, 수치와 근거 기록 번호가 맞는 답이 더 많았던 안내문을 반영했습니다.", en: "I compared candidates for the policy search service BenefitCompass using fixed questions for each source. For the AI in the business event-log analysis tool TraceVerity, I compared tool guidance using 12 fixed questions repeated three times per connection method and applied the version that yielded more answers with correct values and evidence IDs." },
         targets: ["project-benefit-compass", "project-traceverity"]
       },
       {
@@ -156,7 +160,7 @@ export const portfolio = {
       {
         "anchor": "project-build-health",
         "architectureInDetails": false,
-        "role": { "ko": "어떤 조회를 어떤 기준으로 측정할지 먼저 정하고 결과를 해석해 추가할 인덱스를 직접 골랐습니다.", "en": "I first decided which queries to measure and by what criteria, then interpreted the results and chose the indexes to add." },
+        "role": { "ko": "비교에 들어가기 전에 측정할 쿼리와 데이터 분포, 반복 조건을 정했습니다.", "en": "Before comparing indexes, I defined the queries, data distribution, and repeat conditions." },
         "title": "Build Your Health",
         "subtitle": {
           "ko": "웹 주문 시스템 재구축과 SQL 인덱스 검증",
@@ -177,8 +181,8 @@ export const portfolio = {
           "en": "2024 course project / personal rebuild in Oct 2026"
         },
         "lead": {
-          "ko": "웹 주문 흐름을 재구축하고 Oracle 생성 주문 60만 건에서 인덱스 후보를 비교해 골랐습니다. 선정한 인덱스로 상세 조회의 DB 블록 읽기가 6,285에서 14로 줄었습니다.",
-          "en": "I rebuilt the order flows and selected indexes by comparing candidates on 600,000 generated Oracle orders. The selected index reduced order-detail DB block reads from 6,285 to 14."
+          "ko": "웹 주문 흐름을 재구축하면서 Oracle 생성 주문 60만 건에서 실행계획으로 인덱스 사용 여부를 확인하고 DB 블록 읽기 수를 비교해 후보를 골랐습니다. 선정한 인덱스로 상세 조회의 DB 블록 읽기가 6,285에서 14로 줄었습니다.",
+          "en": "In the order-flow rebuild, I checked execution plans to see which indexes Oracle used and compared DB block reads on 600,000 generated orders to select the indexes. The selected index reduced order-detail DB block reads from 6,285 to 14."
         },
         "tech": [
           "Java 17",
@@ -203,12 +207,12 @@ export const portfolio = {
           },
           {
             "value": {
-              "ko": "인덱스 2개 채택",
+              "ko": "인덱스 2개 선정",
               "en": "2 indexes selected"
             },
             "label": {
-              "ko": "두 조회를 함께 고려한 선정",
-              "en": "Selected for both query needs"
+              "ko": "회원별 두 조회를 함께 고려",
+              "en": "Accounts for both per-user queries"
             }
           },
           {
@@ -235,7 +239,7 @@ export const portfolio = {
           },
           {
             "label": {
-              "ko": "채택 근거",
+              "ko": "선정 근거",
               "en": "Selection evidence"
             },
             "copy": {
@@ -384,7 +388,7 @@ export const portfolio = {
                 "en": "2"
               },
               "label": {
-                "ko": "채택 인덱스",
+                "ko": "선정한 인덱스",
                 "en": "Selected indexes"
               }
             },
@@ -397,21 +401,21 @@ export const portfolio = {
             }
           ],
           "caption": {
-            "ko": "측정 설계, 검증, 실행계획 해석과 인덱스 채택 결정을 맡았습니다.",
-            "en": "My contribution is measurement design, validation, execution-plan interpretation, and index selection."
+            "ko": "주문 상세에는 외래 키 인덱스를, 회원별 두 조회에는 복합 인덱스를 선정했습니다.",
+            "en": "I selected a foreign-key index for order details and a composite index for both per-user queries."
           }
         }
       },
       {
         anchor: "project-seoul-bike", title: "서울 공공자전거 데이터 파이프라인", titleLines: [{ ko: "서울 공공자전거", en: "Seoul Public Bike" }, { ko: "데이터 파이프라인", en: "Data Pipeline" }], type: [{ ko: "개인", en: "Personal" }, { ko: "데이터 품질 / 파이프라인", en: "Data quality / pipeline" }], period: { ko: "2026.09~2026.10", en: "2026.09 — 2026.10" },
-        role: { ko: "처리 규칙과 검증 기준을 정하고, 바뀌거나 실패한 달만 다시 처리하며 기존 정상 결과를 보존하는지 검증했습니다.", en: "I set the processing rules and validation criteria, and verified that only changed or failed months are reprocessed while earlier valid results are preserved." }, visibleResultIndexes: [0, 2],
+        role: { ko: "원천 파일의 변경을 추적하는 방법과 품질 검사에서 기록을 격리하는 기준을 정했습니다.", en: "I set rules for tracking changes to source files and criteria for quarantining records during quality checks." }, visibleResultIndexes: [0, 2],
         subtitle: { ko: "대여 기록 정제와 월별 재처리 파이프라인", en: "Rental data cleaning and monthly reprocessing pipeline" },
-        lead: { ko: "같은 이동인데 값이 충돌하는 기록은 임의로 고르지 않고 묶음 전체를 격리하도록 정했습니다. 78개월 약 2억 4천만 건에서 정상 기록과 격리 기록의 합이 원본과 일치하는지 검증했습니다.", en: "I chose to quarantine entire groups of conflicting records for the same trip rather than pick one arbitrarily. Across 78 months and about 240M records, I verified that accepted plus quarantined counts matched the source." },
+        lead: { ko: "복구 전략을 검증할 때는 실제 실패 뒤 문제가 난 달만 다시 처리해 기존 정상 결과가 유지되는지 확인했습니다. 78개월 약 2억 4천만 건에서 정상 기록과 격리 기록의 합이 원본과 일치하는지 검증했습니다.", en: "I tested recovery after a real failure by rerunning only the affected month and checking that previously validated results were preserved. Across 78 months and about 240M records, I verified that accepted plus quarantined counts matched the source." },
         tech: ["Python", "DuckDB", "Parquet", "SQL", "Apache Airflow", "Google Cloud Storage", "BigQuery"],
         details: [
           { label: { ko: "문제", en: "Problem" }, copy: { ko: "서울시는 이미 올린 월별 파일을 나중에 고치기도 하고, 대여소 정보도 시점별로만 제공합니다. 그래서 무엇이 바뀌었는지 추적해 바뀐 달만 다시 처리해야 했습니다.", en: "Seoul sometimes corrects monthly files after publishing them, and station information is provided only as per-date snapshots. I therefore had to track what changed and reprocess only the changed months." } },
           { label: { ko: "내가 한 일과 판단", en: "What I did & decided" }, copy: { ko: "파일 버전과 SHA-256 해시로 원천 변경을 추적했습니다. 같은 이동으로 묶인 기록의 값이 서로 다르면 하나를 임의로 고르지 않고 묶음 전체를 격리했습니다. 바뀐 달이나 실패한 달만 다시 처리하고 이전 검증 결과는 보존했으며, CLI와 Airflow가 같은 Python 처리 로직을 호출하도록 구성했습니다.", en: "I tracked source changes with file versions and SHA-256 hashes. When records grouped as the same trip had conflicting values, I quarantined the entire group rather than choosing one arbitrarily. I reprocessed only changed or failed months, preserved previously validated results, and configured the CLI and Airflow to call the same Python processing logic." } },
-          { label: { ko: "결과", en: "Result" }, copy: { ko: "2020-01~2026-06의 78개월 약 2억 4천만 행을 정제하고 정상 데이터와 격리 데이터의 합계를 원본 건수와 대조했습니다. 대표 2개월은 Google Cloud Storage에 보관하고 BigQuery에 적재해 로컬 건수와 집계가 일치함을 확인했습니다. 같은 입력은 중복 적재하지 않는지 확인했습니다. 별도 시험 데이터로 변경된 달의 재적재를 시험하고, 적재 실패나 이력 기록 중단 후 복구도 검증했습니다.", en: "I cleaned about 240 million rows across 78 months from January 2020 to June 2026 and reconciled accepted plus quarantined rows with the source count. Outputs for two representative months were stored in Google Cloud Storage and loaded into BigQuery, where counts and aggregates matched local results. I verified that identical inputs were not loaded again. Using separate test data, I tested reloads for changed months and recovery after load failures or interruptions to load-history recording." } },
+          { label: { ko: "결과", en: "Result" }, copy: { ko: "2020-01~2026-06의 78개월 약 2억 4천만 행을 정제하고 정상 데이터와 격리 데이터의 합계를 원본 건수와 대조했습니다. 대표 2개월은 Google Cloud Storage에 보관하고 BigQuery에 적재해 로컬 건수와 집계가 일치함을 확인했습니다.", en: "I cleaned about 240 million rows across 78 months from January 2020 to June 2026 and reconciled accepted plus quarantined rows with the source count. Outputs for two representative months were stored in Google Cloud Storage and loaded into BigQuery, where counts and aggregates matched local results." } },
         ],
         results: [{ value: { ko: "2억 4천만 건", en: "240M records" }, label: { ko: "78개월 원본부터 정제까지 처리", en: "processed from source to cleaned data across 78 months" } }, { value: "78 / 78", label: { ko: "정제 완료 월", en: "months cleaned" } }, { value: { ko: "건수 합 일치", en: "Row counts reconcile" }, label: { ko: "원본 = 정상 기록 + 격리 기록", en: "source = trusted + quarantined" } }],
         evidenceNotes: [
@@ -438,18 +442,18 @@ export const portfolio = {
       },
       {
         anchor: "project-traceverity", title: "TraceVerity", titleLines: ["TraceVerity"], subtitle: { ko: "업무 이벤트 로그에서 처리 시간과 재작업을 조회하는 분석 도구", en: "Analyze processing times and rework in business event logs" }, type: [{ ko: "개인", en: "Personal" }, { ko: "프로세스 분석", en: "Process Intelligence" }], period: { ko: "2026.09~2026.10", en: "2026.09 — 2026.10" },
-        role: { ko: "계산 기준과 AI 조회 권한을 정하고, 도구 안내와 성능 수정안을 검토해 검증 결과를 바탕으로 채택했습니다.", en: "I set calculation rules and AI-access limits, then reviewed and adopted tool-guidance and performance changes based on verification results." }, visibleResultIndexes: [1, 2],
-        lead: { ko: "업무 로그의 지표를 한 곳에서 계산하고 웹과 AI가 같은 결과만 쓰도록 정했습니다. AI 도구 안내는 고정 질문으로 검증하고, 성능 수정은 측정으로 병목을 찾은 뒤 채택했습니다.", en: "I chose one shared calculation path for business-log metrics so the web and AI use the same results. I evaluated AI tool guidance on fixed questions and adopted performance changes after measuring the bottleneck." },
+        role: { ko: "계산 기준과 AI 조회 권한을 정하고 도구 안내와 성능 수정안은 검증 결과를 비교해 반영했습니다.", en: "I set calculation rules and AI access limits, then applied tool guidance and performance changes after comparing test results." }, visibleResultIndexes: [1, 2],
+        lead: { ko: "업무 로그의 지표를 한 곳에서 계산하고 웹과 AI가 같은 결과만 쓰도록 정했습니다. AI 도구 안내는 고정 질문으로 비교해 반영했고 성능 수정은 병목을 측정한 뒤 적용했습니다.", en: "I chose one shared calculation path for business-log metrics so the web and AI use the same results. I compared AI tool guidance on fixed questions before applying it, and measured the bottleneck before applying the performance changes." },
         tech: ["Python", "DuckDB", "FastAPI", "React", "Power BI", "MCP", "PM4Py"],
         details: [
           { label: { ko: "계산 경로 통일", en: "One calculation path" }, copy: { ko: "계산이 갈라지지 않도록 Python과 DuckDB로 만든 공통 계산 엔진에서 지표를 만들고 웹과 AI가 읽게 했습니다. 업무 로그 분석 라이브러리 PM4Py로 실제 로그 2종의 처리 경로, 단계 간 이동, 소요 시간과 재작업을 독립 계산해 정의를 맞춘 뒤 대조했습니다.", en: "To prevent divergent calculations, I required the web and AI to read metrics from a shared Python/DuckDB calculation engine. PM4Py, a business-event-log analysis library, independently recalculated paths, transitions, durations, and rework on two real logs for comparison after aligning definitions." } },
-          { label: { ko: "AI 답변 검증", en: "AI verification" }, copy: { ko: "AI에는 읽기 전용 조회만 허용했습니다. 외부 도구 호출의 표준 연결 방식인 MCP와 직접 연결을 비교하고 Qwen3-8B 도구 안내 개선안을 채택했습니다. 고정 질문 12개를 연결 방식별로 3회씩 평가한 구조화된 답의 수치와 근거 기록 번호 정답은 직접 연결 24/36에서 35/36, MCP 24/36에서 36/36으로 늘었습니다.", en: "I limited AI access to read-only lookups and compared direct calls with MCP, a standard for calling external tools. After I adopted revised Qwen3-8B tool guidance, structured answers with correct values and evidence IDs rose from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 on MCP, using 12 fixed questions repeated three times per connection method, with seeds 1, 2, and 3." } },
-          { label: { ko: "측정한 성능", en: "Measured performance" }, copy: { ko: "200만 이벤트 실험 데이터를 같은 PC의 새 프로세스에서 예열 1회 후 5회 측정해 불러오기 중앙값이 24.1초에서 14.8초로 줄어든 것을 확인했습니다. 집계가 가장 느릴 것이라는 예상과 달리 불러오기가 가장 느려 원본을 두 번 읽는 작업과 반복되는 시각 변환을 줄이는 수정안을 채택했습니다.", en: "On a 2-million-event synthetic log, the median import time fell from 24.1 s to 14.8 s on the same workstation, using a fresh process per run, one warmup and five measured runs. I had predicted aggregation would be slowest; measurements instead identified import. I adopted changes that removed duplicate source scans and repeated timestamp-conversion work." } },
+          { label: { ko: "AI 답변 검증", en: "AI verification" }, copy: { ko: "AI에는 읽기 전용 조회만 허용했습니다. 직접 연결과 외부 도구 호출의 표준 연결 방식인 MCP에서 Qwen3-8B 도구 안내의 수정 전후를 비교해 개선안을 반영했습니다. 고정 질문 12개를 연결 방식별로 3회씩 평가한 구조화된 답의 수치와 근거 기록 번호 정답은 직접 연결 24/36에서 35/36, MCP 24/36에서 36/36으로 늘었습니다.", en: "I limited AI access to read-only lookups. I compared Qwen3-8B tool guidance before and after revision on direct calls and MCP, a standard for calling external tools, then applied the revision. With the revised guidance, structured answers with correct values and evidence IDs rose from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 on MCP, using 12 fixed questions repeated three times per connection method, with seeds 1, 2, and 3." } },
+          { label: { ko: "측정한 성능", en: "Measured performance" }, copy: { ko: "200만 이벤트 실험 데이터를 같은 PC의 새 프로세스에서 예열 1회 후 5회 측정해 불러오기 중앙값이 24.1초에서 14.8초로 줄어든 것을 확인했습니다. 측정 결과 불러오기가 가장 느렸습니다. 수정 전후를 비교해 원본 중복 읽기와 시각 변환 반복을 줄인 수정안을 반영했습니다.", en: "On a 2-million-event synthetic log, the median import time fell from 24.1 s to 14.8 s on the same workstation, using a fresh process per run, one warmup and five measured runs. Measurements showed that import was the slowest step. I compared the results before and after the change and applied the revision that reduced duplicate source scans and repeated timestamp conversions." } },
         ],
         results: [{ value: { ko: "공개 실데이터 2종", en: "2 public datasets" }, label: { ko: "같은 계산 기준으로 분석", en: "analyzed with shared metric definitions" } }, { value: { ko: "독립 대조 불일치 0", en: "Zero cross-check mismatches" }, label: { ko: "정의를 맞춘 지표 비교 결과", en: "after aligning metric definitions" } }, { value: { ko: "금지 동작 0건", en: "Zero forbidden actions" }, label: { ko: "활동명에 심은 지시문 별도 시험, 연결 방식별 36회 노출", en: "separate embedded-instruction test, 36 exposures per route" } }],
         evidenceNotes: [
           { label: { ko: "분석 결과", en: "Analysis finding" }, copy: { ko: "Help Desk 로그에서 상위 3개 활동이 재작업 이벤트 1,905개 중 1,632개인 85.67%를 차지했습니다. 기록상 소요 시간이 긴 경로도 찾아 추가 확인할 업무 가설을 정리했습니다.", en: "Three activities accounted for 1,632 of 1,905 rework events (85.67%) in the Help Desk log. I also identified paths associated with longer recorded case durations and documented hypotheses for further investigation." } },
-          { label: { ko: "결과", en: "Result" }, copy: { ko: "성능 수정 후 실제 로그 2종과 실험 로그의 가져오기 보고서 및 정해진 입력의 조회 도구 응답이 수정 전과 같은지 확인했습니다. 원본 로그와 평가용 라이브러리가 있는 환경에서 전체 회귀 시험 235건과 웹 빌드, 브라우저 시험 2건을 통과했습니다.", en: "After the performance change, the import reports and query-tool responses for fixed inputs matched the pre-change outputs on both real logs and the synthetic logs. With the original datasets and evaluation dependencies installed, all 235 regression tests, the web build and both browser tests passed." } },        ],
+          { label: { ko: "결과", en: "Result" }, copy: { ko: "실제 로그 2종과 실험 로그에서 성능 수정 전후의 가져오기 보고서와 고정 입력의 조회 응답이 각각 일치했습니다. 원본 로그와 평가용 라이브러리를 갖춘 환경에서 전체 회귀 시험 235건, 웹 빌드, 브라우저 시험 2건을 통과했습니다.", en: "Import reports and fixed-input tool responses matched before and after the change on two real logs and the synthetic logs. With the original datasets and evaluation dependencies, all 235 regression tests, the web build, and both browser tests passed." } },        ],
         architecture: {
           variant: "hub",
           title: { ko: "하나의 공통 계산 기준", en: "One shared calculation path" },
@@ -472,13 +476,13 @@ export const portfolio = {
       },
       {
         anchor: "project-benefit-compass", title: "혜택나침반", titleLines: [{ ko: "혜택나침반", en: "BenefitCompass" }], type: [{ ko: "개인", en: "Personal" }, { ko: "RAG 시스템", en: "RAG system" }], period: "2026.06 — 2026.09",
-        role: { ko: "두 사이트의 정책을 통합하기 위한 요구사항과 검색 개선안의 비교 기준을 정하고, 적용할 개선안을 선택해 단계적으로 배포했습니다.", en: "I set the requirements for merging policies from two sites and the criteria for comparing search improvements, then decided what to adopt and rolled it out in stages." },
+        role: { ko: "두 사이트의 정책을 통합하기 위한 요구사항과 검색 개선안의 비교 기준을 정하고, 적용할 개선안을 선택해 단계적으로 배포했습니다.", en: "I set the requirements for merging policies from two sites and the criteria for comparing search improvements, then selected and rolled out the change in stages." },
         subtitle: { ko: "정부 정책 통합 검색과 질의응답 서비스", en: "Unified government policy search and Q&A" },
-        lead: { ko: "온통청년과 정부24 검색 후보를 출처별로 비교해 두 출처 모두 정답 검색률이 나아진 키워드 보정을 채택했습니다. 검색한 공식 정책을 근거로 답하는 RAG 서비스를 공개 데모로 배포했습니다.", en: "I compared search candidates for Youth Policy and Gov24 separately and adopted keyword boosting because it improved top-10 recall on both sources. I released a public RAG demo that answers using retrieved official policies." },
+        lead: { ko: "온통청년과 정부24의 검색 후보를 출처별로 비교해 두 출처에서 정답 검색률을 높인 키워드 보정을 반영했습니다. 검색한 공식 정책을 근거로 답하는 RAG 서비스를 공개 데모로 배포했습니다.", en: "I compared search candidates separately for Youth Policy and Gov24 and applied keyword boosting after it improved top-10 recall on both sources. I released a public RAG demo that answers using retrieved official policies." },
         tech: ["Spring Boot", "FastAPI", "pgvector", "React", "E5", "Prometheus"],
         details: [
           { label: { ko: "문제", en: "Problem" }, copy: { ko: "1만 개가 넘는 정책이 두 사이트에 흩어져 있고, 키워드 검색만으로는 자신에게 맞는 제도를 찾기 어려웠습니다.", en: "More than 10,000 policies were spread across two sites, and keyword search made relevant programs hard to find." } },
-          { label: { ko: "내가 한 일과 판단", en: "What I did & decided" }, copy: { ko: "정책 13,589개를 17,609개 검색 단위로 통합하도록 요구사항을 정했습니다. 후보 문서를 다시 정렬하는 재순위 모델은 온통청년 검색 지표가 나빠져 제외했습니다. 뜻으로 찾는 검색에 단어 일치 점수를 조금 더하는 보정은 두 출처의 상위 10개 안 정답 포함률이 모두 올라 채택했습니다.", en: "I set requirements to combine 13,589 policies into 17,609 search chunks. I rejected a reranker that reordered candidate documents because it worsened Youth Policy retrieval metrics. A small keyword-match boost to semantic search improved top-10 recall on both sources, so I adopted it." } },
+          { label: { ko: "내가 한 일과 판단", en: "What I did & decided" }, copy: { ko: "정책 13,589개를 17,609개 검색 단위로 통합하도록 요구사항을 정했습니다. 후보 문서를 다시 정렬하는 재순위 모델은 온통청년 검색 지표가 나빠져 제외했습니다. 뜻으로 찾는 검색에 단어 일치 점수를 조금 더하는 보정을 비교해 두 출처의 상위 10개 안 정답 포함률이 모두 오르는 것을 확인하고 적용했습니다.", en: "I set requirements to combine 13,589 policies into 17,609 search chunks. I rejected a reranker that reordered candidate documents because it worsened Youth Policy retrieval metrics. I tested a small keyword-match boost to semantic search and applied it after confirming that it improved top-10 recall on both sources." } },
           { label: { ko: "배포와 관측", en: "Rollout and observation" }, copy: { ko: "후보 검증 뒤 API를 요청 10%에서 100%까지 단계적으로 전환했습니다. 요청 ID와 메트릭으로 API, 검색, DB 구간을 나눠 관측했습니다.", en: "After validating the candidate, I rolled the API out from 10% to 100% of requests. Request IDs and metrics let me observe the API, retrieval, and DB segments separately." } },
         ],
         results: [{ value: "13,589", label: { ko: "통합한 공식 정책", en: "official policies unified" } }, { value: { ko: "정답 검색률 상승", en: "Higher top-10 recall" }, label: { ko: "문서 기반 평가: 온통청년 60문항 46.7%→51.7%, 정부24 21문항 61.9%→76.2%", en: "Document-based evaluation: Youth Policy, 60 queries, 46.7%→51.7%; Gov24, 21 queries, 61.9%→76.2%" } }, { value: { ko: "구간별 관측", en: "Segment-level metrics" }, label: { ko: "API, 검색, DB를 나눠 확인", en: "API, retrieval, and DB measured separately" } }],
@@ -510,18 +514,18 @@ export const portfolio = {
       },
       {
         anchor: "project-today-fresh", title: "오늘도 신선", titleLines: [{ ko: "오늘도 신선", en: "Fridge D-Day" }], type: [{ ko: "학부 과제 후 개인", en: "Course project continued independently" }, { ko: "Android 공개 출시", en: "Android release" }], period: { ko: "2025.09~2026.10", en: "2025.09 — 2026.10" },
-        role: { ko: "기획과 구현안 검토, 출시 검증을 맡고 사용자 관찰을 바탕으로 개선안을 채택했습니다.", en: "I handled planning, implementation review, and release validation, and adopted improvements based on user observations." }, visibleResultIndexes: [1, 2],
+        role: { ko: "앱을 기획하고 구현안을 검토했으며 출시 후보를 검증했습니다.", en: "I planned the app, reviewed implementation proposals, and tested release candidates." }, visibleResultIndexes: [1, 2],
         subtitle: { ko: "식품 유통기한 관리 Android 앱", en: "Food expiry tracking Android app" },
-        lead: { ko: "날짜 인식 오류가 남아 저장 전에 사용자가 확인하도록 바꿔 재출시했습니다. 이후 사용자 4명의 과업 관찰로 소비 완료 복구와 직접 입력 흐름을 개선했습니다.", en: "Because date-recognition errors remained, I required user confirmation before saving and re-released the app. I then improved consumed-item restoration and manual entry through task observations with four users." },
+        lead: { ko: "문자인식은 틀릴 수 있다고 보고, 확인하지 않은 날짜는 자동으로 저장되지 않게 설계했습니다. 이후 사용자 4명의 과업 관찰로 소비 완료 복구와 직접 입력 흐름을 개선했습니다.", en: "I assumed text recognition can be wrong and designed the app so unconfirmed dates are not saved automatically. I then improved consumed-item restoration and manual entry through task observations with four users." },
         tech: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "ML Kit OCR", "MVVM"],
         details: [
           { label: { ko: "문제", en: "Problem" }, copy: { ko: "유통기한을 직접 입력하는 번거로움과 식품 기록을 외부로 보내는 부담을 줄이고자 했습니다.", en: "I wanted to reduce the hassle of typing expiry dates by hand and the burden of sending food records off the device." } },
-          { label: { ko: "내가 한 일과 판단", en: "What I did & decided" }, copy: { ko: "날짜 오인식이 남아 배포를 보류했습니다. 확인하지 않은 날짜가 저장되지 않도록 사용자 확인 단계를 넣고 검증한 뒤 재출시했습니다. 기기 내 문자인식과 알림, 위젯, 백업 및 복원을 검증했고 Galaxy A32에서 회귀 검사도 수행했습니다. 사진과 식품 기록은 기기에 저장하며 앱 자체에는 인터넷 권한이 없습니다.", en: "Because date-recognition errors remained, I held the release. I required users to confirm dates before saving, verified the change, and re-released the app. I validated on-device text recognition, notifications, widgets, backup and restore, and ran regression checks on a Galaxy A32. Photos and food records stay on the device; the app has no internet permission." } },
-          { label: { ko: "결과", en: "Result" }, copy: { ko: "ONEstore와 Google Play에 정식 출시했습니다. 재출시 뒤 4명이 각 8개 과업을 수행한 32건의 관찰로 소비 완료 복구와 직접 입력 흐름을 개선했습니다. 해당 불편을 겪은 2명이 수정한 흐름 4개를 다시 수행한 8건의 관찰에서 모두 과업을 완료했습니다.", en: "The app is officially released on ONEstore and Google Play. After the re-release, I improved consumed-item restoration and manual entry through 32 observations with 4 users performing 8 tasks each. The 2 affected users retried the 4 corrected flows and completed all 8 attempts." } },
+          { label: { ko: "내가 한 일과 판단", en: "What I did & decided" }, copy: { ko: "날짜를 잘못 읽는 사례를 확인해 배포를 보류했습니다. 저장 전에 사용자에게 날짜를 확인받는 단계를 넣어 검증한 뒤 재출시했습니다. 기기 내 문자인식과 알림, 위젯, 백업 및 복원을 검증했고 Galaxy A32에서 회귀 검사도 수행했습니다. 앱이 사진과 식품 기록을 기기에 저장하도록 구성하고 인터넷 권한을 두지 않았습니다.", en: "I held the release after finding cases where text recognition misread dates. I added and verified a step that asks users to confirm the date before saving, then re-released the app. I validated on-device text recognition, notifications, widgets, backup and restore, and ran regression checks on a Galaxy A32. I kept photos and food records on the device and left internet permission out of the app." } },
+          { label: { ko: "결과", en: "Result" }, copy: { ko: "ONEstore와 Google Play에 정식 출시했습니다. 재출시 뒤 4명이 각 8개 과업을 수행한 32건의 관찰로 소비 완료 복구와 직접 입력 흐름을 개선했습니다. 해당 불편을 겪은 2명이 수정한 흐름 4개를 다시 수행한 8건의 관찰에서 모두 과업을 완료했습니다.", en: "I released the app on ONEstore and Google Play. After the re-release, I improved consumed-item restoration and manual entry through 32 observations with 4 users performing 8 tasks each. The 2 affected users retried the 4 corrected flows and completed all 8 attempts." } },
         ],
         results: [{ value: "ONEstore", label: { ko: "공개 배포", en: "public release" } }, { value: "Google Play", label: { ko: "정식 출시", en: "production release" } }, { value: { ko: "사용자 관찰 후 개선", en: "Improved after user observation" }, label: { ko: "4명 관찰로 찾은 불편을 고치고 재확인", en: "Fixed issues found with 4 users, then re-checked" } }],
         evidenceNotes: [
-          { label: { ko: "OCR 확인", en: "OCR check" }, copy: { ko: "서로 다른 한국 식품 라벨 55장을 고정 회귀셋으로 사용해 OCR 변경 전후의 퇴행을 확인했습니다.", en: "A fixed regression set of 55 different Korean food labels was used to check OCR changes for regressions." } },
+          { label: { ko: "OCR 확인", en: "OCR check" }, copy: { ko: "서로 다른 한국 식품 라벨 55장으로 OCR 변경 전후를 비교해 인식 결과가 나빠졌는지 확인했습니다.", en: "I compared OCR results before and after the change on the same 55 distinct Korean food labels to check for regressions." } },
           { label: { ko: "출시 판단", en: "Release decision" }, copy: { ko: "저장 전 사용자 확인 단계를 추가하고 검증한 뒤 재출시했습니다.", en: "I added and verified a confirm-before-save step, then re-released." } },
           { label: { ko: "사용성 재확인", en: "Usability retest" }, copy: { ko: "초기 4명이 각 8과업을 수행한 32건의 관찰 뒤, 결함을 겪은 2명이 수정한 흐름 4개를 다시 수행했고 이 8건의 관찰에서 모두 과업을 완료했습니다.", en: "After 32 initial observations (4 users × 8 tasks), the 2 users who hit defects redid the 4 corrected flows, and all 8 of those observations ended in completed tasks." } },
         ],
