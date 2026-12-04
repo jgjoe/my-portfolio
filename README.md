@@ -70,7 +70,6 @@ src/
 ├── components/          내비게이션, 모달, 프로젝트 미디어
 ├── sections/            Hero, Proof, Projects, Credentials, Contact
 ├── print/               PDF 저장용 A4 문서
-├── assets/              프로필 이미지
 └── index.css            디자인 토큰과 반응형 스타일
 public/                  프로젝트 이미지, OG 이미지
 ```

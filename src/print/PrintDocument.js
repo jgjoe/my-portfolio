@@ -1,4 +1,3 @@
-import profileImage from "../assets/profile.jpg";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import OpenSourceCase from "../components/OpenSourceCase";
 import ProjectDetails from "../components/ProjectDetails";
@@ -62,17 +61,14 @@ function CredentialGroup({ group, t }) {
 function SummaryPage({ t }) {
   return (
     <section className="print-page print-summary-page">
-      <div className="print-summary-top">
-        <div className="print-summary-copy">
-          <h1 className="print-headline">{t(portfolio.name)}</h1>
-          <p className="print-role">{t(portfolio.hero.profileRole)}</p>
-          <div className="print-contact-lines">
-            <a href={`mailto:${portfolio.contact.email}`}>{portfolio.contact.email}</a>
-            <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
-            <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
-          </div>
+      <div className="print-summary-copy">
+        <h1 className="print-headline">{t(portfolio.name)}</h1>
+        <p className="print-role">{t(portfolio.hero.profileRole)}</p>
+        <div className="print-contact-lines">
+          <a href={`mailto:${portfolio.contact.email}`}>{portfolio.contact.email}</a>
+          <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
+          <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
         </div>
-        <img className="print-photo" src={profileImage} alt={t(portfolio.hero.photoAlt)} />
       </div>
       <p className="print-summary-text">{t(portfolio.hero.summary)}</p>
 
@@ -128,7 +124,7 @@ function ProjectPage({ project, index, t }) {
         <p className="print-project-lead"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
       </header>
 
-      <div className="print-project-body">
+      <div className={`print-project-body${!project.architecture && project.media?.type === "gallery" ? " print-project-body-gallery" : ""}`}>
         <ProjectDetails details={project.details} t={t} />
 
         <div className="print-project-side">
@@ -232,7 +228,7 @@ function PrintMedia({ media, t }) {
   if (media.type === "gallery") {
     return (
       <div className="print-gallery">
-        {media.images.map((item) => (
+        {media.images.slice(0, media.inlineCount).map((item) => (
           <img key={item.src} src={publicAsset(item.src)} alt={t(item.alt)} />
         ))}
       </div>

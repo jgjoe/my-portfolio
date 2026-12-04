@@ -53,14 +53,16 @@ function DataFlow({ media, t }) {
 }
 
 function PhoneGallery({ media, t, onOpen }) {
+  const gallery = media.images.map((item) => ({ src: item.src, alt: t(item.alt) }));
+
   return (
     <div className="phone-gallery" aria-label={t(media.label)}>
-      {media.images.map((item) => (
+      {media.images.slice(0, media.inlineCount).map((item, index) => (
         <button
           type="button"
           key={item.src}
           className="phone-frame"
-          onClick={() => onOpen({ src: item.src, title: t(item.alt) })}
+          onClick={() => onOpen({ title: t(media.label), gallery, index })}
           aria-label={t(item.alt)}
         >
           <img src={publicAsset(item.src)} alt={t(item.alt)} />

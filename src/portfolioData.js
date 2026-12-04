@@ -26,7 +26,6 @@ export const portfolio = {
     title: { ko: "측정으로 고르고, 테스트로 확인합니다", en: "I measure first and test before release" },
     summary: { ko: "주문 조회 인덱스를 비교하고, 데이터 엔지니어링 프로젝트에서는 실패한 달만 다시 처리해 기존 결과가 보존되는지 확인했습니다.", en: "I compared indexes for order queries. In data engineering, I retried failed months and checked that validated results stayed intact." },
     openSource: { ko: "오픈소스 인증 설정 수정과 병합 사례", en: "Open source: authentication fix and merge" },
-    photoAlt: { ko: "조지관 프로필 사진", en: "Portrait of Jigwan Joe" },
   },
   proof: {
     "title": {
@@ -350,7 +349,7 @@ export const portfolio = {
             { ko: "AI는 읽기 전용 조회로 제한하고, 고정 질문 12개를 연결 방식별로 3회씩 반복했습니다. 도구 안내를 고친 뒤 수치와 근거 기록 번호가 맞는 구조화 답변은 직접 연결 24/36에서 35/36, MCP 연결 24/36에서 36/36으로 늘었습니다.", en: "I kept AI lookups read-only and tested 12 fixed questions three times per route. With revised guidance, structured answers with the correct figures and evidence IDs improved from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 via MCP." },
           ] },
           { label: "projectRecovery", copy: { ko: "가장 느렸던 불러오기에서 중복 읽기와 시각 변환을 줄인 수정안을 채택했습니다. 같은 PC의 200만 이벤트 실험 로그에서 불러오기 중앙값이 24.1초에서 14.8초로 줄었고, 실제 로그 두 종과 실험 로그의 분석 결과는 전후 일치했습니다.", en: "Import was the bottleneck. I adopted a change that reduced repeated reads and timestamp conversions. On the same PC with two million synthetic events, median import time fell from 24.1 to 14.8 seconds, while analysis outputs matched on both real logs and the synthetic logs." } },
-          { label: "projectLearning", copy: { ko: "가장 느릴 것으로 예상한 단계는 집계였지만, 실제로 측정해 보니 불러오기가 가장 느렸습니다. 무엇을 고칠지는 예상이 아니라 측정으로 정해야 한다는 점을 배웠습니다.", en: "I expected aggregation to be the slowest step, but measurement showed that loading was. I learned to decide what to optimize from measurements, not expectations." } },
+          { label: "projectLearning", copy: { ko: "가장 느릴 것으로 예상한 단계는 집계였지만, 측정 결과로는 불러오기가 가장 느렸습니다. 무엇을 고칠지는 예상이 아니라 측정으로 정해야 한다는 점을 배웠습니다.", en: "I expected aggregation to be the slowest step, but measurement showed that loading was. I learned to decide what to optimize from measurements, not expectations." } },
         ],
         evidenceNotes: [
           { label: { ko: "분석 결과", en: "Analysis finding" }, copy: { ko: "Help Desk 로그에서 상위 3개 활동이 재작업 이벤트 1,905개 중 1,632개인 85.67%를 차지했습니다. 기록상 소요 시간이 긴 경로도 찾아 추가 확인할 업무 가설을 정리했습니다.", en: "Three activities accounted for 1,632 of 1,905 rework events (85.67%) in the Help Desk log. I also identified paths associated with longer recorded case durations and documented hypotheses for further investigation." } },
@@ -435,7 +434,7 @@ export const portfolio = {
           { label: { ko: "사용성 재확인", en: "Usability retest" }, copy: { ko: "초기 4명이 각 8과업을 수행한 32건의 관찰 뒤, 결함을 겪은 2명이 수정한 흐름 4개를 다시 수행했고 이 8건의 관찰에서 모두 과업을 완료했습니다.", en: "After 32 initial observations (4 users × 8 tasks), the 2 users who hit defects redid the 4 corrected flows, and all 8 of those observations ended in completed tasks." } },
         ],
         links: [{ href: "https://m.onestore.co.kr/v2/ko-kr/app/0001003331", label: { ko: "ONEstore에서 보기", en: "View on ONEstore" } }, { href: "https://play.google.com/store/apps/details?id=app.fridgedday", label: { ko: "Google Play에서 보기", en: "View on Google Play" } }, { href: "https://github.com/jgjoe/fridge-d-day", label: "GitHub" }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", doc: true, label: { ko: "QA와 릴리스 기록", en: "QA & release record" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/docs/qa/OCR_BENCHMARK.md", doc: true, label: { ko: "OCR 벤치마크", en: "OCR benchmark" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/.github/workflows/android-ci.yml", doc: true, label: { ko: "CI 설정", en: "CI workflow" } }],
-        media: { type: "gallery", label: { ko: "오늘도 신선 대표 화면", en: "Fridge D-Day highlights" }, images: [
+        media: { type: "gallery", inlineCount: 2, label: { ko: "오늘도 신선 대표 화면", en: "Fridge D-Day highlights" }, images: [
           { src: "/today-fresh-1.png", alt: { ko: "오늘도 신선 Today 화면", en: "Fridge D-Day Today screen" } },
           { src: "/today-fresh-2.png", alt: { ko: "오늘도 신선 Scan 화면", en: "Fridge D-Day Scan screen" } },
           { src: "/today-fresh-3.png", alt: { ko: "오늘도 신선 Record 화면", en: "Fridge D-Day Record screen" } },

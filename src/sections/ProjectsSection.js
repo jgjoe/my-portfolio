@@ -69,8 +69,10 @@ function FeaturedProject({ project, t, onOpenMedia, onOpenEvidence }) {
       </div>
 
       <div className="project-visual">
-        <ProjectMedia media={project.media} t={t} onOpen={onOpenMedia} />
-        {project.media.type === "poster" && <p className="poster-scope">{t(project.media.caption)}</p>}
+        <div className="project-visual-sticky">
+          <ProjectMedia media={project.media} t={t} onOpen={onOpenMedia} />
+          {project.media.type === "poster" && <p className="poster-scope">{t(project.media.caption)}</p>}
+        </div>
       </div>
     </motion.article>
   );
