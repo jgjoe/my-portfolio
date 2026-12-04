@@ -165,26 +165,30 @@ function AdditionalProjectsPage({ t }) {
   return (
     <section className="print-page print-additional">
       <h2 className="print-project-title">{t(portfolio.projects.moreTitle)}</h2>
-      {portfolio.projects.more.map((project) => (
-        <article key={project.anchor} className="print-archive">
-          <div>
-            <p className="print-project-subtitle">{t(project.subtitle)}</p>
-            <h3>{t(project.title)}</h3>
-            <p className="print-detail-copy">{t(project.background)}</p>
-            <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
-          </div>
-          <div>
-            <ProjectDetails details={project.details} t={t} />
-            <PrintLinks
-              links={project.links || [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }]}
-              t={t}
-            />
-            <div className="print-tags print-tech">
-              {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+      <div className="print-archive-grid">
+        {portfolio.projects.more.map((project) => (
+          <article key={project.anchor} className="print-archive">
+            <div>
+              <p className="print-project-subtitle">{t(project.subtitle)}</p>
+              <h3>{t(project.title)}</h3>
+              <p className="print-detail-copy">{t(project.background)}</p>
+              <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
             </div>
-          </div>
-        </article>
-      ))}
+            <div>
+              <ProjectDetails details={project.details} t={t} />
+              {(project.links || project.media) && (
+                <PrintLinks
+                  links={project.links || [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }]}
+                  t={t}
+                />
+              )}
+              <div className="print-tags print-tech">
+                {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
       <PageFooter t={t} page={PAGE_COUNT} />
     </section>
   );

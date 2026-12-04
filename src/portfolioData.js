@@ -38,6 +38,7 @@ export const portfolio = {
       { label: { ko: "출시 후 사용자 관찰", en: "User testing" }, target: "project-today-fresh" },
       { label: { ko: "AI 검색 평가", en: "AI search evaluation" }, target: "project-benefit-compass" },
       { label: { ko: "팀 연동 규격", en: "API contracts" }, target: "project-gildong" },
+      { label: { ko: "AI 작업 방식", en: "AI workflow" }, target: "project-ai-workflow" },
     ],
   },
   printSummary: {
@@ -62,6 +63,11 @@ export const portfolio = {
         title: { ko: "규격을 공유하고 함께 합의합니다", en: "Share specifications and reach agreement" },
         copy: { ko: "길동이에서는 API 규격을 공유했고, 쓰담에서는 학습 자료 조합을 제안해 합의했습니다.", en: "I shared API specifications in GildongE and reached agreement on training datasets in SSeudam." },
         targets: ["project-gildong", "project-ssodam"]
+      },
+      {
+        title: { ko: "AI 에이전트는 역할과 검토를 나눠 씁니다", en: "I split AI agent work into roles and reviews" },
+        copy: { ko: "구현과 검토를 서로 다른 회사의 AI 모델에 맡기고, 배포와 외부 공개는 제가 승인할 때만 진행합니다.", en: "AI models from different providers handle implementation and review, and nothing is deployed or published without my approval." },
+        targets: ["project-ai-workflow"]
       }
     ]
   },
@@ -444,6 +450,21 @@ export const portfolio = {
     posterOpen: { ko: "프로젝트 포스터 보기", en: "View project poster" },
     moreTitle: { ko: "추가 프로젝트", en: "Additional projects" },
     more: [
+      {
+        anchor: "project-ai-workflow", title: { ko: "AI 작업 환경 설계", en: "AI Agent Workflow Design" },
+        subtitle: { ko: "역할별 모델 배치, 교차 검토, 승인 게이트", en: "Role-based models, cross-provider review, and approval gates" },
+        background: { ko: "개인 프로젝트를 AI 코딩 에이전트로 진행하면서, 한 모델이 구현과 검토를 함께 맡으면 자기 실수를 놓치기 쉽고 push나 배포처럼 되돌리기 어려운 작업에는 확인 단계가 필요했습니다.", en: "Building personal projects with AI coding agents, I saw that one model reviewing its own work misses its own mistakes, and that hard-to-reverse steps such as pushes and deployments needed a checkpoint." },
+        role: { ko: "역할 분할과 모델 배치, 검토와 승인 규칙을 정했습니다. 설정 문서와 스크립트는 AI 에이전트가 작성했습니다.", en: "I defined the roles, model assignments, and review and approval rules. AI agents wrote the configuration documents and scripts." },
+        details: [
+          { label: "projectProcess", steps: [
+            { ko: "판단과 위임을 맡는 리드, 구현 작업자, 한 번 실패한 일과 보안 변경을 맡는 작업자, 화면 작업자, 검토자로 역할을 나누고 역할마다 다른 모델을 배치했습니다.", en: "I split the work into a lead for decisions and delegation, an implementer, an escalation worker for failed attempts and security changes, a UI worker, and a reviewer, each on a different model." },
+            { ko: "여러 모듈이나 규칙, 보안에 걸친 변경은 작성한 모델과 다른 회사의 모델이 수정 권한 없이 검토합니다. 작업자는 실행한 검증 출력과 커밋 SHA로 보고합니다.", en: "Changes that span modules, rules, or security are reviewed read-only by a model from a different provider. Workers report with their verification output and a commit SHA." },
+            { ko: "push, 배포, 외부 공개, 계정 작업은 제가 승인한 뒤에만 진행하고, 되돌리기 어려운 git 명령은 훅이 막도록 했습니다.", en: "Pushes, deployments, publication, and account actions wait for my approval, and a hook blocks hard-to-reverse git commands." },
+          ] },
+          { label: "projectLearning", copy: { ko: "AI가 빠르게 만들수록 무엇을 채택하고 내보낼지 정하는 기준과 검토 단계가 결과의 품질을 정한다는 점을 배웠습니다.", en: "I learned that the faster AI builds, the more the adoption criteria and review steps determine the quality of the result." } },
+        ],
+        tech: ["AI coding agents", "Multi-model routing", "Git hooks"],
+      },
       {
         anchor: "project-ssodam", title: { ko: "쓰담", en: "SSeudam" },
         subtitle: { ko: "쓰레기 줍기를 유도하는 대화형 로봇", en: "Interactive robot that encourages litter pickup" },

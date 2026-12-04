@@ -89,18 +89,20 @@ function ArchiveProject({ project, t, onOpenMedia }) {
       <details className="deep-dive">
         <summary>{t(portfolio.ui.projectDeepDive)}</summary>
         <ProjectDetails details={project.details} t={t} />
-        <div className="project-links">
-          {project.links && <ProjectLinks links={project.links} t={t} />}
-          {project.media && (
-            <button
-              type="button"
-              className="evidence-button"
-              onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
-            >
-              {t(portfolio.projects.posterOpen)}
-            </button>
-          )}
-        </div>
+        {(project.links || project.media) && (
+          <div className="project-links">
+            {project.links && <ProjectLinks links={project.links} t={t} />}
+            {project.media && (
+              <button
+                type="button"
+                className="evidence-button"
+                onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
+              >
+                {t(portfolio.projects.posterOpen)}
+              </button>
+            )}
+          </div>
+        )}
       </details>
       <TechRow tech={project.tech} />
     </article>
