@@ -85,7 +85,7 @@ npm start
 
 ## 만든 사람
 
-**Jigwan Joe** — Java/Spring backend candidate with data engineering experience
+**Jigwan Joe** — Backend and data engineering candidate
 
 - GitHub: [@jgjoe](https://github.com/jgjoe)
 - Email: jigwan.joe@gmail.com
