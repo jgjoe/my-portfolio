@@ -2,8 +2,8 @@ export const pick = (value, lang) => value && typeof value === "object" && !Arra
 
 export const portfolio = {
   name: { ko: "조지관", en: "Jigwan Joe" },
-  siteTitle: { ko: "조지관 | Java/Spring 백엔드 포트폴리오", en: "Jigwan Joe | Java/Spring Backend Portfolio" },
-  description: { ko: "Java/Spring 백엔드에 지원하는 조지관입니다. 주문 조회를 개선하고 공공자전거 데이터 파이프라인을 검증했습니다.", en: "Jigwan Joe, a Java/Spring backend candidate with data engineering experience in query tuning and pipeline validation." },
+  siteTitle: { ko: "조지관 | 백엔드·데이터 포트폴리오", en: "Jigwan Joe | Backend & Data Portfolio" },
+  description: { ko: "백엔드·데이터 개발에 지원하는 조지관입니다. 주문 조회를 개선하고 공공자전거 데이터 파이프라인을 검증했습니다.", en: "Jigwan Joe, a backend and data engineering candidate with experience in query tuning and pipeline validation." },
   ui: {
     projects: { ko: "프로젝트", en: "Projects" }, credentials: { ko: "이력", en: "Credentials" }, contact: { ko: "연락", en: "Contact" },
     viewWork: { ko: "대표 프로젝트 보기", en: "See projects" }, resume: { ko: "PDF로 저장", en: "Save as PDF" }, skipToContent: { ko: "본문으로 바로가기", en: "Skip to content" }, languageLabel: { ko: "영문으로 보기", en: "View in Korean" },
@@ -22,7 +22,7 @@ export const portfolio = {
     evidenceModalIntro: { ko: "무엇을 어떻게 확인했는지 정리했습니다. 공개 검증 자료가 있으면 함께 연결합니다.", en: "See what was checked and how it was checked. Public validation sources are linked when available." },
   },
   hero: {
-    profileRole: { ko: "Java/Spring 백엔드 지원", en: "Java/Spring Backend Candidate" },
+    profileRole: { ko: "백엔드·데이터 개발 지원", en: "Backend & Data Engineering Candidate" },
     title: { ko: "측정으로 고르고, 테스트로 확인합니다", en: "I measure first and test before release" },
     summary: { ko: "주문 조회 인덱스를 비교하고, 데이터 엔지니어링 프로젝트에서는 실패한 달만 다시 처리해 기존 결과가 보존되는지 확인했습니다.", en: "I compared indexes for order queries. In data engineering, I retried failed months and checked that validated results stayed intact." },
     openSource: { ko: "오픈소스 인증 설정 수정과 병합 사례", en: "Open source: authentication fix and merge" },
