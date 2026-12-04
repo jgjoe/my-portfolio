@@ -4,21 +4,17 @@ import { reveal } from "../motionPresets";
 import SectionHeading from "../components/SectionHeading";
 import ProjectMedia from "../components/ProjectMedia";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
+import ProjectDetails from "../components/ProjectDetails";
 
 export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
   return (
     <section id="projects" className="section-shell section-gap">
-      <SectionHeading
-        eyebrow={t(portfolio.projects.eyebrow)}
-        title={t(portfolio.projects.title)}
-        copy={t(portfolio.projects.copy)}
-      />
+      <SectionHeading title={t(portfolio.projects.title)} />
       <div className="project-stack">
-        {portfolio.projects.featured.map((project, index) => (
+        {portfolio.projects.featured.map((project) => (
           <FeaturedProject
-            key={project.title}
+            key={project.anchor}
             project={project}
-            index={index}
             t={t}
             onOpenMedia={onOpenMedia}
             onOpenEvidence={onOpenEvidence}
@@ -27,11 +23,10 @@ export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
       </div>
 
       <div className="more-work">
-        <p className="eyebrow">{t(portfolio.projects.moreEyebrow)}</p>
         <h3>{t(portfolio.projects.moreTitle)}</h3>
         <div className="archive-grid">
           {portfolio.projects.more.map((project) => (
-            <ArchiveProject key={t(project.title)} project={project} t={t} onOpenMedia={onOpenMedia} />
+            <ArchiveProject key={project.anchor} project={project} t={t} onOpenMedia={onOpenMedia} />
           ))}
         </div>
       </div>
@@ -39,126 +34,96 @@ export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
   );
 }
 
-function FeaturedProject({ project, index, t, onOpenMedia, onOpenEvidence }) {
-  const visibleResultIndexes = project.visibleResultIndexes || [0, 1];
-  const visibleResults = project.results.filter((_, resultIndex) => visibleResultIndexes.includes(resultIndex));
-  const deepDetails = project.details;
+function FeaturedProject({ project, t, onOpenMedia, onOpenEvidence }) {
   const primaryLinks = project.links.filter((link) => !link.doc);
-  const showDiagram = project.architectureInDetails !== false && Boolean(project.architecture);
-  const hasEvidence = project.evidenceNotes?.length > 0 || project.links.some((link) => link.doc);
   const typeItems = Array.isArray(project.type) ? project.type : [project.type];
 
   return (
     <motion.article {...reveal} id={project.anchor} className="project-card">
       <div className="project-main">
+        <h3>
+          <span className="project-purpose">{t(project.subtitle)}</span>
+          {t(project.title)}
+        </h3>
+        <ProjectIntro project={project} t={t} />
+        <details className="deep-dive">
+          <summary>{t(project.detailLabel || portfolio.ui.projectDeepDive)}</summary>
+          <ProjectDetails details={project.details} t={t} />
+          {project.architectureInDetails !== false && project.architecture && (
+            <ArchitectureDiagram architecture={project.architecture} t={t} />
+          )}
+          <div className="project-links">
+            <button type="button" onClick={() => onOpenEvidence(project)} className="evidence-button">
+              {t(project.evidenceButtonLabel || portfolio.ui.viewEvidence)}
+            </button>
+            <ProjectLinks links={primaryLinks} t={t} />
+          </div>
+        </details>
         <div className="project-meta">
           <div className="project-meta-primary">
-            <span className="project-index">0{index + 1}</span>
             {typeItems.map((item) => <span key={t(item)}>{t(item)}</span>)}
           </div>
           <time>{t(project.period)}</time>
         </div>
-        <h3>
-          {project.titleLines
-            ? project.titleLines.map((line) => <span key={t(line)}>{t(line)}</span>)
-            : t(project.title)}
-        </h3>
-        {project.subtitle && <p className="project-subtitle">{t(project.subtitle)}</p>}
-        <p className="project-lead">{t(project.lead)}</p>
-
-        <div className="project-facts">
-          <div>
-            <span>{t(portfolio.ui.projectRole)}</span>
-            <p>{t(project.role)}</p>
-          </div>
-        </div>
-
-        <div className="result-grid">
-          {visibleResults.map((result) => (
-            <div key={t(result.label)}>
-              <strong>{t(result.value)}</strong>
-              <span>{t(result.label)}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="tech-row">
-          {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
-        </div>
-
-        {deepDetails.length > 0 && (
-          <details className="deep-dive">
-            <summary>{t(portfolio.ui.projectDeepDive)}</summary>
-            <div className="deep-dive-list">
-              {deepDetails.map((detail) => (
-                <div key={t(detail.label)}>
-                  <span>{t(detail.label)}</span>
-                  <p>{t(detail.copy)}</p>
-                </div>
-              ))}
-              {showDiagram && (
-                <div>
-                  <span>{t(portfolio.ui.projectDiagram)}</span>
-                  <ArchitectureDiagram architecture={project.architecture} t={t} />
-                </div>
-              )}
-            </div>
-          </details>
-        )}
-
-        <div className="project-links">
-          {primaryLinks.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-              {t(link.label)} <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-          {hasEvidence && (
-            <button type="button" onClick={() => onOpenEvidence(project)} className="evidence-button">
-              {t(project.evidenceButtonLabel || portfolio.ui.viewEvidence)}
-            </button>
-          )}
-        </div>
+        <TechRow tech={project.tech} />
       </div>
 
       <div className="project-visual">
         <ProjectMedia media={project.media} t={t} onOpen={onOpenMedia} />
+        {project.media.type === "poster" && <p className="poster-scope">{t(project.media.caption)}</p>}
       </div>
     </motion.article>
   );
 }
 
 function ArchiveProject({ project, t, onOpenMedia }) {
-  const typeItems = Array.isArray(project.type) ? project.type : [project.type];
-  const content = (
-    <>
-      <div className="archive-type">
-        {typeItems.map((item) => <span key={t(item)}>{t(item)}</span>)}
-      </div>
-      <h4>{t(project.title)}</h4>
-      <p>{t(project.copy)}</p>
-    </>
-  );
-
-  if (project.link) {
-    return (
-      <a className="archive-card" href={project.link} target="_blank" rel="noreferrer">
-        {content}
-        <span className="archive-arrow" aria-hidden="true">↗</span>
-      </a>
-    );
-  }
-
   return (
-    <article id={project.anchor} className="archive-card archive-static">
-      {content}
-      {project.media && (
-        <button
-          type="button"
-          onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
-        >
-          {t(portfolio.projects.posterOpen)} ↗
-        </button>
-      )}
+    <article id={project.anchor} className="archive-card">
+      <h4>
+        <span className="project-purpose">{t(project.subtitle)}</span>
+        {t(project.title)}
+      </h4>
+      <ProjectIntro project={project} t={t} />
+      <details className="deep-dive">
+        <summary>{t(portfolio.ui.projectDeepDive)}</summary>
+        <ProjectDetails details={project.details} t={t} />
+        <div className="project-links">
+          {project.links && <ProjectLinks links={project.links} t={t} />}
+          {project.media && (
+            <button
+              type="button"
+              className="evidence-button"
+              onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
+            >
+              {t(portfolio.projects.posterOpen)}
+            </button>
+          )}
+        </div>
+      </details>
+      <TechRow tech={project.tech} />
     </article>
   );
+}
+
+function ProjectIntro({ project, t }) {
+  return (
+    <>
+      <p className="project-background">{t(project.background)}</p>
+      <p className="project-role">
+        <strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}
+      </p>
+    </>
+  );
+}
+
+function TechRow({ tech }) {
+  return <div className="tech-row">{tech.map((name) => <span key={name}>{name}</span>)}</div>;
+}
+
+function ProjectLinks({ links, t }) {
+  return links.map((link) => (
+    <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
+      {t(link.label)} <span aria-hidden="true">↗</span>
+    </a>
+  ));
 }
