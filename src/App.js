@@ -4,6 +4,7 @@ import { portfolio, pick } from "./portfolioData";
 import FloatingNav from "./components/FloatingNav";
 import AccessibleModal from "./components/AccessibleModal";
 import EvidenceModal from "./components/EvidenceModal";
+import ModalGallery from "./components/ModalGallery";
 import HeroSection from "./sections/HeroSection";
 import ProofSection from "./sections/ProofSection";
 import ProjectsSection from "./sections/ProjectsSection";
@@ -73,7 +74,8 @@ function App() {
           title={modalMedia?.title || ""}
           closeLabel={t(portfolio.ui.closeDialog)}
         >
-          {modalMedia && (
+          {modalMedia?.gallery && <ModalGallery images={modalMedia.gallery} startIndex={modalMedia.index} />}
+          {modalMedia?.src && (
             <img
               src={publicAsset(modalMedia.src)}
               alt={modalMedia.title}

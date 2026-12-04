@@ -1,15 +1,11 @@
-import profileImage from "../assets/profile.jpg";
 import { portfolio } from "../portfolioData";
 
 export default function HeroSection({ t }) {
   return (
     <section id="top" className="section-shell hero-section">
       <div className="profile-top">
-        <img src={profileImage} alt={t(portfolio.hero.photoAlt)} />
-        <div>
-          <p className="profile-name">{t(portfolio.name)}</p>
-          <p className="profile-role">{t(portfolio.hero.profileRole)}</p>
-        </div>
+        <p className="profile-name">{t(portfolio.name)}</p>
+        <p className="profile-role">{t(portfolio.hero.profileRole)}</p>
       </div>
       <div className="hero-copy">
         <h1>{t(portfolio.hero.title)}</h1>
