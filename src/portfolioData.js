@@ -463,7 +463,7 @@ export const portfolio = {
           ] },
           { label: "projectLearning", copy: { ko: "AI가 빠르게 만들수록 무엇을 채택하고 내보낼지 정하는 기준과 검토 단계가 결과의 품질을 정한다는 점을 배웠습니다.", en: "I learned that the faster AI builds, the more the adoption criteria and review steps determine the quality of the result." } },
         ],
-        tech: ["AI coding agents", "Multi-model routing", "Git hooks"],
+        tech: ["AI coding agents", "Multi-model routing", "Agent safety hooks"],
       },
       {
         anchor: "project-ssodam", title: { ko: "쓰담", en: "SSeudam" },
