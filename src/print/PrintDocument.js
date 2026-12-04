@@ -52,7 +52,7 @@ function CredentialGroup({ group, t }) {
           <li key={t(item)}>{t(item)}</li>
         ))}
       </ul>
-      {group.link && <a className="print-link" href={group.link.href}>{t(group.link.label)}</a>}
+      {group.links?.map((link) => <a key={link.href} className="print-link" href={link.href}>{t(link.label)}</a>)}
     </div>
   );
 }

@@ -25,8 +25,8 @@ export const portfolio = {
     title: { ko: "측정으로 고르고 검증해\n출시까지 마치는 신입 개발자", en: "I make evidence-based decisions\nand test before release" },
     summary: { ko: "DB 조회 개선, 2억 4천만 건 데이터 검증, 앱 정식 출시를 해냈습니다. AI 코딩 도구를 활용하되 요구사항과 검증 기준을 정하고 테스트로 반영 여부를 판단합니다.", en: "I improved DB queries, verified 240M records, and shipped an app to production. I use AI coding tools, but I set requirements and validation criteria and let tests decide what is adopted." },
     openSource: {
-      ko: "로그와 실행 흐름을 확인하는 오픈소스 도구 logfire에서 CLI 인증에 환경변수로 지정한 서버 주소를 쓰도록 고친 PR #2260이 테스트와 문서를 포함해 2026년 10월에 병합됐습니다.",
-      en: "My PR #2260 to the open-source logging and execution-tracing tool logfire merged in October 2026, updating CLI authentication to use the server URL from an environment variable, plus tests and docs.",
+      ko: "로그와 실행 흐름을 확인하는 오픈소스 도구 logfire에 기여했습니다. CLI 인증 서버 주소를 고친 PR #2260이 2026년 10월에 병합됐고, 직접 구현한 urllib3 HTTP 요청 계측(PR #2426)은 maintainer가 다시 만들어 12월에 병합했습니다.",
+      en: "I contribute to logfire, an open-source logging and execution-tracing tool. My PR #2260 fixing the CLI auth server URL merged in October 2026, and the urllib3 HTTP request instrumentation I implemented (PR #2426) was recreated by a maintainer and merged in December.",
     },
     profileRole: { ko: "신입 개발자", en: "Junior Software Developer" },
     photoAlt: { ko: "조지관 프로필 사진", en: "Portrait of Jigwan Joe" },
@@ -552,7 +552,7 @@ export const portfolio = {
       { title: { ko: "학력", en: "Education" }, items: [{ ko: "경기대학교 컴퓨터공학부 졸업", en: "B.S. in Computer Engineering, Kyonggi University" }, { ko: "2020.03 — 2026.02 / 학점 4.04/4.5", en: "Mar. 2020 — Feb. 2026 / GPA 4.04/4.5" }] },
       { title: { ko: "자격증", en: "Certificates" }, items: [{ ko: "정보처리기사", en: "Engineer Information Processing" }, "SQLD", "ADsP", "CSTS Foundation Level"] },
       { title: { ko: "연구와 수상", en: "Research & awards" }, items: [{ ko: "한국정보기술학회 논문 2편 공저", en: "Co-author of 2 KIIT conference papers" }, { ko: "2025 산학협력 캡스톤디자인 경진대회 심화캡스톤디자인 부문 은상", en: "2025 Industry-Academia Capstone Design Competition, Advanced Division Silver Prize" }, { ko: "2024 한국정보기술학회 대학생 논문경진대회 우수논문상", en: "2024 KIIT Student Paper Competition, Outstanding Paper Award" }] },
-      { title: { ko: "오픈소스", en: "Open source" }, link: { href: "https://github.com/pydantic/logfire/pull/2260", label: { ko: "병합된 변경 보기", en: "View merged change" } }, items: [{ ko: "로그와 실행 흐름을 확인하는 도구 logfire의 PR #2260 병합(2026.10): CLI 인증이 환경변수로 지정한 서버 주소를 쓰도록 수정하고 테스트와 문서를 추가", en: "PR #2260 merged into the logging and execution-tracing tool logfire (Oct 2026): CLI auth now uses the server URL set by environment variable; added tests and docs" }] },
+      { title: { ko: "오픈소스", en: "Open source" }, links: [{ href: "https://github.com/pydantic/logfire/pull/2260", label: { ko: "#2260 병합된 변경 보기", en: "View merged #2260" } }, { href: "https://github.com/pydantic/logfire/pull/2426", label: { ko: "#2426 구현 보기", en: "View #2426 implementation" } }], items: [{ ko: "로그와 실행 흐름을 확인하는 도구 logfire의 PR #2260 병합(2026.10): CLI 인증이 환경변수로 지정한 서버 주소를 쓰도록 수정하고 테스트와 문서를 추가", en: "PR #2260 merged into the logging and execution-tracing tool logfire (Oct 2026): CLI auth now uses the server URL set by environment variable; added tests and docs" }, { ko: "logfire urllib3 HTTP 요청 계측 구현(PR #2426): maintainer가 원본 저장소 브랜치로 다시 만들어 병합(#2989, 2026.12)", en: "Implemented urllib3 HTTP request instrumentation for logfire (PR #2426); a maintainer recreated it on an upstream branch and merged it (#2989, Dec 2026)" }] },
     ],
   },
   skills: [

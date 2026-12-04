@@ -420,7 +420,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* credentials */
 .credential-grid { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 #projects > .section-heading .section-copy { max-width: none; }
-.credential-evidence { display: inline-block; margin-top: .6rem; color: var(--accent); font-size: .82rem; font-weight: 700; }
+.credential-evidence { display: inline-block; margin-top: .6rem; margin-right: 1rem; color: var(--accent); font-size: .82rem; font-weight: 700; }
 .credential-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
 .credential-card h3 { margin: 0; font-size: 1.05rem; font-weight: 700; }
 .credential-card ul { margin: 1rem 0 0; padding: 0; list-style: none; }
