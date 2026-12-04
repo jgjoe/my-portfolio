@@ -1,10 +1,12 @@
 import profileImage from "../assets/profile.jpg";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
+import OpenSourceCase from "../components/OpenSourceCase";
+import ProjectDetails from "../components/ProjectDetails";
 import { portfolio } from "../portfolioData";
 import { publicAsset } from "../publicAsset";
 
 const PORTFOLIO_URL = "https://jgjoe.github.io/my-portfolio/";
-const PAGE_COUNT = portfolio.projects.featured.length + 1;
+const PAGE_COUNT = portfolio.projects.featured.length + 2;
 
 /* Printed URLs stay readable on one line: drop the scheme, and shorten deep
    GitHub file paths to repo/…/file. The anchor keeps the full address. */
@@ -24,8 +26,9 @@ export default function PrintDocument({ t }) {
     <div className="print-document" aria-hidden="true">
       <SummaryPage t={t} />
       {portfolio.projects.featured.map((project, index) => (
-        <ProjectPage key={project.title} project={project} index={index} t={t} />
+        <ProjectPage key={project.anchor} project={project} index={index} t={t} />
       ))}
+      <AdditionalProjectsPage t={t} />
     </div>
   );
 }
@@ -52,7 +55,6 @@ function CredentialGroup({ group, t }) {
           <li key={t(item)}>{t(item)}</li>
         ))}
       </ul>
-      {group.links?.map((link) => <a key={link.href} className="print-link" href={link.href}>{t(link.label)}</a>)}
     </div>
   );
 }
@@ -62,8 +64,8 @@ function SummaryPage({ t }) {
     <section className="print-page print-summary-page">
       <div className="print-summary-top">
         <div className="print-summary-copy">
-          <h1 className="print-headline">{t(portfolio.siteTitle)}</h1>
-          <p className="print-role">{t(portfolio.hero.subtitle)}</p>
+          <h1 className="print-headline">{t(portfolio.name)}</h1>
+          <p className="print-role">{t(portfolio.hero.profileRole)}</p>
           <div className="print-contact-lines">
             <a href={`mailto:${portfolio.contact.email}`}>{portfolio.contact.email}</a>
             <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
@@ -82,7 +84,10 @@ function SummaryPage({ t }) {
             <p className="print-proof-label">{t(item.copy)}</p>
             <p className="print-proof-project">
               {t({ ko: "상세", en: "Details" })}{" "}
-              {item.targets.map((target) => `p.${portfolio.projects.featured.findIndex((project) => project.anchor === target) + 2}`).join(", ")}
+              {item.targets.map((target) => {
+                const index = portfolio.projects.featured.findIndex((project) => project.anchor === target);
+                return `p.${index >= 0 ? index + 2 : PAGE_COUNT}`;
+              }).join(", ")}
             </p>
           </article>
         ))}
@@ -97,8 +102,8 @@ function SummaryPage({ t }) {
 
       <div className="print-credentials">
         {portfolio.credentials.groups.map((group) => <CredentialGroup key={t(group.title)} group={group} t={t} />)}
-        <p className="print-language">OPIc IH</p>
       </div>
+      <OpenSourceCase t={t} print />
 
       <PageFooter t={t} page={1} />
     </section>
@@ -108,32 +113,23 @@ function SummaryPage({ t }) {
 function ProjectPage({ project, index, t }) {
   const typeItems = Array.isArray(project.type) ? project.type : [project.type];
   const evidenceNotes = project.evidenceNotes.filter((note) => note.showInPrint !== false);
-  const title = project.titleLines
-    ? project.titleLines.map((line) => t(line)).join(" ")
-    : t(project.title);
 
   return (
     <section className="print-page print-project-page">
-      <header className="print-project-head">
+      <header>
         <p className="print-project-meta">
           <span>0{index + 1}</span>
           <span>{typeItems.map((item) => t(item)).join(" · ")}</span>
           <span>{t(project.period)}</span>
         </p>
-        <h2 className="print-project-title">{title}</h2>
-        {project.subtitle && <p className="print-project-subtitle">{t(project.subtitle)}</p>}
-        <p className="print-project-lead">{t(project.lead)}</p>
+        <p className="print-project-subtitle">{t(project.subtitle)}</p>
+        <h2 className="print-project-title">{t(project.title)}</h2>
+        <p className="print-project-lead">{t(project.background)}</p>
+        <p className="print-project-lead"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
       </header>
 
       <div className="print-project-body">
-        <div className="print-project-details">
-          {project.details.map((detail) => (
-            <div className="print-detail" key={t(detail.label)}>
-              <p className="print-detail-label">{t(detail.label)}</p>
-              <p className="print-detail-copy">{t(detail.copy)}</p>
-            </div>
-          ))}
-        </div>
+        <ProjectDetails details={project.details} t={t} />
 
         <div className="print-project-side">
           {/* A diagram explains the solution better than a screenshot, so it wins when both exist. */}
@@ -144,14 +140,6 @@ function ProjectPage({ project, index, t }) {
           ) : (
             <PrintMedia media={project.media} t={t} />
           )}
-          <div className="print-results">
-            {project.results.map((result) => (
-              <div className="print-result" key={t(result.label)}>
-                <strong>{t(result.value)}</strong>
-                <span>{t(result.label)}</span>
-              </div>
-            ))}
-          </div>
           <div className="print-tags print-tech">
             {project.tech.map((tech) => (
               <span key={tech}>{tech}</span>
@@ -169,18 +157,53 @@ function ProjectPage({ project, index, t }) {
             </p>
           ))}
         </div>}
-        <div className="print-evidence-links">
-          {project.links.map((link) => (
-            <span className="print-link" key={link.href}>
-              <a href={link.href}>{t(link.label)}</a>
-              <span className="print-link-url">{displayUrl(link.href)}</span>
-            </span>
-          ))}
-        </div>
+        <PrintLinks links={project.links} t={t} />
       </div>
 
       <PageFooter t={t} page={index + 2} />
     </section>
+  );
+}
+
+function AdditionalProjectsPage({ t }) {
+  return (
+    <section className="print-page print-additional">
+      <h2 className="print-project-title">{t(portfolio.projects.moreTitle)}</h2>
+      {portfolio.projects.more.map((project) => (
+        <article key={project.anchor} className="print-archive">
+          <div>
+            <p className="print-project-subtitle">{t(project.subtitle)}</p>
+            <h3>{t(project.title)}</h3>
+            <p className="print-detail-copy">{t(project.background)}</p>
+            <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
+          </div>
+          <div>
+            <ProjectDetails details={project.details} t={t} />
+            <PrintLinks
+              links={project.links || [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }]}
+              t={t}
+            />
+            <div className="print-tags print-tech">
+              {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+      <PageFooter t={t} page={PAGE_COUNT} />
+    </section>
+  );
+}
+
+function PrintLinks({ links, t }) {
+  return (
+    <div className="print-evidence-links">
+      {links.map((link) => (
+        <span className="print-link" key={link.href}>
+          <a href={link.href}>{t(link.label)}</a>
+          <span className="print-link-url">{displayUrl(link.href)}</span>
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -235,15 +258,17 @@ function PrintMedia({ media, t }) {
             </li>
           ))}
         </ol>
-        <div className="print-flow-callouts">
-          {media.callouts.map((callout) => (
-            <div key={t(callout.label)}>
-              <strong>{t(callout.value)}</strong>
-              <span>{t(callout.label)}</span>
-            </div>
-          ))}
-        </div>
-        <p className="print-caption">{t(media.caption)}</p>
+        {media.callouts && (
+          <div className="print-flow-callouts">
+            {media.callouts.map((callout) => (
+              <div key={t(callout.label)}>
+                <strong>{t(callout.value)}</strong>
+                <span>{t(callout.label)}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        {media.caption && <p className="print-caption">{t(media.caption)}</p>}
       </div>
     );
   }
@@ -251,6 +276,7 @@ function PrintMedia({ media, t }) {
   return (
     <figure className="print-poster">
       <img src={publicAsset(media.src)} alt={t(media.alt)} />
+      {media.caption && <figcaption>{t(media.caption)}</figcaption>}
     </figure>
   );
 }

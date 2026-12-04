@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { portfolio } from "../portfolioData";
 import { reveal } from "../motionPresets";
 import SectionHeading from "../components/SectionHeading";
+import OpenSourceCase from "../components/OpenSourceCase";
 
 export default function CredentialsSection({ t }) {
   return (
@@ -18,10 +19,10 @@ export default function CredentialsSection({ t }) {
             <ul>
               {group.items.map((item) => <li key={t(item)}>{t(item)}</li>)}
             </ul>
-            {group.links?.map((link) => <a key={link.href} className="credential-evidence" href={link.href} target="_blank" rel="noreferrer">{t(link.label)} ↗</a>)}
           </motion.article>
         ))}
       </div>
+      <OpenSourceCase t={t} />
       <motion.div {...reveal} className="skills-panel">
         <p>{t(portfolio.credentials.skillsTitle)}</p>
         <div className="skill-groups">

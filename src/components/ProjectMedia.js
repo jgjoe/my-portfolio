@@ -37,15 +37,17 @@ function DataFlow({ media, t }) {
           </div>
         ))}
       </div>
-      <div className="data-flow-callouts">
-        {media.callouts.map((callout) => (
-          <div key={t(callout.label)}>
-            <strong>{t(callout.value)}</strong>
-            <span>{t(callout.label)}</span>
-          </div>
-        ))}
-      </div>
-      <figcaption>{t(media.caption)}</figcaption>
+      {media.callouts && (
+        <div className="data-flow-callouts">
+          {media.callouts.map((callout) => (
+            <div key={t(callout.label)}>
+              <strong>{t(callout.value)}</strong>
+              <span>{t(callout.label)}</span>
+            </div>
+          ))}
+        </div>
+      )}
+      {media.caption && <figcaption>{t(media.caption)}</figcaption>}
     </figure>
   );
 }
