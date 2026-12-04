@@ -161,14 +161,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   margin: 1.2rem 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.8; word-break: keep-all;
 }
 /* projects */
-#projects { padding-top: 2rem; scroll-margin-top: 4rem; }
+#projects { padding-top: 2rem; scroll-margin-top: 5.5rem; }
 #projects .section-title { margin-top: 0; }
 .project-stack { margin-top: 1.2rem; display: grid; gap: 1.3rem; }
 .project-card {
   display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
   border: 1px solid var(--line); border-radius: 1.5rem; background: var(--surface);
   overflow: hidden; overflow: clip;
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 7.5rem;
 }
 .project-main { padding: clamp(1.5rem, 3.6vw, 2.6rem); }
 .project-visual {
@@ -352,7 +352,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .more-work > h3 { margin: .6rem 0 0; font-size: 1.8rem; font-weight: 700; letter-spacing: -.035em; word-break: keep-all; }
 .archive-grid { margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
 .archive-card {
-  padding: 1.2rem; scroll-margin-top: 6rem;
+  padding: 1.2rem; scroll-margin-top: 7.5rem;
   border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
 }
 .archive-card h4 { margin: 0; font-size: 1.2rem; font-weight: 750; word-break: keep-all; }
@@ -362,7 +362,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* credentials */
 .credential-grid { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 .open-source-case {
-  margin-top: .8rem; padding: clamp(1rem, 2.3vw, 1.6rem); scroll-margin-top: 6rem;
+  margin-top: .8rem; padding: clamp(1rem, 2.3vw, 1.6rem); scroll-margin-top: 7.5rem;
   border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
   color: var(--muted); font-size: .94rem; line-height: 1.6; word-break: keep-all;
 }
@@ -674,9 +674,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-document .open-source-case pre { background: white; padding: 1mm 2mm; }
   .print-document .open-source-case ul { margin: 1mm 0; padding-inline-start: 4mm; }
   .print-document .related-contribution a { color: var(--print-blue-strong); }
+  html[lang="en"] .print-additional { padding-top: 10mm; padding-bottom: 8mm; }
   .print-archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6mm; }
+  /* Each card spans three rows (subtitle, title, body) shared with its neighbour, so titles line up even when one subtitle wraps. */
   .print-archive {
-    display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1mm;
+    grid-row: span 3; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 1mm;
     padding: 3mm 0; margin-top: 2mm; border-top: 1px solid var(--print-line); break-inside: avoid;
   }
   .print-archive h3 { margin: 1mm 0; font-size: 13pt; font-weight: 800; }

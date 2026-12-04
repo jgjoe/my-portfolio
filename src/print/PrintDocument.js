@@ -168,13 +168,11 @@ function AdditionalProjectsPage({ t }) {
       <div className="print-archive-grid">
         {portfolio.projects.more.map((project) => (
           <article key={project.anchor} className="print-archive">
+            <p className="print-project-subtitle">{t(project.subtitle)}</p>
+            <h3>{t(project.title)}</h3>
             <div>
-              <p className="print-project-subtitle">{t(project.subtitle)}</p>
-              <h3>{t(project.title)}</h3>
               <p className="print-detail-copy">{t(project.background)}</p>
               <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
-            </div>
-            <div>
               <ProjectDetails details={project.details} t={t} />
               {(project.links || project.media) && (
                 <PrintLinks
