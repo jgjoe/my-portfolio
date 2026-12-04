@@ -170,6 +170,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   overflow: hidden; overflow: clip;
   scroll-margin-top: 7.5rem;
 }
+/* The first card of each group also brings its section title into view under the fixed header. */
+.project-stack > .project-card:first-child { scroll-margin-top: 11.5rem; }
 .project-main { padding: clamp(1.5rem, 3.6vw, 2.6rem); }
 .project-visual {
   padding: clamp(1rem, 2vw, 1.5rem); padding-top: clamp(1.5rem, 3.6vw, 2.6rem);
@@ -355,6 +357,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   padding: 1.2rem; scroll-margin-top: 7.5rem;
   border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
 }
+.archive-card:nth-child(-n + 2) { scroll-margin-top: 10.5rem; }
 .archive-card h4 { margin: 0; font-size: 1.2rem; font-weight: 750; word-break: keep-all; }
 .archive-card .project-purpose { font-size: .8rem; }
 .archive-card .project-background, .archive-card .project-role { font-size: .88rem; }
@@ -456,6 +459,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero-copy h1 { font-size: clamp(2.55rem, 11vw, 3.55rem); }
   .query-comparison { grid-template-columns: 1fr; }
   .archive-grid { grid-template-columns: 1fr; }
+  .project-stack > .project-card:first-child { scroll-margin-top: 10rem; }
+  .archive-card:nth-child(2) { scroll-margin-top: 7.5rem; }
   .project-meta { flex-direction: column; gap: .25rem; }
   .architecture-flow { grid-template-columns: 1fr 1fr; }
   .architecture-stage:nth-child(2) .architecture-arrow { display: none; }

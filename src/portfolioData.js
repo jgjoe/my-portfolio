@@ -56,7 +56,7 @@ export const portfolio = {
       },
       {
         title: { ko: "AI 개선안은 평가로 고릅니다", en: "Evaluate AI changes before adoption" },
-        copy: { ko: "고정 질문으로 정책 검색과 업무 분석 AI를 시험하고, 결과가 나아진 변경을 골랐습니다.", en: "I tested policy retrieval and business analytics AI on fixed questions, then adopted the changes that improved results." },
+        copy: { ko: "고정 질문으로 업무 분석과 정책 검색 AI를 시험하고, 결과가 나아진 변경을 골랐습니다.", en: "I tested business analytics and policy retrieval AI on fixed questions, then adopted the changes that improved results." },
         targets: ["project-traceverity", "project-benefit-compass"]
       },
       {
@@ -349,6 +349,7 @@ export const portfolio = {
         role: { ko: "공통 계산 규칙을 정하고 실제 업무 로그 두 종의 지표를 독립 계산 결과와 대조해 불일치가 없음을 확인했습니다.", en: "I set shared calculation rules and cross-checked metrics on two real business logs against independent calculations, with no mismatches." },
         background: { ko: "업무 로그를 분석할 때 웹 화면과 AI가 같은 질문에 서로 다른 숫자를 내놓지 않게 하고자 했습니다.", en: "I wanted the web dashboard and the AI to agree on the numbers when answering questions about the same business logs." },
         tech: ["Python", "DuckDB", "FastAPI", "React", "Power BI", "MCP", "PM4Py"],
+        detailLabel: { ko: "판단과 근거 보기: 불러오기 성능 전후", en: "See decisions and evidence: import speed before and after" },
         details: [
           { label: "projectProcess", steps: [
             { ko: "웹과 AI가 공통 계산 엔진의 결과만 읽도록 정했습니다. PM4Py로 업무 단계와 소요 시간, 재작업의 정의를 맞춘 뒤 대조했습니다.", en: "I required the web and AI to read from one calculation engine. I aligned the definitions for workflow steps, durations, and rework before cross-checking them with PM4Py." },
