@@ -132,7 +132,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 전체 주문 테이블을 읽었습니다. 저는 후속 계획을 승인했고, AI 에이전트가 SQL을 바꾸고 측정했습니다. 같은 인덱스와 로컬 Oracle의 생성 주문 60만 건에서 주문 1만 건인 회원의 첫 10건을 비교했습니다.", en: "The query still scanned the full orders table. I approved the follow-up plan; an AI agent changed and measured the SQL. With the same indexes and 600,000 generated orders on local Oracle, the test fetched the first 10 orders for a user with 10,000." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 전체 주문 테이블을 읽었습니다. 저는 후속 계획을 승인했고, AI 에이전트가 SQL을 바꾸고 측정했습니다. 같은 인덱스와 로컬 Oracle의 생성 주문 60만 건에서 해당 회원의 첫 10건을 비교했습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. I approved the follow-up plan; an AI agent changed and measured the SQL. With the same indexes and 600,000 generated orders on local Oracle, the test fetched the first 10 orders for that user." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -347,7 +347,7 @@ export const portfolio = {
         details: [
           { label: "projectProcess", steps: [
             { ko: "웹과 AI가 공통 계산 엔진의 결과만 읽도록 정했습니다. PM4Py로 업무 단계와 소요 시간, 재작업의 정의를 맞춘 뒤 대조했습니다.", en: "I required the web and AI to read from one calculation engine. I aligned the definitions for workflow steps, durations, and rework before cross-checking them with PM4Py." },
-            { ko: "AI는 읽기 전용 조회로 제한하고, 고정 질문 12개를 연결 방식별로 3회씩 반복했습니다. 수치와 근거 기록 번호가 맞는 구조화 답변은 직접 연결 24/36에서 35/36, MCP 연결 24/36에서 36/36으로 늘었습니다.", en: "I kept AI lookups read-only and tested 12 fixed questions three times per route. With revised guidance, structured answers with the correct figures and evidence IDs improved from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 via MCP." },
+            { ko: "AI는 읽기 전용 조회로 제한하고, 고정 질문 12개를 연결 방식별로 3회씩 반복했습니다. 도구 안내를 고친 뒤 수치와 근거 기록 번호가 맞는 구조화 답변은 직접 연결 24/36에서 35/36, MCP 연결 24/36에서 36/36으로 늘었습니다.", en: "I kept AI lookups read-only and tested 12 fixed questions three times per route. With revised guidance, structured answers with the correct figures and evidence IDs improved from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 via MCP." },
           ] },
           { label: "projectRecovery", copy: { ko: "가장 느렸던 불러오기에서 중복 읽기와 시각 변환을 줄인 수정안을 채택했습니다. 같은 PC의 200만 이벤트 실험 로그에서 불러오기 중앙값이 24.1초에서 14.8초로 줄었고, 실제 로그 두 종과 실험 로그의 분석 결과는 전후 일치했습니다.", en: "Import was the bottleneck. I adopted a change that reduced repeated reads and timestamp conversions. On the same PC with two million synthetic events, median import time fell from 24.1 to 14.8 seconds, while analysis outputs matched on both real logs and the synthetic logs." } },
           { label: "projectLearning", copy: { ko: "가장 느릴 것으로 예상한 단계는 집계였지만, 실제로 측정해 보니 불러오기가 가장 느렸습니다. 무엇을 고칠지는 예상이 아니라 측정으로 정해야 한다는 점을 배웠습니다.", en: "I expected aggregation to be the slowest step, but measurement showed that loading was. I learned to decide what to optimize from measurements, not expectations." } },
@@ -385,14 +385,14 @@ export const portfolio = {
         details: [
           { label: "projectProcess", steps: [
             { ko: "공식 정책 13,589개를 한 검색 경로에 담고 검색된 정책만 근거로 답하도록 요구사항을 정했습니다.", en: "I set requirements for one search path across 13,589 official policies and answers grounded only in retrieved policies." },
-            { ko: "운영과 같은 검색 조건에서 출처별 고정 질문으로 후보를 비교했습니다.", en: "I compared candidates on fixed questions for each source under the same conditions as the public search service." },
+            { ko: "공개 데모와 같은 검색 조건에서 출처별 고정 질문으로 후보를 비교했습니다.", en: "I compared candidates on fixed questions for each source under the same conditions as the public search service." },
           ] },
           { label: "projectRecovery", copy: { ko: "후보 문서를 다시 정렬하는 모델은 온통청년 지표를 떨어뜨렸습니다. 대신 단어 일치에 가점을 주는 보정이 두 출처에서 모두 개선되는지 확인했고, 검증한 검색 경로를 공개 데모에 단계적으로 반영했습니다.", en: "A reranker hurt Youth Policy results. I confirmed that a small boost for keyword matches helped both sources instead, then rolled the tested search path out to the public demo in stages." } },
           { label: "projectLearning", copy: { ko: "새 검색 모델을 넣는 것보다 같은 조건에서 두 출처 모두에 도움이 된 변경을 고르는 일이 더 중요했습니다.", en: "I learned that choosing a change that helped both sources under the same test conditions mattered more than adding a new search model." } },
         ],
         evidenceNotes: [
           { label: { ko: "지표 뜻", en: "Metric meaning" }, copy: { ko: "Recall@10은 각 질문의 정답 정책이 상위 10개 검색 결과 안에 포함된 비율입니다.", en: "Recall@10 is the share of queries whose labeled gold policy appears within the top 10 search results." } },
-          { label: { ko: "비교 조건", en: "Comparison" }, copy: { ko: "문서 기반 평가셋의 온통청년 60문항과 정부24 21문항을 고정하고, 실서비스와 같은 검색 조건에서 키워드 보정 전후와 재순위 모델 후보를 비교했습니다.", en: "Using fixed document-based sets of 60 Youth Policy queries and 21 Gov24 queries, I compared keyword boosting and reranker candidates under the same retrieval conditions as the live service." } },
+          { label: { ko: "비교 조건", en: "Comparison" }, copy: { ko: "문서 기반 평가셋의 온통청년 60문항과 정부24 21문항을 고정하고, 공개 데모와 같은 검색 조건에서 키워드 보정 전후와 재순위 모델 후보를 비교했습니다.", en: "Using fixed document-based sets of 60 Youth Policy queries and 21 Gov24 queries, I compared keyword boosting and reranker candidates under the same retrieval conditions as the public demo." } },
         ],
         architecture: {
           variant: "decision",
@@ -427,7 +427,7 @@ export const portfolio = {
             { ko: "촬영으로 날짜 후보를 읽고 식품 기록은 기기에 저장하도록 구현안을 정했습니다.", en: "I chose on-device recognition to read candidate dates from photos and local storage for food records." },
             { ko: "Galaxy A32에서 백업과 복원, 위젯을 확인했고, 관찰에서 불편을 겪은 두 사용자에게 수정한 네 흐름을 다시 부탁해 여덟 번 모두 완료하는지 확인했습니다.", en: "I verified backup, restore, and widgets on a Galaxy A32. The two users who hit usability issues retried four corrected flows and completed all eight attempts." },
           ] },
-          { label: "projectRecovery", copy: { ko: "날짜를 잘못 읽는 사례를 발견해 차기 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣고 실기기에서 검사한 뒤 ONEstore에 재출시했습니다.", en: "I held the next release after finding misread dates. I added a confirm-before-save step, tested on a real device, and re-released on ONEstore." } },
+          { label: "projectRecovery", copy: { ko: "날짜를 잘못 읽는 사례를 발견해 차기 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했습니다.", en: "I held the next release after finding misread dates. I added a confirm-before-save step, verified it with tests, and re-released on ONEstore." } },
           { label: "projectLearning", copy: { ko: "앱은 출시로 끝나지 않았습니다. 실제 사용에서 드러난 불편을 고친 뒤 같은 흐름을 다시 확인하는 것까지 제품 개발이라는 점을 배웠습니다.", en: "Shipping was not the end. I learned that product development includes fixing issues found in real use and checking those same workflows again." } },
         ],
         evidenceNotes: [
