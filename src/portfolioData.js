@@ -493,7 +493,7 @@ export const portfolio = {
             { ko: "Gemini로 일기에서 감정을 파악하고 TMDB에서 그 감정에 맞는 영화를 찾았습니다. 추천 이력은 브라우저에 남겼습니다.", en: "Gemini identified the mood and TMDB supplied matching films. Recommendation history stayed in the browser." },
             { ko: "백엔드를 Cloud Run에 배포하고 GitHub Actions로 프론트엔드 배포를 자동화했습니다.", en: "I deployed the backend on Cloud Run and automated frontend deployment with GitHub Actions." },
           ] },
-          { label: "projectLearning", copy: { ko: "혜택나침반과 Movie Diary를 배포하며 기능만큼 배포 경계를 확인하는 일이 중요하다는 점을 배웠습니다. Movie Diary에서는 API 키를 서버에만 뒀습니다.", en: "Deploying BenefitCompass and Movie Diary taught me to check how an app is deployed, not just what it does. In Movie Diary, I kept API keys on the server." } },
+          { label: "projectLearning", copy: { ko: "혜택나침반과 Movie Diary를 공개 데모로 배포하며, 기능 구현만큼 배포가 안전한지와 어떤 정보를 서버에만 둬야 하는지 확인하는 일이 중요하다는 점을 배웠습니다. Movie Diary에서는 API 키를 서버 환경변수에 뒀습니다.", en: "Deploying BenefitCompass and Movie Diary as public demos taught me that getting the features to work is only part of the job. I also need to verify that the deployment is safe and check what information should stay on the server. In Movie Diary, I kept the API keys in server-side environment variables." } },
         ],
         tech: ["React", "FastAPI", "Cloud Run"],
         links: [{ href: "https://github.com/jgjoe/movie-diary#readme", label: "GitHub" }],
