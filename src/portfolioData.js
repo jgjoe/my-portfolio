@@ -63,9 +63,50 @@ export const portfolio = {
       },
     ]
   },
+  aiFlow: {
+    title: { ko: "AI는 이렇게 씁니다", en: "How I work with AI tools" },
+    tools: { ko: "사용 도구: Claude Code, Codex", en: "Tools: Claude Code, Codex" },
+    steps: [
+      {
+        mine: true,
+        actor: { ko: "제가", en: "Me" },
+        title: { ko: "기준을 정합니다", en: "I set the criteria" },
+        short: { ko: "요구사항·판정 기준 설정", en: "I set requirements and criteria" },
+        copy: { ko: "요구사항과 판정 기준을 먼저 정합니다.", en: "I define the requirements and pass/fail criteria first." },
+        link: { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/db-tuning.md", label: { ko: "Build Your Health 측정 설계", en: "Build Your Health measurement design" } },
+      },
+      {
+        actor: { ko: "AI 도구", en: "AI tool" },
+        title: { ko: "AI가 구현합니다", en: "AI implements" },
+        short: { ko: "AI 구현", en: "AI implements" },
+        copy: { ko: "AI 코딩 도구가 코드를 씁니다.", en: "An AI coding tool writes the code." },
+        link: { href: "https://github.com/jgjoe/build-your-health/pull/8", label: { ko: "Build Your Health 병합 PR #8", en: "Build Your Health merged PR #8" } },
+      },
+      {
+        actor: { ko: "별도 세션", en: "Separate session" },
+        title: { ko: "분리해 검토합니다", en: "A separate session reviews" },
+        short: { ko: "분리된 세션의 읽기 전용 검토", en: "Read-only review in a separate session" },
+        copy: { ko: "구현과 분리된 세션이 읽기 전용으로 검토합니다.", en: "A session separate from the implementation reviews the changes read-only." },
+      },
+      {
+        actor: { ko: "AI 도구", en: "AI tool" },
+        title: { ko: "테스트·측정", en: "Test and measure" },
+        short: { ko: "테스트·측정", en: "Test and measure" },
+        copy: { ko: "테스트와 측정으로 결과를 냅니다.", en: "Tests and measurements produce the results." },
+        link: { href: "https://github.com/jgjoe/seoul-bike-data-pipeline/blob/main/docs/production-validation.md", label: { ko: "공공자전거 건수 대조 기록", en: "Seoul bike count reconciliation" } },
+      },
+      {
+        mine: true,
+        actor: { ko: "제가", en: "Me" },
+        title: { ko: "채택하거나 보류합니다", en: "I adopt or hold" },
+        short: { ko: "채택·보류(push·배포는 제가 승인)", en: "I adopt or hold (I approve push and deploy)" },
+        copy: { ko: "결과를 보고 정하고, push·배포는 제가 승인합니다.", en: "I decide from the results and approve every push and deployment." },
+        link: { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", label: { ko: "오늘도 신선 배포 보류 기록", en: "Fridge D-Day release hold record" } },
+      },
+    ],
+  },
   projects: {
     title: { ko: "대표 프로젝트", en: "Selected projects" },
-    intro: { ko: "구현에는 AI 코딩 도구를 함께 썼습니다. 요구사항과 검증 기준을 정하고, 결과를 확인해 채택한 것은 제가 했습니다.", en: "I used AI coding tools for implementation. I set the requirements and verification criteria, then checked and adopted the results." },
     featured: [
       {
         "anchor": "project-build-health",
@@ -424,12 +465,6 @@ export const portfolio = {
         role: { ko: "Gemini로 일기의 감정을 분석하고 TMDB에서 맞는 영화를 찾아 추천하는 서비스입니다. 백엔드는 Cloud Run에, 프런트엔드는 GitHub Actions로 배포했고, API 키는 서버 환경변수에만 뒀습니다.", en: "A service that reads the mood of a diary entry with Gemini and finds matching films on TMDB. I deployed the backend on Cloud Run and the frontend with GitHub Actions, and kept the API keys in server-side environment variables." },
         tech: ["React", "FastAPI", "Cloud Run"],
         links: [{ href: "https://github.com/jgjoe/movie-diary#readme", label: "GitHub" }],
-      },
-      {
-        anchor: "project-ai-workflow", title: { ko: "AI 코딩 도구 사용 방식", en: "How I Use AI Coding Tools" },
-        subtitle: { ko: "구현과 검토를 나누고, 배포는 직접 승인합니다", en: "Implementation and review are separate, and I approve deployments myself" },
-        role: { ko: "AI 코딩 도구를 쓸 때 다른 회사 모델이 읽기 전용으로 검토하게 하고, push·배포·외부 공개는 제가 직접 승인합니다.", en: "When I use AI coding tools, a model from another provider reviews the changes read-only, and I approve every push, deployment, and public release myself." },
-        tech: [],
       },
     ],
   },

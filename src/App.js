@@ -7,6 +7,7 @@ import EvidenceModal from "./components/EvidenceModal";
 import ModalGallery from "./components/ModalGallery";
 import HeroSection from "./sections/HeroSection";
 import ProofSection from "./sections/ProofSection";
+import AiWorkflow from "./components/AiWorkflow";
 import ProjectsSection from "./sections/ProjectsSection";
 import CredentialsSection from "./sections/CredentialsSection";
 import ContactSection from "./sections/ContactSection";
@@ -53,6 +54,7 @@ function App() {
         <main id="main-content">
           <HeroSection t={t} />
           <ProofSection t={t} />
+          <AiWorkflow t={t} />
           <ProjectsSection
             t={t}
             onOpenMedia={setModalMedia}

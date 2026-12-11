@@ -69,7 +69,15 @@ function SummaryPage({ t }) {
           <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
           <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
         </div>
-        <p className="print-ai-note">{t(portfolio.projects.intro)}</p>
+        <div className="print-ai-flow">
+          <p className="print-ai-flow-title">{t(portfolio.aiFlow.title)}</p>
+          <ol>
+            {portfolio.aiFlow.steps.map((step) => (
+              <li key={step.title.ko} className={step.mine ? "is-mine" : undefined}>{t(step.short)}</li>
+            ))}
+          </ol>
+          <p className="print-ai-flow-tools">{t(portfolio.aiFlow.tools)}</p>
+        </div>
       </div>
 
       <h2 className="print-section-title">{t(portfolio.proof.title)}</h2>
