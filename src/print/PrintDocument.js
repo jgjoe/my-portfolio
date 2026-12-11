@@ -73,11 +73,12 @@ function SummaryPage({ t }) {
           <p className="print-ai-flow-title">{t(portfolio.aiFlow.title)}</p>
           <p className="print-ai-flow-note">{t(portfolio.aiFlow.note)}</p>
           <ol>
-            {portfolio.aiFlow.steps.map((step) => (
-              <li key={step.title.ko} className={step.mine ? "is-mine" : undefined}>{t(step.short)}</li>
+            {portfolio.aiFlow.stages.map((stage) => (
+              <li key={t(stage.items[0].role)} className={stage.human ? "is-mine" : undefined}>
+                {stage.items.map((item) => t(item.short)).join(" · ")}
+              </li>
             ))}
           </ol>
-          <p className="print-ai-flow-tools">{t(portfolio.aiFlow.tools)}</p>
         </div>
       </div>
 
