@@ -170,9 +170,8 @@ function AdditionalProjectsPage({ t }) {
             <p className="print-project-subtitle">{t(project.subtitle)}</p>
             <h3>{t(project.title)}</h3>
             <div>
-              <p className="print-detail-copy">{t(project.background)}</p>
+              {project.background && <p className="print-detail-copy">{t(project.background)}</p>}
               <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
-              <ProjectDetails details={project.details} t={t} />
               {(project.links || project.media) && (
                 <PrintLinks
                   links={[
@@ -182,9 +181,11 @@ function AdditionalProjectsPage({ t }) {
                   t={t}
                 />
               )}
-              <div className="print-tags print-tech">
-                {project.tech.map((tech) => <span key={t(tech)}>{t(tech)}</span>)}
-              </div>
+              {project.tech.length > 0 && (
+                <div className="print-tags print-tech">
+                  {project.tech.map((tech) => <span key={t(tech)}>{t(tech)}</span>)}
+                </div>
+              )}
             </div>
           </article>
         ))}
