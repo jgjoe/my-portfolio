@@ -71,6 +71,7 @@ function SummaryPage({ t }) {
         </div>
         <div className="print-ai-flow">
           <p className="print-ai-flow-title">{t(portfolio.aiFlow.title)}</p>
+          <p className="print-ai-flow-note">{t(portfolio.aiFlow.note)}</p>
           <ol>
             {portfolio.aiFlow.steps.map((step) => (
               <li key={step.title.ko} className={step.mine ? "is-mine" : undefined}>{t(step.short)}</li>

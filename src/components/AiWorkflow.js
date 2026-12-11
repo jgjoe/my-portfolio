@@ -1,13 +1,14 @@
 import { portfolio } from "../portfolioData";
 
 export default function AiWorkflow({ t }) {
-  const { title, tools, steps } = portfolio.aiFlow;
+  const { title, tools, note, steps } = portfolio.aiFlow;
   return (
     <section className="section-shell ai-flow" aria-labelledby="ai-flow-title">
       <div className="ai-flow-head">
         <h2 id="ai-flow-title" className="ai-flow-title">{t(title)}</h2>
         <p className="ai-flow-tools">{t(tools)}</p>
       </div>
+      <p className="ai-flow-note">{t(note)}</p>
       <ol className="ai-flow-steps">
         {steps.map((step, index) => (
           <li key={step.title.ko} className={`ai-flow-step${step.mine ? " is-mine" : ""}`}>
