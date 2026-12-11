@@ -70,7 +70,6 @@ function SummaryPage({ t }) {
           <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
         </div>
       </div>
-      <p className="print-summary-text">{t(portfolio.hero.summary)}</p>
 
       <h2 className="print-section-title">{t(portfolio.proof.title)}</h2>
       <div className="print-proof-row">
@@ -92,7 +91,7 @@ function SummaryPage({ t }) {
       <div className="print-skills">
         <h2 className="print-section-title">{t(portfolio.credentials.skillsTitle)}</h2>
         <div className="print-tags">
-          {portfolio.printSummary.skills.map((item) => <span key={item}>{item}</span>)}
+          {portfolio.printSummary.skills.map((item) => <span key={t(item)}>{t(item)}</span>)}
         </div>
       </div>
 
@@ -138,7 +137,7 @@ function ProjectPage({ project, index, t }) {
           )}
           <div className="print-tags print-tech">
             {project.tech.map((tech) => (
-              <span key={tech}>{tech}</span>
+              <span key={t(tech)}>{t(tech)}</span>
             ))}
           </div>
         </div>
@@ -176,12 +175,15 @@ function AdditionalProjectsPage({ t }) {
               <ProjectDetails details={project.details} t={t} />
               {(project.links || project.media) && (
                 <PrintLinks
-                  links={project.links || [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }]}
+                  links={[
+                    ...(project.links || []),
+                    ...(project.media ? [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }] : []),
+                  ]}
                   t={t}
                 />
               )}
               <div className="print-tags print-tech">
-                {project.tech.map((tech) => <span key={tech}>{tech}</span>)}
+                {project.tech.map((tech) => <span key={t(tech)}>{t(tech)}</span>)}
               </div>
             </div>
           </article>

@@ -6,7 +6,7 @@ export default function ProofSection({ t }) {
       <ul className="proof-links">
         {portfolio.proof.items.map((item) => (
           <li key={item.target}>
-            <a href={`#${item.target}`}>{t(item.label)}</a>
+            <a href={`#${item.target}`}>{t(item.label)}<span aria-hidden="true">↓</span></a>
           </li>
         ))}
       </ul>

@@ -123,11 +123,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   line-height: 1.08; letter-spacing: -.04em; font-weight: 800;
   word-break: keep-all; text-wrap: balance;
 }
-.hero-summary {
-  max-width: 68ch; margin: .9rem 0 0;
-  color: var(--muted); font-size: clamp(1rem, 1.8vw, 1.15rem);
-  line-height: 1.65; word-break: keep-all;
-}
 .hero-source { display: inline-flex; align-items: center; min-height: 2.5rem; color: var(--blue); font-size: .88rem; font-weight: 750; }
 .hero-actions { margin-top: .85rem; display: flex; flex-wrap: wrap; gap: .4rem .65rem; }
 .button {
@@ -145,10 +140,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .profile-role { margin: .12rem 0 0; color: var(--blue); font-size: .93rem; font-weight: 800; line-height: 1.45; word-break: keep-all; }
 
 /* proof */
-.proof-section { padding-block: .5rem; border-block: 1px solid var(--line); }
-.proof-links { display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
-.proof-links a { display: inline-flex; min-height: 2.65rem; align-items: center; color: var(--muted); font-size: .86rem; font-weight: 750; word-break: keep-all; }
-.proof-links a:hover, .hero-source:hover, .inline-sources a:hover { color: var(--blue-strong); text-decoration: underline; text-underline-offset: .18em; }
+.proof-section { padding-block: .6rem 1rem; }
+.proof-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.proof-links a {
+  display: inline-flex; min-height: 2.65rem; align-items: center; gap: .5rem; padding: .45rem .9rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  color: var(--ink); font-size: .88rem; font-weight: 750; line-height: 1.3; word-break: keep-all;
+  transition: border-color .16s ease, color .16s ease;
+}
+.proof-links a span { color: var(--blue); font-weight: 800; }
+.proof-links a:hover { border-color: var(--blue); color: var(--blue-strong); }
+.hero-source:hover, .inline-sources a:hover { color: var(--blue-strong); text-decoration: underline; text-underline-offset: .18em; }
 
 /* generic section */
 .section-heading { max-width: 760px; }
@@ -482,13 +484,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .theme-switch { display: none; }
   .hero-section { padding-top: 5rem; padding-bottom: 1rem; }
   .hero-copy h1 { font-size: clamp(2.1rem, 9.5vw, 2.45rem); line-height: 1.03; }
-  .hero-summary { margin-top: .7rem; font-size: .98rem; line-height: 1.5; }
-  .hero-actions { margin-top: .7rem; gap: .18rem .45rem; }
-  .hero-actions .button { padding-inline: .68rem; }
-  .hero-source { margin-right: auto; }
+  .hero-actions { margin-top: .7rem; flex-wrap: nowrap; gap: .3rem; }
+  .hero-actions .button { padding-inline: .7rem; flex: none; }
+  .hero-source { flex: none; padding-inline: .1rem; font-size: .8rem; white-space: nowrap; }
   .profile-name { font-size: 1.1rem; }
-  .proof-links { gap: 0 .85rem; }
-  .proof-links a { min-height: 2.25rem; font-size: .8rem; }
+  .proof-links { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  .proof-links a { min-height: 3rem; padding: .4rem .7rem; border-radius: .8rem; justify-content: space-between; font-size: .8rem; }
   .project-visual { padding-inline: .75rem; }
   .modal-gallery { justify-content: flex-start; }
   .modal-gallery img { flex-basis: 82%; }
@@ -577,7 +578,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     margin: 3mm 0 0; font-size: 22pt; font-weight: 800; line-height: 1.15;
     letter-spacing: -.025em; white-space: pre-line;
   }
-  .print-summary-text { margin: 3mm 0 0; color: var(--print-muted); font-size: 9.2pt; line-height: 1.55; }
   .print-profile { padding: 4mm; border: 1px solid var(--print-line); border-radius: 3mm; background: var(--print-soft); }
   .print-profile-top { display: flex; align-items: center; gap: 4mm; }
   .print-name { margin: 0; font-size: 12.5pt; font-weight: 800; }
@@ -626,7 +626,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-summary-page .print-role { font-size: 10pt; }
   .print-summary-page .print-contact-lines { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1mm 3mm; text-align: left; font-size: 8.5pt; }
   .print-summary-page .print-contact-lines a { color: var(--print-blue-strong); }
-  .print-summary-page .print-summary-text { margin-top: 3mm; font-size: 10pt; line-height: 1.4; }
   .print-summary-page .print-section-title { margin-top: 3mm; font-size: 10pt; }
   /* Five cards: three across, then two wider, so the grid stays balanced and the page keeps its height. */
   .print-summary-page .print-proof-row { margin-top: 2mm; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3mm; }
