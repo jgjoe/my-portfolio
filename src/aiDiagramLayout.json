@@ -1,0 +1,412 @@
+{
+ "wide": {
+  "W": 1160,
+  "H": 760,
+  "narrow": false,
+  "nodes": [
+   {
+    "id": "gate1",
+    "x": 112,
+    "y": 16,
+    "w": 200,
+    "h": 96,
+    "kind": "human"
+   },
+   {
+    "id": "lead",
+    "x": 112,
+    "y": 144,
+    "w": 200,
+    "h": 96,
+    "kind": "focal"
+   },
+   {
+    "id": "ui",
+    "x": 376,
+    "y": 272,
+    "w": 200,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "build",
+    "x": 376,
+    "y": 388,
+    "w": 200,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "daily",
+    "x": 640,
+    "y": 516,
+    "w": 200,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "final",
+    "x": 904,
+    "y": 516,
+    "w": 200,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "gate2",
+    "x": 904,
+    "y": 16,
+    "w": 200,
+    "h": 96,
+    "kind": "human"
+   }
+  ],
+  "edges": [
+   {
+    "d": "M212 112 V144"
+   },
+   {
+    "d": "M312 176 H344 Q352 176 352 184 V312 Q352 320 360 320 H376"
+   },
+   {
+    "d": "M312 208 H328 Q336 208 336 216 V428 Q336 436 344 436 H376"
+   },
+   {
+    "d": "M576 320 H764 Q772 320 772 328 V516"
+   },
+   {
+    "d": "M576 436 H700 Q708 436 708 444 V516"
+   },
+   {
+    "d": "M840 564 H904"
+   },
+   {
+    "d": "M1004 516 V112"
+   },
+   {
+    "d": "M1004 612 V644 Q1004 652 996 652 H484 Q476 652 476 644 V484",
+    "loop": true
+   }
+  ],
+  "labels": [
+   {
+    "key": "delegate",
+    "cx": 362,
+    "cy": 232,
+    "side": "r"
+   },
+   {
+    "key": "review",
+    "cx": 670,
+    "cy": 296,
+    "side": "c"
+   },
+   {
+    "key": "pass",
+    "cx": 1014,
+    "cy": 300,
+    "side": "r"
+   },
+   {
+    "key": "reject",
+    "cx": 740,
+    "cy": 626,
+    "side": "c",
+    "loop": true
+   }
+  ],
+  "hook": {
+   "x": 872,
+   "y": 72,
+   "anchor": "end"
+  },
+  "legendY": 700,
+  "lanes": [
+   {
+    "id": "human",
+    "y0": 0,
+    "y1": 128
+   },
+   {
+    "id": "lead",
+    "y0": 128,
+    "y1": 256
+   },
+   {
+    "id": "exec",
+    "y0": 256,
+    "y1": 500
+   },
+   {
+    "id": "verify",
+    "y0": 500,
+    "y1": 676
+   }
+  ],
+  "gutter": 96
+ },
+ "narrow": {
+  "W": 360,
+  "H": 1068,
+  "narrow": true,
+  "nodes": [
+   {
+    "id": "gate1",
+    "x": 24,
+    "y": 0,
+    "w": 240,
+    "h": 96,
+    "kind": "human"
+   },
+   {
+    "id": "lead",
+    "x": 24,
+    "y": 124,
+    "w": 240,
+    "h": 96,
+    "kind": "focal"
+   },
+   {
+    "id": "ui",
+    "x": 24,
+    "y": 300,
+    "w": 240,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "build",
+    "x": 24,
+    "y": 416,
+    "w": 240,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "daily",
+    "x": 24,
+    "y": 584,
+    "w": 240,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "final",
+    "x": 24,
+    "y": 700,
+    "w": 240,
+    "h": 96,
+    "kind": "ai"
+   },
+   {
+    "id": "gate2",
+    "x": 24,
+    "y": 844,
+    "w": 240,
+    "h": 96,
+    "kind": "human"
+   }
+  ],
+  "edges": [
+   {
+    "d": "M144 96 V124"
+   },
+   {
+    "d": "M144 220 V268"
+   },
+   {
+    "d": "M144 524 V584"
+   },
+   {
+    "d": "M144 680 V700"
+   },
+   {
+    "d": "M144 796 V844"
+   },
+   {
+    "d": "M264 748 H304 Q312 748 312 740 V404 Q312 396 304 396 H276",
+    "loop": true
+   }
+  ],
+  "labels": [
+   {
+    "key": "delegate",
+    "cx": 154,
+    "cy": 236,
+    "side": "r"
+   },
+   {
+    "key": "review",
+    "cx": 154,
+    "cy": 538,
+    "side": "r"
+   },
+   {
+    "key": "pass",
+    "cx": 154,
+    "cy": 812,
+    "side": "r"
+   },
+   {
+    "key": "rejectShort",
+    "cx": 320,
+    "cy": 556,
+    "side": "r",
+    "loop": true
+   }
+  ],
+  "hook": {
+   "x": 180,
+   "y": 968,
+   "anchor": "middle"
+  },
+  "legendY": 992,
+  "zones": [
+   {
+    "id": "exec",
+    "x": 12,
+    "y": 268,
+    "w": 264,
+    "h": 256
+   }
+  ]
+ },
+ "strings": {
+  "ko": {
+   "lanes": {
+    "human": "사람",
+    "lead": "조율",
+    "exec": "실행",
+    "verify": "검증"
+   },
+   "nodes": {
+    "gate1": {
+     "tag": "기준",
+     "name": "제가",
+     "l1": "요구사항과 판정 기준을",
+     "l2": "먼저 정합니다"
+    },
+    "lead": {
+     "tag": "리드",
+     "name": "Claude Opus",
+     "l1": "계획·위임·판단",
+     "l2": "조율에 강한 Claude"
+    },
+    "ui": {
+     "tag": "화면",
+     "name": "Claude Sonnet",
+     "l1": "화면·디자인 작업",
+     "l2": "리드가 위임"
+    },
+    "build": {
+     "tag": "구현",
+     "name": "Codex",
+     "l1": "출력·커밋으로 보고",
+     "l2": "구현에 강한 Codex"
+    },
+    "daily": {
+     "tag": "일상 검토",
+     "name": "Gemini",
+     "l1": "읽기 전용 교차 검토",
+     "badge": "리드·구현과 다른 회사"
+    },
+    "final": {
+     "tag": "최종 검수",
+     "name": "Codex 상위 모델",
+     "l1": "읽기 전용·작성과 분리",
+     "badge": "구현과 같은 회사"
+    },
+    "gate2": {
+     "tag": "승인",
+     "name": "제가",
+     "l1": "push·배포·외부 공개를",
+     "l2": "직접 승인합니다"
+    }
+   },
+   "labels": {
+    "delegate": "위임",
+    "review": "검토 요청",
+    "pass": "통과",
+    "reject": "반려 · 재작업",
+    "rejectShort": "반려"
+   },
+   "hook": "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다",
+   "legend": {
+    "human": "사람 단계",
+    "lead": "리드(조율)",
+    "flow": "전달·위임",
+    "loop": "반려 루프"
+   },
+   "title": "AI 작업 체계 구조도",
+   "desc": "사람이 기준을 정하면 리드 Claude Opus가 구현(Codex)과 화면(Claude Sonnet)에 일을 맡기고, 일상 검토(Gemini)와 최종 검수(Codex 상위 모델)를 거쳐 사람이 승인한다. 지적이 나오면 구현으로 되돌린다."
+  },
+  "en": {
+   "lanes": {
+    "human": "Human",
+    "lead": "Lead",
+    "exec": "Execute",
+    "verify": "Verify"
+   },
+   "nodes": {
+    "gate1": {
+     "tag": "Criteria",
+     "name": "Me",
+     "l1": "I set requirements",
+     "l2": "and pass criteria first"
+    },
+    "lead": {
+     "tag": "Lead",
+     "name": "Claude Opus",
+     "l1": "Plan, delegate, decide",
+     "l2": "Strong at coordination"
+    },
+    "ui": {
+     "tag": "UI",
+     "name": "Claude Sonnet",
+     "l1": "Screen and design",
+     "l2": "Delegated by the lead"
+    },
+    "build": {
+     "tag": "Build",
+     "name": "Codex",
+     "l1": "Reports test output",
+     "l2": "Strong at implementing"
+    },
+    "daily": {
+     "tag": "Routine review",
+     "name": "Gemini",
+     "l1": "Read-only cross-check",
+     "badge": "Different company"
+    },
+    "final": {
+     "tag": "Final check",
+     "name": "Codex, higher tier",
+     "l1": "Read-only, own session",
+     "badge": "Same company"
+    },
+    "gate2": {
+     "tag": "Approval",
+     "name": "Me",
+     "l1": "I approve every push,",
+     "l2": "deploy, and release"
+    }
+   },
+   "labels": {
+    "delegate": "delegate",
+    "review": "review",
+    "pass": "pass",
+    "reject": "back to build",
+    "rejectShort": "back"
+   },
+   "hook": "A hook blocks hard-to-undo git and file-deletion commands",
+   "legend": {
+    "human": "Human step",
+    "lead": "Lead (coordinator)",
+    "flow": "Handoff",
+    "loop": "Rejection loop"
+   },
+   "title": "AI work system diagram",
+   "desc": "A person sets the criteria, the Claude Opus lead delegates to Codex for building and Claude Sonnet for screens, routine review by Gemini and final review by a higher-tier Codex follow, and the person approves. Findings go back to the builder."
+  }
+ }
+}
