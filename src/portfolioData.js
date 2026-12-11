@@ -66,7 +66,7 @@ export const portfolio = {
   aiFlow: {
     title: { ko: "AI는 이렇게 씁니다", en: "How I work with AI tools" },
     tools: { ko: "사용 도구: Claude Code, Codex", en: "Tools: Claude Code, Codex" },
-    note: { ko: "각 단계는 서로 다른 프로젝트의 사례입니다", en: "Each step is an example from a different project" },
+    note: { ko: "링크는 단계마다 해당 프로젝트의 공개 기록입니다", en: "Each link is a public record for that step." },
     steps: [
       {
         mine: true,
