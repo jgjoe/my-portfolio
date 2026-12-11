@@ -65,7 +65,7 @@ export const portfolio = {
   },
   aiFlow: {
     title: { ko: "AI 작업 체계", en: "How my AI work is organized" },
-    note: { ko: "현재 쓰는 작업 체계입니다. 아래 프로젝트가 모두 이 구성으로 만들어졌다는 뜻은 아니며, 모델 선택 이유는 제 판단이지 측정 결과가 아닙니다.", en: "This is my current setup. It does not mean every project below was built this way, and the reasons for each model are my judgment, not measured results." },
+    note: { ko: "지금 쓰는 작업 체계입니다. 모델 선택 이유는 제 판단입니다.", en: "This is the setup I use now. The reasons for each model are my own judgment." },
     stages: [
       {
         human: true,

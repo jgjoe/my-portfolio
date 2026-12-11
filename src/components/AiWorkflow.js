@@ -8,7 +8,7 @@ export default function AiWorkflow({ t }) {
       <p className="ai-flow-note">{t(note)}</p>
       <ol className="ai-flow-steps">
         {stages.map((stage) => (
-          <li key={t(stage.items[0].role)} className={`ai-flow-stage${stage.human ? " is-human" : ""}`}>
+          <li key={t(stage.items[0].role)} className={`ai-flow-stage${stage.human ? " is-human" : ""}${stage.items.length > 1 ? " is-group" : ""}`}>
             {stage.items.map((item) => (
               <div key={t(item.role)} className="ai-flow-node">
                 <p className="ai-flow-role">{t(item.role)}</p>
