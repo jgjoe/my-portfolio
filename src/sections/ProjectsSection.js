@@ -9,7 +9,7 @@ import ProjectDetails from "../components/ProjectDetails";
 export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
   return (
     <section id="projects" className="section-shell section-gap">
-      <SectionHeading title={t(portfolio.projects.title)} />
+      <SectionHeading title={t(portfolio.projects.title)} copy={t(portfolio.projects.intro)} />
       <div className="project-stack">
         {portfolio.projects.featured.map((project) => (
           <FeaturedProject
@@ -86,25 +86,21 @@ function ArchiveProject({ project, t, onOpenMedia }) {
         {t(project.title)}
       </h4>
       <ProjectIntro project={project} t={t} />
-      <details className="deep-dive">
-        <summary>{t(portfolio.ui.projectDeepDive)}</summary>
-        <ProjectDetails details={project.details} t={t} />
-        {(project.links || project.media) && (
-          <div className="project-links">
-            {project.links && <ProjectLinks links={project.links} t={t} />}
-            {project.media && (
-              <button
-                type="button"
-                className="evidence-button"
-                onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
-              >
-                {t(portfolio.projects.posterOpen)}
-              </button>
-            )}
-          </div>
-        )}
-      </details>
-      <TechRow tech={project.tech} t={t} />
+      {(project.links || project.media) && (
+        <div className="project-links">
+          {project.links && <ProjectLinks links={project.links} t={t} />}
+          {project.media && (
+            <button
+              type="button"
+              className="evidence-button"
+              onClick={() => onOpenMedia({ src: project.media.src, title: t(project.media.alt) })}
+            >
+              {t(portfolio.projects.posterOpen)}
+            </button>
+          )}
+        </div>
+      )}
+      {project.tech.length > 0 && <TechRow tech={project.tech} t={t} />}
     </article>
   );
 }
@@ -112,7 +108,7 @@ function ArchiveProject({ project, t, onOpenMedia }) {
 function ProjectIntro({ project, t }) {
   return (
     <>
-      <p className="project-background">{t(project.background)}</p>
+      {project.background && <p className="project-background">{t(project.background)}</p>}
       <p className="project-role">
         <strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}
       </p>
