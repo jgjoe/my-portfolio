@@ -28,8 +28,8 @@ export const portfolio = {
   },
   proof: {
     "title": {
-      "ko": "핵심 역량",
-      "en": "Core strengths"
+      "ko": "대표 사례",
+      "en": "Selected cases",
     },
     items: [
       { label: { ko: "주문 조회 DB 인덱스 선택", en: "Choosing a database index for order lookups" }, target: "project-build-health" },
@@ -39,11 +39,11 @@ export const portfolio = {
     ],
   },
   printSummary: {
-    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", "MCP", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Docker", "Kotlin", "Android (Jetpack Compose)", "MongoDB"],
+    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Docker", "Kotlin", "Android (Jetpack Compose)"],
     cards: [
       {
         title: { ko: "조회 인덱스는 실행계획으로 고릅니다", en: "Choose query indexes from execution plans" },
-        copy: { ko: "로컬 Oracle의 생성 주문 60만 건에서 인덱스를 비교해, 주문 상세 조회의 논리 읽기를 6,285블록에서 14블록으로 줄였습니다.", en: "On 600,000 generated orders in local Oracle I compared indexes and cut logical reads for order-detail queries from 6,285 to 14 blocks." },
+        copy: { ko: "측정할 쿼리와 판정 기준을 데이터를 만들기 전에 정하고 인덱스를 비교했습니다. 로컬 Oracle의 생성 주문 60만 건에서 주문 상세 조회가 읽는 DB 블록 수(논리 읽기)가 6,285에서 14로 줄었습니다.", en: "I fixed the queries and decision rules before generating data, then compared indexes. On 600,000 generated orders in local Oracle, the DB blocks read for an order-detail query (logical reads) fell from 6,285 to 14." },
         targets: ["project-build-health"]
       },
       {
@@ -53,19 +53,14 @@ export const portfolio = {
       },
       {
         title: { ko: "AI 개선안은 평가로 고릅니다", en: "Evaluate AI changes before adoption" },
-        copy: { ko: "고정 질문으로 업무 분석과 정책 검색 AI를 시험한 결과를 보고, 나아진 변경을 골랐습니다.", en: "I reviewed results from fixed-question tests of a business analytics tool and a policy search service, then adopted the changes that improved them." },
+        copy: { ko: "같은 질문 세트로 AI 답을 시험해, 결과가 나아진 변경만 채택했습니다.", en: "I tested AI answers on the same question sets and adopted only the changes that improved the results." },
         targets: ["project-traceverity", "project-benefit-compass"]
       },
       {
         title: { ko: "출시 후 사용자 관찰로 개선합니다", en: "Release and improve with users" },
-        copy: { ko: "사용자 4명의 관찰로 입력과 복구를 고치고, 불편을 겪은 2명에게 수정한 흐름을 확인받았습니다.", en: "I improved entry and restore flows after watching four people use the app and retested with the two affected users." },
+        copy: { ko: "사용자 4명에게 8개 과업을 시험해 막힌 흐름을 고치고, 막혔던 2명이 고친 흐름을 다시 해 보게 했습니다.", en: "I had four users try 8 tasks and fixed the flows that blocked them, then had the two who were blocked retry the corrected flows." },
         targets: ["project-today-fresh"]
       },
-      {
-        title: { ko: "AI 코딩 도구는 검토와 승인을 거칩니다", en: "AI coding tools go through review and approval" },
-        copy: { ko: "다른 회사 모델이 읽기 전용으로 검토하게 하고, push·배포·공개는 제가 직접 승인합니다.", en: "A model from another provider reviews changes read-only, and I approve every push, deployment, and publication myself." },
-        targets: ["project-ai-workflow"]
-      }
     ]
   },
   projects: {
@@ -75,7 +70,7 @@ export const portfolio = {
       {
         "anchor": "project-build-health",
         "architectureInDetails": false,
-        role: { ko: "실행계획을 비교해 인덱스를 골랐습니다. 주문 상세 조회의 논리 읽기가 6,285블록에서 14블록으로 줄었습니다(로컬 Oracle, 생성 주문 60만 건 기준).", en: "I chose an index by comparing execution plans. Logical reads for an order-detail query fell from 6,285 to 14 blocks (local Oracle, 600,000 generated orders)." },
+        role: { ko: "측정할 쿼리와 판정 기준을 데이터를 만들기 전에 정했고, 실행계획을 비교해 인덱스를 골랐습니다. 주문 상세 조회에서 DB가 읽은 블록 수(논리 읽기)가 6,285에서 14로 줄었습니다(로컬 Oracle, 생성 주문 60만 건 기준).", en: "I fixed the queries and decision rules before generating data, and chose an index by comparing execution plans. The DB blocks read for an order-detail query (logical reads) fell from 6,285 to 14 (local Oracle, 600,000 generated orders)." },
         "title": "Build Your Health",
         "subtitle": {
           "ko": "웹 주문 시스템 재구축과 SQL 인덱스 검증",
@@ -113,7 +108,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 전체 주문 테이블을 읽었습니다. 후속 쿼리 개선 계획을 채택했습니다(SQL 수정과 측정은 AI 에이전트 활용). 같은 인덱스와 로컬 Oracle의 생성 주문 60만 건에서 해당 회원의 첫 10건으로 결과를 비교했습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. I adopted the follow-up query plan (using an AI agent for the SQL changes and measurements). With the same indexes and 600,000 generated orders on local Oracle, I compared results on that user's first 10 orders." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 그래서 쿼리를 고치기로 했습니다. SQL 수정과 측정은 AI 에이전트가 했고, 저는 계획을 채택하고 결과를 확인했습니다. 아래는 같은 인덱스, 로컬 Oracle의 생성 주문 60만 건에서 해당 회원의 첫 10건을 조회한 전후 비교입니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table, so I decided to rewrite the query. An AI agent made the SQL changes and ran the measurements; I adopted the plan and checked the results. Below is a before-and-after comparison of that user's first 10 orders, with the same indexes on 600,000 generated orders in local Oracle." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -286,7 +281,7 @@ export const portfolio = {
       },
       {
         anchor: "project-seoul-bike", title: { ko: "서울 공공자전거 데이터 파이프라인", en: "Seoul Public Bike Data Pipeline" }, type: [{ ko: "개인", en: "Personal" }, { ko: "데이터 품질 / 파이프라인", en: "Data quality / pipeline" }], period: { ko: "2026.09~2026.10", en: "2026.09 — 2026.10" },
-        role: { ko: "공개 대여 기록 78개월을 로컬에서 처리하는 파이프라인입니다. 원천 변경과 품질 검사 기준을 정했고, 정상 기록과 격리 기록의 합이 원본 건수와 일치하며 실패한 달만 다시 처리해도 기존 결과가 유지됨을 확인했습니다.", en: "A pipeline that processes 78 months of public rental records locally. I set the rules for source changes and quality checks, and confirmed that accepted plus quarantined counts match the source and that reprocessing only the failed months keeps existing results." },
+        role: { ko: "공개 대여 기록 78개월을 로컬에서 처리하는 파이프라인입니다. 원본 파일 변경 추적과 품질 검사의 규칙을 정했습니다. 검사를 통과한 기록과 제외한 기록을 합치면 원본 건수와 같았고, 실패한 달만 다시 돌려도 이미 처리된 달의 결과는 그대로였습니다.", en: "A pipeline that processes 78 months of public rental records locally. I set the rules for tracking source-file changes and for quality checks. Accepted plus excluded records added up to the source count, and rerunning only the failed months left the already-processed months unchanged." },
         subtitle: { ko: "대여 기록 정제와 월별 재처리 파이프라인", en: "Rental data cleaning and monthly reprocessing pipeline" },
         background: { ko: "이미 공개된 대여 파일도 수정되므로, 어떤 원본에서 결과가 나왔는지 추적하고 바뀐 달만 다시 처리할 필요가 있었습니다.", en: "Published rental files can change, so I needed to track which source produced each result and reprocess only the months that changed." },
         tech: ["Python", "DuckDB", "Parquet", "SQL", "Apache Airflow", "Google Cloud Storage", "BigQuery"],
@@ -307,29 +302,29 @@ export const portfolio = {
           label: { ko: "서울 공공자전거 데이터 신뢰성 흐름", en: "Seoul Public Bike data reliability flow" },
           sources: [{ ko: "대여이력 원천", en: "Rental history" }, { ko: "대여소 정보", en: "Station data" }],
           steps: [
-            { name: { ko: "원천 보관", en: "Raw source" }, copy: { ko: "파일 버전과 SHA-256 기록", en: "file version and SHA-256" } },
+            { name: { ko: "원본 보관", en: "Raw source" }, copy: { ko: "파일 버전과 SHA-256 기록", en: "file version and SHA-256" } },
             { name: { ko: "정리와 품질 검사", en: "Clean & quality check" }, copy: { ko: "문제 행과 충돌 묶음 격리", en: "quarantine invalid rows and conflicting groups" } },
             { name: { ko: "신뢰 데이터 저장", en: "Trusted warehouse" }, copy: { ko: "분석 가능한 데이터만 저장", en: "store validated analytical data" } },
             { name: { ko: "분석용 집계", en: "Analytical marts" }, copy: { ko: "이동 구간, 대여소 일별, 품질", en: "origin-to-destination trips, station/day, quality" } },
           ],
           callouts: [
-            { value: "SHA-256", label: { ko: "원천 변경 추적", en: "source change tracking" } },
+            { value: "SHA-256", label: { ko: "원본 변경 추적", en: "source change tracking" } },
             { value: { ko: "검증된 버전만", en: "Validated only" }, label: { ko: "분석 데이터로 전달", en: "published for analysis" } },
             { value: "Airflow", label: { ko: "과거 기간 재처리와 재시도 자동화", en: "backfill and retry automation" } },
           ],
-          caption: { ko: "원천 버전과 품질 검사를 기준으로 검증된 데이터만 신뢰 데이터와 분석용 집계로 전달합니다.", en: "Source versions and quality checks gate what moves into trusted data and analytical marts." },
+          caption: { ko: "원본 파일 버전과 품질 검사를 거친 데이터만 집계합니다.", en: "Only data that passed source-version and quality checks is aggregated." },
         },
       },
       {
         anchor: "project-benefit-compass", title: { ko: "혜택나침반", en: "BenefitCompass" }, type: [{ ko: "개인", en: "Personal" }, { ko: "RAG 시스템", en: "RAG system" }], period: { ko: "2026.06~2026.09", en: "2026.06 — 2026.09" },
-        role: { ko: "두 출처의 검색 결과를 비교해 키워드 보정을 채택했습니다. 고정 문항에서 상위 10개 안 정답 포함률이 두 출처 모두 올랐습니다(온통청년 60문항 46.7%→51.7%).", en: "I chose keyword boosting after comparing both sources. On fixed questions, top-10 recall rose for both sources (Youth Policy, 60 questions: 46.7% to 51.7%)." },
+        role: { ko: "공식 출처 검색의 요구사항과 평가 기준을 정했고, 비교 결과로 키워드 보정은 채택하고 재순위 모델은 쓰지 않기로 했습니다. 고정 문항에서 상위 10개 안 정답 포함률이 두 출처 모두 올랐습니다(온통청년 60문항 46.7%→51.7%).", en: "I set the requirements and evaluation criteria for searching official sources, then adopted keyword boosting and decided against a reranker based on the comparison. On fixed questions, top-10 recall rose for both sources (Youth Policy, 60 questions: 46.7% to 51.7%)." },
         subtitle: { ko: "정부 정책 통합 검색과 질의응답 서비스", en: "Unified government policy search and Q&A" },
         background: { ko: "여러 공식 사이트를 따로 뒤지지 않고, 한 번의 질문으로 관련 지원 정책과 답변 근거를 함께 찾도록 만들고자 했습니다.", en: "I wanted a single question to surface relevant benefits and the official sources behind the answer, without searching several sites separately." },
         tech: ["Spring Boot", "FastAPI", "pgvector", "React", "E5", "Prometheus"],
         details: [
           { label: "projectProcess", steps: [
             { ko: "공식 정책 13,589개를 한 검색 경로에 담고 검색된 정책만 근거로 답하도록 요구사항을 정했습니다.", en: "I set requirements for one search path across 13,589 official policies and answers grounded only in retrieved policies." },
-            { ko: "공개 데모와 같은 검색 조건에서 출처별 고정 질문으로 후보를 비교했습니다.", en: "I compared candidates on fixed questions for each source under the same conditions as the public search service." },
+            { ko: "공개 데모와 같은 검색 조건에서 출처별 고정 질문(온통청년 60문항, 정부24 21문항, 문항 수가 적은 평가)으로 후보를 비교했습니다.", en: "I compared candidates under the same conditions as the public search service, using fixed questions for each source (60 for Youth Policy, 21 for Gov24; a small evaluation set)." },
           ] },
           { label: "projectRecovery", copy: { ko: "후보 문서를 다시 정렬하는 모델은 온통청년 지표를 떨어뜨렸습니다. 대신 단어 일치에 가점을 주는 보정이 두 출처에서 모두 개선되는지 확인했고, 검증한 검색 경로를 공개 데모에 단계적으로 반영했습니다.", en: "A reranker hurt Youth Policy results. I confirmed that a small boost for keyword matches helped both sources instead, then rolled the tested search path out to the public demo in stages." } },
           { label: "projectLearning", copy: { ko: "새 검색 모델을 넣는 것보다 같은 조건에서 두 출처 모두에 도움이 된 변경을 고르는 일이 더 중요했습니다.", en: "I learned that choosing a change that helped both sources under the same test conditions mattered more than adding a new search model." } },
@@ -349,27 +344,27 @@ export const portfolio = {
           ],
           decision: {
             label: { ko: "검색 방식 선정", en: "Search method selection" },
-            result: { ko: "검증 결과: 뜻 기반 검색에 어휘 보정을 더한 방식 유지", en: "Result: keep semantic search with a small keyword-match boost" },
+            result: { ko: "의미 검색에 단어 일치 가점을 더한 방식을 유지했습니다.", en: "Kept semantic search with a small boost for matching words." },
             action: { ko: "키워드 보정 적용", en: "Apply keyword boosting" },
           },
           note: { ko: "같은 평가 문항으로 어휘 보정 전후와 리랭커 후보를 비교", en: "Lexical bias and reranker candidates compared on the same evaluation queries" },
         },
         links: [{ href: "https://jgjoe.github.io/benefit-compass", label: { ko: "데모 보기", en: "View demo" } }, { href: "https://github.com/jgjoe/benefit-compass", label: "GitHub" }, { href: "https://github.com/jgjoe/benefit-compass/tree/main/eval", doc: true, label: { ko: "평가셋과 측정 스크립트", en: "Evaluation set & scripts" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/PRODUCTION_LAB_2_2026-07-21.md", doc: true, label: { ko: "실험 기록", en: "Experiment record" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/RUNBOOK.md", doc: true, label: { ko: "절차 문서", en: "Procedure notes" } }],
         media: { type: "browser-gallery", host: "jgjoe.github.io/benefit-compass", label: { ko: "혜택나침반 검색 화면 선택", en: "Choose a BenefitCompass search view" }, images: [
-          { src: "/benefit-compass-answer.jpg", tab: { ko: "검색과 답변", en: "Query & answer" }, alt: { ko: "혜택나침반의 월세 지원 검색어와 답변", en: "BenefitCompass rental-support query and answer" }, caption: { ko: "배포된 서비스에 ‘월세 지원’을 검색한 화면입니다. (2026.10.15)", en: "A rental-support query on the deployed service, captured on Oct 15, 2026." } },
           { src: "/benefit-compass-source.jpg", tab: { ko: "답변의 근거", en: "Supporting source" }, alt: { ko: "혜택나침반 답변과 출처, 지원 조건, 공식 안내 링크", en: "BenefitCompass answer, source, eligibility details, and official link" }, caption: { ko: "답변 아래에서 정책의 출처, 지원 조건과 공식 안내 링크를 확인합니다.", en: "The policy card below the answer shows its source, eligibility details, and official link." } },
+          { src: "/benefit-compass-answer.jpg", tab: { ko: "검색과 답변", en: "Query & answer" }, alt: { ko: "혜택나침반의 월세 지원 검색어와 답변", en: "BenefitCompass rental-support query and answer" }, caption: { ko: "배포된 서비스에 ‘월세 지원’을 검색한 화면입니다. (2026.10.15)", en: "A rental-support query on the deployed service, captured on Oct 15, 2026." } },
         ] },
       },
       {
         anchor: "project-today-fresh", title: { ko: "오늘도 신선", en: "Fridge D-Day" }, type: [{ ko: "학부 과제 후 개인", en: "Personal, started as coursework" }, { ko: "Android 공개 출시", en: "Android release" }], period: { ko: "2025.09~2026.10", en: "2025.09 — 2026.10" },
-        role: { ko: "앱을 기획·출시해 ONEstore와 Google Play에서 받을 수 있습니다. 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I planned and released the app on ONEstore and Google Play. I tried 8 tasks with four users and fixed the flows that blocked them (manual entry, restoring consumed items)." },
+        role: { ko: "앱을 기획해 ONEstore와 Google Play에 출시했고, 날짜 오인식이 남은 판은 배포를 보류했습니다. 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I planned the app and released it on ONEstore and Google Play, holding back a build that still misread dates. I tried 8 tasks with four users and fixed the flows that blocked them (manual entry, restoring consumed items)." },
         subtitle: { ko: "식품 유통기한 관리 Android 앱", en: "Food expiry tracking Android app" },
         background: { ko: "유통기한을 일일이 입력하는 부담을 줄이고, 사진과 식품 기록은 기기 안에 두고자 시작했습니다.", en: "I started the app to make expiry dates easier to enter while keeping photos and food records on the device." },
         tech: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "ML Kit OCR", "MVVM"],
         details: [
           { label: "projectProcess", steps: [
             { ko: "촬영으로 날짜 후보를 읽고 식품 기록은 기기에 저장하도록 구현안을 정했습니다.", en: "I chose on-device recognition to read candidate dates from photos and local storage for food records." },
-            { ko: "Galaxy A32에서 백업과 복원, 위젯을 확인했고, 관찰에서 불편을 겪은 두 사용자에게 수정한 네 흐름을 다시 부탁해 여덟 번 모두 완료하는지 확인했습니다.", en: "I verified backup, restore, and widgets on a Galaxy A32. The two users who hit usability issues retried four corrected flows and completed all eight attempts." },
+            { ko: "Galaxy A32 실기기에서 백업·복원과 위젯을 확인했습니다. 막혔던 두 사용자에게 고친 네 흐름을 다시 해 보게 했고, 8번 모두 끝까지 완료했습니다.", en: "I checked backup, restore, and the widget on a Galaxy A32. The two users who had been blocked retried the four corrected flows and completed all 8 attempts." },
           ] },
           { label: "projectRecovery", copy: { ko: "날짜를 잘못 읽는 사례를 발견해 차기 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했습니다.", en: "I held the next release after finding misread dates. I added a confirm-before-save step, verified it with tests, and re-released on ONEstore." } },
           { label: "projectLearning", copy: { ko: "앱은 출시로 끝나지 않았습니다. 실제 사용에서 드러난 불편을 고친 뒤 같은 흐름을 다시 확인하는 것까지 제품 개발이라는 점을 배웠습니다.", en: "Shipping was not the end. I learned that product development includes fixing issues found in real use and checking those same workflows again." } },
@@ -403,13 +398,13 @@ export const portfolio = {
         background: { ko: "개인 프로젝트이고 공개 예제 데이터(BPIC12, Help Desk)를 썼습니다.", en: "A personal project on public example datasets (BPIC12, Help Desk)." },
         role: { ko: "웹과 AI가 같은 계산 결과를 쓰도록 요구사항을 정했고, 같은 질문으로 AI 답이 근거를 맞게 짚는지 확인했습니다. 공개 로그 2종의 지표는 독립 계산과 대조해 불일치가 없었습니다.", en: "I set the requirement that the web and the AI use the same calculation results, and checked with the same questions that the AI's answers point to the right evidence. Metrics on the two public logs matched independent calculations with no mismatches." },
         tech: ["Python", "DuckDB", "FastAPI", "React", "MCP", "PM4Py"],
-        links: [{ href: "https://github.com/jgjoe/traceverity", label: "GitHub" }, { href: "https://github.com/jgjoe/traceverity/blob/main/evidence/public-verification-summary.json", label: { ko: "검증 요약", en: "Verification summary" } }, { href: "https://github.com/jgjoe/traceverity/blob/main/docs/REPRODUCTION.md", label: { ko: "재현 가이드", en: "Reproduction guide" } }],
+        links: [{ href: "https://github.com/jgjoe/traceverity", label: "GitHub" }, { href: "https://github.com/jgjoe/traceverity/blob/ecb7504/docs/V2-VERIFICATION.md", label: { ko: "검증 요약", en: "Verification summary" } }, { href: "https://github.com/jgjoe/traceverity/blob/main/docs/REPRODUCTION.md", label: { ko: "재현 가이드", en: "Reproduction guide" } }],
       },
       {
         anchor: "project-gildong", title: { ko: "길동이", en: "GildongE" },
         subtitle: { ko: "AI 차량 어시스턴트의 차량 데이터 API", en: "Vehicle data APIs for an AI assistant" },
         background: { ko: "6인 팀 프로젝트(2025.03~2025.06)입니다. 팀은 심화 캡스톤디자인 경진대회에서 은상을 받았습니다.", en: "A six-person team project (Mar–Jun 2025). The team won silver in the Advanced Capstone Design Competition." },
-        role: { ko: "차량 데이터 5개 도메인의 REST API와 MongoDB 모델을 맡았고, 요청·응답·오류 형식을 OpenAPI 3.0 문서로 고정해 팀과 공유했습니다. 앱 알림용 SSE는 팀 프로젝트와 별도로 만든 개인 확장입니다.", en: "I built the REST APIs and MongoDB models for five vehicle data domains and fixed the request, response, and error formats in an OpenAPI 3.0 document shared with the team. The SSE for app alerts is an individual extension, separate from the team project." },
+        role: { ko: "차량 데이터 5개 도메인의 REST API와 MongoDB 모델을 만들었고, 요청·응답·오류 형식을 OpenAPI 3.0 문서로 고정해 팀과 공유했습니다. 앱 알림용 SSE는 팀 프로젝트와 별도로 만든 개인 확장입니다.", en: "I built the REST APIs and MongoDB models for five vehicle data domains and fixed the request, response, and error formats in an OpenAPI 3.0 document shared with the team. The SSE for app alerts is an individual extension, separate from the team project." },
         tech: ["Java 17", "Spring Boot", "MongoDB", "OpenAPI"],
         links: [{ href: "https://github.com/jgjoe/gildonge-backend", label: { ko: "GitHub (백엔드)", en: "GitHub (backend)" } }, { href: "https://github.com/jgjoe/gildonge-alert", label: { ko: "GitHub (개인 확장)", en: "GitHub (individual extension)" } }],
         media: { src: "/gildongE_poster.jpg", alt: { ko: "길동이 프로젝트 포스터", en: "GildongE project poster" } },
@@ -466,10 +461,10 @@ export const portfolio = {
     related: { href: "https://github.com/pydantic/logfire/pull/2989", label: { ko: "별도 기여: urllib3 요청 계측을 구현했고(PR #2426), 관리자가 이를 원본 저장소 브랜치로 다시 만들어 #2989로 병합", en: "Separate contribution: I implemented urllib3 request instrumentation (PR #2426); a maintainer recreated it on an upstream branch and merged it as #2989" } },
   },
   skills: [
-    { title: { ko: "언어와 애플리케이션 개발", en: "Languages & Application Development" }, items: ["Java", "Kotlin", "Python", "TypeScript", "SQL", "Spring Boot", "MyBatis", "FastAPI", "REST API", "OpenAPI", "Android (Jetpack Compose)"] },
-    { title: { ko: "데이터 시스템", en: "Data & Systems" }, items: ["Oracle", "PostgreSQL / pgvector", "MySQL", "MongoDB", "DuckDB", "Parquet", "Apache Airflow", "BigQuery"] },
-    { title: { ko: "AI 응용", en: "AI Applications" }, items: ["RAG", "Embedding · Vector Search (pgvector)", "Retrieval Evaluation (Recall · MRR)", "MCP", "LLM Agent Tool Restriction"] },
-    { title: { ko: "품질과 배포", en: "Quality & Delivery" }, items: ["Pytest", "Playwright", "JUnit", "GitHub Actions", "Docker", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Prometheus", "Google Cloud Run"] },
+    { title: { ko: "언어와 개발", en: "Languages & Development" }, items: ["Java", "Kotlin", "Python", "SQL", "Spring Boot", "MyBatis", "FastAPI", "Android (Jetpack Compose)"] },
+    { title: { ko: "데이터", en: "Data" }, items: ["Oracle", "MongoDB", "PostgreSQL / pgvector", "DuckDB", "Apache Airflow", "BigQuery"] },
+    { title: { ko: "AI 응용", en: "AI Applications" }, items: ["RAG", "MCP"] },
+    { title: { ko: "배포", en: "Delivery" }, items: ["Docker", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "GitHub Actions", "Google Cloud Run"] },
   ],
   contact: { eyebrow: { ko: "LET'S TALK", en: "LET'S TALK" }, title: { ko: "연락 주세요", en: "Get in touch" }, copy: { ko: "프로젝트나 포지션 제안은 이메일로 연락해 주세요.", en: "Interested in my work? I'd be happy to discuss junior developer opportunities." }, email: "jigwan.joe@gmail.com", github: "https://github.com/jgjoe" },
 };
