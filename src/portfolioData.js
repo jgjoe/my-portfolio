@@ -3,7 +3,7 @@ export const pick = (value, lang) => value && typeof value === "object" && !Arra
 export const portfolio = {
   name: { ko: "조지관", en: "Jigwan Joe" },
   siteTitle: { ko: "조지관 | IT 운영·개발·AI 응용 포트폴리오", en: "Jigwan Joe | IT Operations, Development & AI Applications Portfolio" },
-  description: { ko: "IT 운영과 개발, AI 응용 신입으로 지원하는 조지관입니다. 주문 조회 인덱스 비교, 공공자전거 데이터 재처리 검증, AI 답변 재시험, 로컬 Kubernetes 배포 복구를 정리했습니다.", en: "Jigwan Joe, a new graduate applying for IT operations, development, and AI application roles. Covers an order-query index comparison, reprocessing checks on public bike data, retesting AI answers on the same questions, and failed-rollout recovery on local Kubernetes." },
+  description: { ko: "IT 운영과 개발, AI 응용 신입으로 지원하는 조지관입니다. 주문 조회 DB 인덱스 선택, 공공자전거 데이터 재처리, AI 검색 방식 비교, 로컬 Kubernetes 배포 복구 실습을 정리했습니다.", en: "Jigwan Joe, a new graduate applying for IT operations, development, and AI application roles. Covers choosing a database index for order lookups, reprocessing public bike data, comparing AI search methods, and a local Kubernetes lab on recovering a failed rollout." },
   ui: {
     projects: { ko: "프로젝트", en: "Projects" }, credentials: { ko: "이력", en: "Credentials" }, contact: { ko: "연락", en: "Contact" },
     viewWork: { ko: "대표 프로젝트 보기", en: "See projects" }, resume: { ko: "PDF로 저장", en: "Save as PDF" }, skipToContent: { ko: "본문으로 바로가기", en: "Skip to content" }, languageLabel: { ko: "영문으로 보기", en: "View in Korean" },
@@ -24,8 +24,7 @@ export const portfolio = {
   hero: {
     profileRole: { ko: "신입 지원 | IT 운영과 개발, AI 응용", en: "Entry-level applicant | IT operations, development, AI applications" },
     title: { ko: "테스트 결과를 보고 수정안을 고릅니다", en: "I choose fixes by looking at test results" },
-    summary: { ko: "주문 조회에 쓸 인덱스는 실행계획을 비교해 골랐고, AI 답변은 같은 질문으로 다시 시험한 결과를 확인했습니다. 공공자전거 데이터는 실패한 달만 다시 돌렸을 때도 기존 결과가 그대로 남았습니다.", en: "I chose the index for order queries by comparing execution plans, and reviewed the results when AI answers were retested on the same questions. When the public-bike data was rerun for only the failed months, the existing results stayed intact." },
-    openSource: { ko: "오픈소스 인증 설정 수정과 병합 사례", en: "Open source: authentication fix and merge" },
+    openSource: { ko: "오픈소스 수정 반영 사례", en: "Open-source fix merged" },
   },
   proof: {
     "title": {
@@ -33,16 +32,14 @@ export const portfolio = {
       "en": "Core strengths"
     },
     items: [
-      { label: { ko: "주문 조회 인덱스 비교", en: "Order-query index comparison" }, target: "project-build-health" },
-      { label: { ko: "공공자전거 월별 재처리·건수 대조", en: "Monthly reprocessing and count checks" }, target: "project-seoul-bike" },
-      { label: { ko: "AI 답변 고정 질문 재시험", en: "AI answers retested on fixed questions" }, target: "project-traceverity" },
-      { label: { ko: "로컬 Kubernetes 배포 실패 복구", en: "Local Kubernetes rollout recovery" }, target: "project-kubernetes" },
-      { label: { ko: "AI 검색 평가와 채택", en: "AI search evaluation and adoption" }, target: "project-benefit-compass" },
-      { label: { ko: "병합된 오픈소스 기여", en: "Merged open-source contribution" }, target: "logfire-auth-case" },
+      { label: { ko: "주문 조회 DB 인덱스 선택", en: "Choosing a database index for order lookups" }, target: "project-build-health" },
+      { label: { ko: "공공자전거 데이터, 실패한 달만 다시 처리", en: "Bike data: reprocessing only failed months" }, target: "project-seoul-bike" },
+      { label: { ko: "AI 검색 방식 비교 후 선택", en: "Comparing AI search methods and picking one" }, target: "project-benefit-compass" },
+      { label: { ko: "로컬 Kubernetes 실습: 배포 실패 복구", en: "Local Kubernetes lab: recovering a failed rollout" }, target: "project-kubernetes" },
     ],
   },
   printSummary: {
-    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", "MCP", "Kubernetes (kind)", "Docker", "Kotlin", "Android (Jetpack Compose)", "MongoDB"],
+    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", "MCP", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Docker", "Kotlin", "Android (Jetpack Compose)", "MongoDB"],
     cards: [
       {
         title: { ko: "조회 인덱스는 실행계획으로 고릅니다", en: "Choose query indexes from execution plans" },
@@ -51,7 +48,7 @@ export const portfolio = {
       },
       {
         title: { ko: "실패한 작업은 복구 뒤 결과를 대조합니다", en: "Check results after recovering failed work" },
-        copy: { ko: "공공자전거 데이터는 실패한 달만 다시 처리해 기존 결과가 유지되는지 보고, 78개월 건수를 로컬에서 원본과 대조했습니다. Kubernetes 실습(로컬)에서는 실패한 배포를 되돌리고 HTTP 응답을 확인했습니다.", en: "For the Seoul bike data I reran only failed months, checked that existing results held, and reconciled 78 months of counts against the source locally. In the local Kubernetes lab I rolled back a failed deployment and checked the HTTP response." },
+        copy: { ko: "공공자전거 데이터는 실패한 달만 다시 처리해도 기존 결과가 유지되는지 확인했고, 78개월 건수를 로컬에서 원본과 대조했습니다. Kubernetes 실습(로컬)에서는 실패한 배포를 되돌리고 HTTP 응답을 확인했습니다.", en: "For the Seoul bike data I confirmed that reprocessing only the failed months kept existing results, and reconciled 78 months of counts against the source locally. In the local Kubernetes lab I rolled back a failed deployment and checked the HTTP response." },
         targets: ["project-seoul-bike", "project-kubernetes"]
       },
       {
@@ -297,7 +294,7 @@ export const portfolio = {
             { ko: "파일 버전과 SHA-256을 기록해 압축 파일이 바뀌어도 실제 내용이 달라진 달만 골랐습니다.", en: "I used file versions and SHA-256 hashes to identify only the months whose contents changed, even within an archive." },
             { ko: "같은 대여로 묶인 기록이 충돌하면 묶음 전체를 격리하고, 검사한 결과만 분석에 쓰도록 했습니다.", en: "I quarantined entire groups of conflicting rental records and published only validated results for analysis." },
           ] },
-          { label: "projectRecovery", copy: { ko: "실제 실패 후 문제가 난 달만 다시 처리해 기존 정상 결과가 유지되는지 확인했습니다. 대표 2개월은 Google Cloud Storage에 보관하고 BigQuery의 건수와 집계를 로컬 결과와 대조했습니다.", en: "After real failures, I reran only the affected months and checked that validated results stayed intact. For two representative months, I stored outputs in Google Cloud Storage and matched BigQuery counts and aggregates against local results." } },
+          { label: "projectRecovery", copy: { ko: "실제 실패 후 문제가 난 달만 다시 처리해도 기존 정상 결과가 유지되는지 확인했습니다. 대표 2개월은 Google Cloud Storage에 보관하고 BigQuery의 건수와 집계를 로컬 결과와 대조했습니다.", en: "After real failures, I confirmed that reprocessing only the affected months kept validated results intact. For two representative months, I stored outputs in Google Cloud Storage and matched BigQuery counts and aggregates against local results." } },
           { label: "projectLearning", copy: { ko: "복구 절차는 실제 실패 상황에서도 작동하는지 확인해야 한다는 점을 배웠습니다.", en: "I learned that a recovery procedure needs to be tested against a real failure." } },
         ],
         evidenceNotes: [
@@ -331,7 +328,7 @@ export const portfolio = {
         details: [
           { label: "projectProcess", steps: [
             { ko: "웹과 AI가 공통 계산 엔진의 결과만 읽도록 정했습니다. PM4Py로 업무 단계와 소요 시간, 재작업의 정의를 맞춘 뒤 대조했습니다.", en: "I required the web and AI to read from one calculation engine. I aligned the definitions for workflow steps, durations, and rework before cross-checking them with PM4Py." },
-            { ko: "AI는 읽기 전용 조회로 제한하고, 고정 질문 12개를 연결 방식별로 3회씩 반복했습니다. 도구 안내를 고친 뒤 수치와 근거 기록 번호가 맞는 구조화 답변은 직접 연결 24/36에서 35/36, MCP 연결 24/36에서 36/36으로 늘었습니다.", en: "I kept AI lookups read-only and tested 12 fixed questions three times per route. With revised guidance, structured answers with the correct figures and evidence IDs improved from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 via MCP." },
+            { ko: "AI는 읽기 전용 조회로 제한했습니다. 고정 질문 12개를 연결 방식별로 3회씩 시험한 결과, 도구 안내를 고친 뒤 수치와 근거 기록 번호가 맞는 AI 답변이 직접 연결 24/36에서 35/36, MCP 연결 24/36에서 36/36으로 늘었음을 확인했습니다.", en: "I kept AI lookups read-only. Across 12 fixed questions run three times per route, I confirmed that after the tool guidance was revised, AI answers with the correct figures and evidence IDs rose from 24/36 to 35/36 on the direct route and from 24/36 to 36/36 via MCP." },
           ] },
           { label: "projectRecovery", copy: { ko: "가장 느렸던 불러오기에서 중복 읽기와 시각 변환을 줄인 수정안을 채택했습니다. 같은 PC의 200만 이벤트 실험 로그에서 불러오기 중앙값이 24.1초에서 14.8초로 줄었고, 실제 로그 두 종과 실험 로그의 분석 결과는 전후 일치했습니다.", en: "Import was the bottleneck. I adopted a change that reduced repeated reads and timestamp conversions. On the same PC with two million synthetic events, median import time fell from 24.1 to 14.8 seconds, while analysis outputs matched on both real logs and the synthetic logs." } },
           { label: "projectLearning", copy: { ko: "가장 느릴 것으로 예상한 단계는 집계였지만, 측정 결과로는 불러오기가 가장 느렸습니다. 무엇을 고칠지는 예상이 아니라 측정으로 정해야 한다는 점을 배웠습니다.", en: "I expected aggregation to be the slowest step, but measurement showed that importing was. I learned to decide what to optimize from measurements, not expectations." } },
@@ -430,7 +427,7 @@ export const portfolio = {
         subtitle: { ko: "로컬 kind 클러스터의 배포 실패 진단과 롤백", en: "Failed-rollout diagnosis and rollback on a local kind cluster" },
         background: { ko: "트래픽에서 제외되는 상황과 컨테이너가 재시작되는 상황, 그리고 실패한 배포를 되돌리는 과정을 로컬에서 직접 확인하려 했습니다.", en: "I wanted to see locally when Kubernetes removes an instance from traffic, when it restarts a container, and how a failed rollout is reversed." },
         role: { ko: "로컬 클러스터에서 실패한 배포를 진단하고 직전 정상 배포로 되돌려 실제 HTTP 응답까지 확인했습니다.", en: "On a local cluster, I diagnosed a failed rollout, restored the last healthy deployment, and verified the actual HTTP response." },
-        tech: ["Kubernetes", "kind", "Docker", "Spring Boot"],
+        tech: ["Kubernetes", { ko: "kind (로컬 실습)", en: "kind (local lab)" }, "Docker", "Spring Boot"],
         details: [
           { label: "projectProcess", steps: [
             { ko: "kind에 Spring Boot를 배포하고 준비 상태 검사와 생존 검사를 각각 실패시켰습니다.", en: "I deployed Spring Boot on kind and triggered readiness and liveness probe failures separately." },
@@ -442,7 +439,7 @@ export const portfolio = {
         evidenceTitle: { ko: "실행 범위와 복구 기록", en: "Scope and recovery record" },
         evidenceNotes: [
           { label: { ko: "실행한 시나리오", en: "Scenarios run" }, copy: { ko: "Pod 삭제 뒤 자동 재생성, 준비 상태·생존 검사 실패, 롤링 업데이트, 실패한 배포의 롤백, 복제본 2→4→2 조정을 모두 실행했습니다.", en: "I ran pod deletion with automatic recreation, readiness and liveness failures, a rolling update, a failed rollout with rollback, and scaling from 2 to 4 and back to 2 replicas." } },
-          { label: { ko: "마친 상태", en: "End state" }, copy: { ko: "Spring 시험 8/8 통과, 최종 Deployment 2/2 Ready, 트래픽을 받는 엔드포인트 2개로 마쳤습니다.", en: "Spring tests passed 8/8, the final Deployment was 2/2 Ready, and two endpoints were receiving traffic." } },
+          { label: { ko: "마친 상태", en: "End state" }, copy: { ko: "Spring 시험 8/8 통과, 최종 Deployment 2/2 Ready, 요청을 받을 준비가 된 엔드포인트 2개로 마쳤습니다.", en: "Spring tests passed 8/8, the final Deployment was 2/2 Ready, and two endpoints were ready to receive requests." } },
           { label: { ko: "범위", en: "Scope" }, copy: { ko: "로컬 kind에서 한 학습 실습입니다. 배포 버전 v1~v3은 같은 이미지에 태그와 설정만 바꿔 롤아웃 동작을 확인한 것입니다.", en: "This was a learning lab on local kind. Versions v1 to v3 reuse one image with different tags and config to exercise rollout behavior." } },
         ],
         links: [{ href: "https://github.com/jgjoe/kubernetes-ops-lab", label: "GitHub" }, { href: "https://github.com/jgjoe/kubernetes-ops-lab/blob/main/docs/runbook.md", doc: true, label: { ko: "실습 실행과 복구 기록", en: "Lab and recovery runbook" } }],
@@ -468,11 +465,11 @@ export const portfolio = {
         subtitle: { ko: "AI 차량 어시스턴트의 차량 데이터 API", en: "Vehicle data APIs for an AI assistant" },
         background: { ko: "서로 다른 장치와 앱에서 나오는 데이터를 사용자와 차량 단위로 묶어 앱에 제공할 백엔드가 필요했습니다.", en: "The team needed a backend that grouped data from different devices and apps by user and vehicle and served it to the app." },
         tech: ["Java 17", "Spring Boot", "MongoDB", "Spring Data MongoDB", "Kakao OAuth API", "OpenAPI"],
-        role: { ko: "6인 팀에서 차량 데이터 5개 도메인의 API와 MongoDB 모델을 만들었습니다. 팀은 캡스톤디자인 경진대회 심화 부문에서 은상을 받았습니다.", en: "In a six-person team I built APIs and MongoDB models for five vehicle data domains. The team won silver in the Advanced Division of the Capstone Design Competition." },
+        role: { ko: "2025.03~2025.06, 6인 팀에서 차량 데이터 5개 도메인의 API와 MongoDB 모델을 만들었습니다. 팀은 캡스톤디자인 경진대회 심화 부문에서 은상을 받았습니다.", en: "Mar–Jun 2025, in a six-person team, I built APIs and MongoDB models for five vehicle data domains. The team won silver in the Advanced Division of the Capstone Design Competition." },
         details: [
           { label: "projectProcess", steps: [
             { ko: "장치마다 데이터 형태가 달라 문서 모델을 택하고 차량, 차종, 소모품, 주행 패턴, 사용자로 나눴습니다.", en: "I used document models for data with different shapes and split it into vehicles, vehicle models, consumables, driving patterns, and users." },
-            { ko: "사용자별 주간 평균 집계와 카카오 사용자 조회·등록을 연결하고, 장치와 앱이 같은 규격을 쓰도록 OpenAPI 명세를 공유했습니다.", en: "I added weekly averages and Kakao user lookup and registration, then shared the OpenAPI specification with the device and app teams." },
+            { ko: "사용자별 주간 평균 집계와 카카오 사용자 조회·등록을 연결하고, 요청·응답 스키마와 오류 응답을 OpenAPI 3.0 문서로 고정해 장치와 앱이 같은 규격을 쓰게 했습니다.", en: "I added weekly averages and Kakao user lookup and registration, and fixed request/response schemas and error responses in an OpenAPI 3.0 document so the device and app teams worked from one contract." },
             { ko: "팀 프로젝트와 별도로 서버가 앱에 알림을 보내도록 SSE 개인 확장을 구현했습니다.", en: "Separately from the team project, I built an individual SSE extension so the server could push alerts to the app." },
           ] },
           { label: "projectLearning", copy: { ko: "장치와 앱이 맞물리려면 저장 구조뿐 아니라 API 요청, 응답, 오류의 형식까지 팀과 공유해야 한다는 점을 배웠습니다.", en: "I learned that connecting devices and apps means sharing not just the data model, but also the API request, response, and error formats." } },
@@ -559,10 +556,10 @@ export const portfolio = {
     { title: { ko: "언어와 애플리케이션 개발", en: "Languages & Application Development" }, items: ["Java", "Kotlin", "Python", "TypeScript", "SQL", "Spring Boot", "MyBatis", "FastAPI", "REST API", "OpenAPI", "Android (Jetpack Compose)"] },
     { title: { ko: "데이터 시스템", en: "Data & Systems" }, items: ["Oracle", "PostgreSQL / pgvector", "MySQL", "MongoDB", "DuckDB", "Parquet", "Apache Airflow", "BigQuery"] },
     { title: { ko: "AI 응용", en: "AI Applications" }, items: ["RAG", "Embedding · Vector Search (pgvector)", "Retrieval Evaluation (Recall · MRR)", "MCP", "LLM Agent Tool Restriction"] },
-    { title: { ko: "품질과 배포", en: "Quality & Delivery" }, items: ["Pytest", "Playwright", "JUnit", "GitHub Actions", "Docker", "Kubernetes (로컬 kind)", "Prometheus", "Google Cloud Run"] },
+    { title: { ko: "품질과 배포", en: "Quality & Delivery" }, items: ["Pytest", "Playwright", "JUnit", "GitHub Actions", "Docker", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Prometheus", "Google Cloud Run"] },
   ],
   contact: { eyebrow: { ko: "LET'S TALK", en: "LET'S TALK" }, title: { ko: "검증된 결과물을 함께 만듭니다", en: "Get in touch" }, copy: { ko: "프로젝트나 포지션 제안은 이메일로 연락해 주세요.", en: "Interested in my work? I'd be happy to discuss junior developer opportunities." }, email: "jigwan.joe@gmail.com", github: "https://github.com/jgjoe" },
 };
 
-const featuredOrder = ["project-build-health", "project-seoul-bike", "project-traceverity", "project-kubernetes", "project-benefit-compass", "project-today-fresh"];
+const featuredOrder = ["project-build-health", "project-seoul-bike", "project-benefit-compass", "project-kubernetes", "project-traceverity", "project-today-fresh"];
 portfolio.projects.featured.sort((a, b) => featuredOrder.indexOf(a.anchor) - featuredOrder.indexOf(b.anchor));

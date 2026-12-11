@@ -18,6 +18,9 @@ export default function ContactSection({ t }) {
           <a href={portfolio.contact.github} target="_blank" rel="noreferrer" className="button button-dark-outline">
             GitHub ↗
           </a>
+          <button type="button" className="button button-dark-outline" onClick={() => window.print()}>
+            {t(portfolio.ui.resume)}
+          </button>
         </div>
       </motion.div>
     </section>

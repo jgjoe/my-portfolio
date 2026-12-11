@@ -65,7 +65,7 @@ function FeaturedProject({ project, t, onOpenMedia, onOpenEvidence }) {
           </div>
           <time>{t(project.period)}</time>
         </div>
-        <TechRow tech={project.tech} />
+        <TechRow tech={project.tech} t={t} />
       </div>
 
       <div className="project-visual">
@@ -104,7 +104,7 @@ function ArchiveProject({ project, t, onOpenMedia }) {
           </div>
         )}
       </details>
-      <TechRow tech={project.tech} />
+      <TechRow tech={project.tech} t={t} />
     </article>
   );
 }
@@ -120,8 +120,8 @@ function ProjectIntro({ project, t }) {
   );
 }
 
-function TechRow({ tech }) {
-  return <div className="tech-row">{tech.map((name) => <span key={name}>{name}</span>)}</div>;
+function TechRow({ tech, t }) {
+  return <div className="tech-row">{tech.map((name) => <span key={t(name)}>{t(name)}</span>)}</div>;
 }
 
 function ProjectLinks({ links, t }) {
