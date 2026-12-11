@@ -176,6 +176,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   display: flex; flex-direction: column; gap: .28rem; padding: .85rem .9rem .95rem;
   border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
 }
+.is-group { gap: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.is-group .ai-flow-node { border: 0; border-radius: 0; background: none; }
+.is-group .ai-flow-node + .ai-flow-node { border-top: 1px solid var(--line); }
 .is-human .ai-flow-node { border-color: color-mix(in srgb, var(--blue) 38%, var(--line)); background: var(--blue-soft); }
 .ai-flow-role { margin: 0; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
 .is-human .ai-flow-role { color: var(--blue-strong); }
