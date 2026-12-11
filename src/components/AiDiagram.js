@@ -129,10 +129,10 @@ function ScreenDiagram({ lang }) {
           ))}
         </g>
       )}
-      {narrow && g.zones.map((zone) => (
+      {g.zones.map((zone) => (
         <g key={zone.id}>
           <rect className="dg-zone" x={zone.x} y={zone.y} width={zone.w} height={zone.h} rx="8" />
-          <text className="dg-lane" x={zone.x + 12} y={zone.y + 20}>{S.lanes.exec}</text>
+          {zone.label && <text className="dg-lane" x={zone.x + 12} y={zone.y + 20}>{S.lanes[zone.id]}</text>}
         </g>
       ))}
       <Edges edges={g.edges} />

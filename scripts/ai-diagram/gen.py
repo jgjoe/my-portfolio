@@ -42,12 +42,12 @@ STR = {
    "lead":  {"tag": "Lead", "name": "Claude Opus", "l1": "Plan, delegate, decide", "l2": "Strong at coordination"},
    "ui":    {"tag": "UI", "name": "Claude Sonnet", "l1": "Screen and design"},
    "build": {"tag": "Build", "name": "Codex", "l1": "Reports test output", "l2": "Strong at implementing"},
-   "daily": {"tag": "Routine review", "name": "Gemini", "l1": "Read-only cross-check", "badge": "Different company"},
-   "final": {"tag": "Final check", "name": "Codex, higher tier", "l1": "Read-only, own session", "badge": "Same company"},
+   "daily": {"tag": "Routine review", "name": "Gemini", "l1": "Read-only cross-check", "badge": "Different from builder"},
+   "final": {"tag": "Final check", "name": "Codex, higher tier", "l1": "Read-only, own session", "badge": "Same as builder"},
    "gate2": {"tag": "Approval", "name": "Me", "l1": "I approve every push,", "l2": "deploy, and release"},
   },
   "labels": {"delegate": "delegate", "review": "review", "pass": "pass", "reject": "back to build"},
-  "hook": ["Hook blocks hard-to-undo", "git and file deletions"],
+  "hook": ["Hook blocks destructive", "Git commands and", "file deletions"],
   "legend": {"human": "Human step", "lead": "Lead (coordinator)", "flow": "Handoff", "loop": "Rejection loop"},
   "title": "AI work system diagram",
   "desc": "A person sets the criteria, the Claude Opus lead delegates to Codex for building and Claude Sonnet for screens, routine review by Gemini and final review by a higher-tier Codex follow, and the person approves. Findings go back to the builder.",
@@ -95,41 +95,42 @@ def label_box(lang, lab, size=12):
     return t, x, lab["cy"], w, h
 
 def wide():
-    W, H = 1160, 792
+    W, H = 1160, 808
     cx = [112, 376, 640, 904]
     nodes = [
         node("gate1", cx[0], 16, "human"),
-        node("lead", cx[0], 176, "focal"),
-        node("ui", cx[1], 304, "ai"),
-        node("build", cx[1], 420, "ai"),
-        node("daily", cx[2], 548, "ai"),
-        node("final", cx[3], 548, "ai"),
+        node("lead", cx[0], 192, "focal"),
+        node("ui", cx[1], 320, "ai"),
+        node("build", cx[1], 436, "ai"),
+        node("daily", cx[2], 564, "ai"),
+        node("final", cx[3], 564, "ai"),
         node("gate2", cx[3], 16, "human"),
     ]
-    lanes = [("human", 0, 160), ("lead", 160, 288), ("exec", 288, 532), ("verify", 532, 708)]
+    lanes = [("human", 0, 176), ("lead", 176, 304), ("exec", 304, 548), ("verify", 548, 724)]
+    zones = [dict(id="exec", x=360, y=312, w=232, h=228, label=False)]
     edges = [
-        dict(d="M212 112 V176"),
-        dict(d="M312 208 H344 Q352 208 352 216 V344 Q352 352 360 352 H376"),
-        dict(d="M312 240 H328 Q336 240 336 248 V460 Q336 468 344 468 H376"),
-        dict(d="M576 352 H764 Q772 352 772 360 V548"),
-        dict(d="M576 468 H700 Q708 468 708 476 V548"),
-        dict(d="M840 596 H904"),
-        dict(d="M1092 548 V112"),
-        dict(d="M1004 644 V676 Q1004 684 996 684 H484 Q476 684 476 676 V516", loop=True),
+        dict(d="M212 112 V192"),
+        dict(d="M312 224 H344 Q352 224 352 232 V360 Q352 368 360 368 H376"),
+        dict(d="M312 256 H328 Q336 256 336 264 V476 Q336 484 344 484 H376"),
+        dict(d="M576 368 H764 Q772 368 772 376 V564"),
+        dict(d="M576 484 H700 Q708 484 708 492 V564"),
+        dict(d="M840 612 H904"),
+        dict(d="M1092 564 V112"),
+        dict(d="M1004 660 V692 Q1004 700 996 700 H484 Q476 700 476 692 V540", loop=True),
     ]
     labels = [
-        dict(key="delegate", cx=362, cy=264, side="r"),
-        dict(key="review", cx=670, cy=328, side="c"),
-        dict(key="pass", cx=1102, cy=332, side="r"),
-        dict(key="reject", cx=740, cy=658, side="c", loop=True),
+        dict(key="delegate", cx=362, cy=280, side="r"),
+        dict(key="review", cx=670, cy=344, side="c"),
+        dict(key="pass", cx=1102, cy=348, side="r"),
+        dict(key="reject", cx=740, cy=674, side="c", loop=True),
     ]
-    return dict(W=W, H=H, nodes=nodes, lanes=lanes, edges=edges, labels=labels, gutter=96, laneX0=24, laneX1=W-24,
-                hook=dict(x=916, y=132, anchor="start", lh=16), legendY=732, narrow=False)
+    return dict(W=W, H=H, nodes=nodes, lanes=lanes, zones=zones, edges=edges, labels=labels, gutter=96, laneX0=24, laneX1=W-24,
+                hook=dict(x=916, y=132, anchor="start", lh=16), legendY=748, narrow=False)
 
 def narrow2():
     g = narrow()
-    g["H"] = 1080
-    g["zones"] = [dict(id="exec", x=12, y=268, w=264, h=256)]
+    g["H"] = 1096
+    g["zones"] = [dict(id="exec", x=12, y=268, w=264, h=256, label=True)]
     g["edges"][2] = dict(d="M144 524 V584")
     g["labels"] = [
         dict(key="delegate", cx=154, cy=236, side="r"),
@@ -138,7 +139,7 @@ def narrow2():
         dict(key="rejectShort", cx=320, cy=556, side="r", loop=True),
     ]
     g["hook"] = dict(x=144, y=960, anchor="middle", lh=16)
-    g["legendY"] = 1004
+    g["legendY"] = 1020
     return g
 
 STR["ko"]["labels"]["rejectShort"] = "반려"
@@ -164,9 +165,9 @@ def render(g, lang, slug):
         A(f'<line x1="{g["gutter"]}" y1="{ys[0]}" x2="{g["gutter"]}" y2="{ys[-1]}" stroke="{C["line"]}" stroke-width="1"/>')
         for id, y0, y1 in g["lanes"]:
             A(f'<text x="{x0+8}" y="{(y0+y1)//2+4}" fill="{C["muted"]}" font-size="12" font-weight="500" font-family="{FONT}">{S["lanes"][id]}</text>')
-    else:
-        for z in g["zones"]:
-            A(f'<rect x="{z["x"]}" y="{z["y"]}" width="{z["w"]}" height="{z["h"]}" rx="8" fill="{C["soft"]}" stroke="{C["line"]}" stroke-width="1"/>')
+    for z in g["zones"]:
+        A(f'<rect x="{z["x"]}" y="{z["y"]}" width="{z["w"]}" height="{z["h"]}" rx="8" fill="{C["soft"]}" stroke="{C["line"]}" stroke-width="1"/>')
+        if z["label"]:
             A(f'<text x="{z["x"]+12}" y="{z["y"]+20}" fill="{C["muted"]}" font-size="12" font-weight="500" font-family="{FONT}">{S["lanes"]["exec"]}</text>')
     for e in g["edges"]:
         if e.get("loop"):
@@ -240,8 +241,8 @@ if __name__ == "__main__":
     # layout export for React
     def lay(g):
         d = dict(W=g["W"], H=g["H"], narrow=g["narrow"], nodes=g["nodes"], edges=g["edges"], labels=[{k: v for k, v in l.items()} for l in g["labels"]], hook=g["hook"], legendY=g["legendY"])
-        if g["narrow"]: d["zones"] = g["zones"]
-        else:
+        d["zones"] = g["zones"]
+        if not g["narrow"]:
             d["lanes"] = [dict(id=a, y0=b, y1=c) for a, b, c in g["lanes"]]; d["gutter"] = g["gutter"]
         return d
     data = dict(wide=lay(wide()), narrow=lay(narrow2()), strings=STR)

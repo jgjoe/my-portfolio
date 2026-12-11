@@ -1,7 +1,7 @@
 {
  "wide": {
   "W": 1160,
-  "H": 792,
+  "H": 808,
   "narrow": false,
   "nodes": [
    {
@@ -15,7 +15,7 @@
    {
     "id": "lead",
     "x": 112,
-    "y": 176,
+    "y": 192,
     "w": 200,
     "h": 96,
     "kind": "focal"
@@ -23,7 +23,7 @@
    {
     "id": "ui",
     "x": 376,
-    "y": 304,
+    "y": 320,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -31,7 +31,7 @@
    {
     "id": "build",
     "x": 376,
-    "y": 420,
+    "y": 436,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -39,7 +39,7 @@
    {
     "id": "daily",
     "x": 640,
-    "y": 548,
+    "y": 564,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -47,7 +47,7 @@
    {
     "id": "final",
     "x": 904,
-    "y": 548,
+    "y": 564,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -63,28 +63,28 @@
   ],
   "edges": [
    {
-    "d": "M212 112 V176"
+    "d": "M212 112 V192"
    },
    {
-    "d": "M312 208 H344 Q352 208 352 216 V344 Q352 352 360 352 H376"
+    "d": "M312 224 H344 Q352 224 352 232 V360 Q352 368 360 368 H376"
    },
    {
-    "d": "M312 240 H328 Q336 240 336 248 V460 Q336 468 344 468 H376"
+    "d": "M312 256 H328 Q336 256 336 264 V476 Q336 484 344 484 H376"
    },
    {
-    "d": "M576 352 H764 Q772 352 772 360 V548"
+    "d": "M576 368 H764 Q772 368 772 376 V564"
    },
    {
-    "d": "M576 468 H700 Q708 468 708 476 V548"
+    "d": "M576 484 H700 Q708 484 708 492 V564"
    },
    {
-    "d": "M840 596 H904"
+    "d": "M840 612 H904"
    },
    {
-    "d": "M1092 548 V112"
+    "d": "M1092 564 V112"
    },
    {
-    "d": "M1004 644 V676 Q1004 684 996 684 H484 Q476 684 476 676 V516",
+    "d": "M1004 660 V692 Q1004 700 996 700 H484 Q476 700 476 692 V540",
     "loop": true
    }
   ],
@@ -92,25 +92,25 @@
    {
     "key": "delegate",
     "cx": 362,
-    "cy": 264,
+    "cy": 280,
     "side": "r"
    },
    {
     "key": "review",
     "cx": 670,
-    "cy": 328,
+    "cy": 344,
     "side": "c"
    },
    {
     "key": "pass",
     "cx": 1102,
-    "cy": 332,
+    "cy": 348,
     "side": "r"
    },
    {
     "key": "reject",
     "cx": 740,
-    "cy": 658,
+    "cy": 674,
     "side": "c",
     "loop": true
    }
@@ -121,34 +121,44 @@
    "anchor": "start",
    "lh": 16
   },
-  "legendY": 732,
+  "legendY": 748,
+  "zones": [
+   {
+    "id": "exec",
+    "x": 360,
+    "y": 312,
+    "w": 232,
+    "h": 228,
+    "label": false
+   }
+  ],
   "lanes": [
    {
     "id": "human",
     "y0": 0,
-    "y1": 160
+    "y1": 176
    },
    {
     "id": "lead",
-    "y0": 160,
-    "y1": 288
+    "y0": 176,
+    "y1": 304
    },
    {
     "id": "exec",
-    "y0": 288,
-    "y1": 532
+    "y0": 304,
+    "y1": 548
    },
    {
     "id": "verify",
-    "y0": 532,
-    "y1": 708
+    "y0": 548,
+    "y1": 724
    }
   ],
   "gutter": 96
  },
  "narrow": {
   "W": 360,
-  "H": 1080,
+  "H": 1096,
   "narrow": true,
   "nodes": [
    {
@@ -262,14 +272,15 @@
    "anchor": "middle",
    "lh": 16
   },
-  "legendY": 1004,
+  "legendY": 1020,
   "zones": [
    {
     "id": "exec",
     "x": 12,
     "y": 268,
     "w": 264,
-    "h": 256
+    "h": 256,
+    "label": true
    }
   ]
  },
@@ -379,13 +390,13 @@
      "tag": "Routine review",
      "name": "Gemini",
      "l1": "Read-only cross-check",
-     "badge": "Different company"
+     "badge": "Different from builder"
     },
     "final": {
      "tag": "Final check",
      "name": "Codex, higher tier",
      "l1": "Read-only, own session",
-     "badge": "Same company"
+     "badge": "Same as builder"
     },
     "gate2": {
      "tag": "Approval",
@@ -402,8 +413,9 @@
     "rejectShort": "back"
    },
    "hook": [
-    "Hook blocks hard-to-undo",
-    "git and file deletions"
+    "Hook blocks destructive",
+    "Git commands and",
+    "file deletions"
    ],
    "legend": {
     "human": "Human step",
