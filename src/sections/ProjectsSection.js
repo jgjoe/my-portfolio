@@ -9,7 +9,7 @@ import ProjectDetails from "../components/ProjectDetails";
 export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
   return (
     <section id="projects" className="section-shell section-gap">
-      <SectionHeading title={t(portfolio.projects.title)} copy={t(portfolio.projects.intro)} />
+      <SectionHeading title={t(portfolio.projects.title)} />
       <div className="project-stack">
         {portfolio.projects.featured.map((project) => (
           <FeaturedProject
