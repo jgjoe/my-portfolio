@@ -234,6 +234,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .aid-badge { align-self: flex-start; margin-top: auto !important; padding: 0 6px; border-radius: 6px; background: var(--surface-soft); color: var(--muted); font-size: 10.5px; font-weight: 800; }
 .aid-caption { margin: .5rem 0 0; color: var(--muted); font-size: .78rem; }
 
+/* ai diagram draft c: swimlane from the diagram-design skill, site tokens */
+.dg-figure { margin: 0; }
+.dg-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.dg-svg.is-narrow { max-width: 420px; margin-inline: auto; }
+.dg-mask { fill: var(--page); }
+.dg-node { stroke-width: 1; }
+.dg-node.is-ai { fill: var(--surface); stroke: var(--ink); }
+.dg-node.is-human { fill: var(--surface-soft); stroke: var(--muted); }
+.dg-node.is-focal { fill: var(--blue-soft); stroke: var(--blue); }
+.dg-tag { fill: transparent; stroke: var(--muted); stroke-opacity: .45; stroke-width: .8; }
+.dg-tag-text { fill: var(--muted); font-size: 12px; font-weight: 500; }
+.dg-name { fill: var(--ink); font-size: 12px; font-weight: 600; }
+.dg-line { fill: var(--muted); font-size: 12px; }
+.dg-badge { fill: var(--surface-soft); stroke: var(--muted); stroke-opacity: .5; stroke-width: .8; }
+.dg-badge-text { fill: var(--ink); font-size: 12px; font-weight: 500; }
+.dg-rule { stroke: var(--line); stroke-width: 1; }
+.dg-lane { fill: var(--muted); font-size: 12px; font-weight: 500; }
+.dg-zone { fill: var(--surface-soft); stroke: var(--line); stroke-width: 1; }
+.dg-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.dg-edge.is-loop { stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.dg-head { fill: var(--muted); }
+.dg-head.is-loop { fill: var(--blue); }
+.dg-label { fill: var(--muted); font-size: 12px; font-weight: 500; }
+.dg-label.is-loop { fill: var(--blue-strong); }
+.dg-hook, .dg-legend { fill: var(--muted); font-size: 12px; }
+
 /* projects */
 #projects { padding-top: 2rem; scroll-margin-top: 5.5rem; }
 #projects .section-title { margin-top: 0; }

@@ -1,5 +1,6 @@
 import { portfolio } from "../portfolioData";
 import AiDiagram from "./AiDiagram";
+import AiDiagramC from "./AiDiagramC";
 
 const DIAGRAM = new URLSearchParams(window.location.search).get("diagram");
 
@@ -13,6 +14,7 @@ export default function AiWorkflow({ t }) {
         <div className="aid-stack">
           {DIAGRAM.includes("a") && <AiDiagram variant="a" t={t} />}
           {DIAGRAM.includes("b") && <AiDiagram variant="b" t={t} />}
+          {DIAGRAM.includes("c") && <AiDiagramC t={t} />}
         </div>
       ) : (
       <ol className="ai-flow-steps">
