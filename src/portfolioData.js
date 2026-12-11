@@ -53,7 +53,7 @@ export const portfolio = {
       },
       {
         title: { ko: "AI 개선안은 평가로 고릅니다", en: "Evaluate AI changes before adoption" },
-        copy: { ko: "같은 질문 세트로 AI 답을 시험해, 결과가 나아진 변경만 채택했습니다.", en: "I tested AI answers on the same question sets and adopted only the changes that improved the results." },
+        copy: { ko: "고정 질문으로 AI 답변과 정책 검색을 평가한 결과를 보고 수정안을 골랐습니다.", en: "I reviewed fixed-question evaluations of AI answers and policy search, then chose which changes to adopt." },
         targets: ["project-traceverity", "project-benefit-compass"]
       },
       {
@@ -312,7 +312,7 @@ export const portfolio = {
             { value: { ko: "검증된 버전만", en: "Validated only" }, label: { ko: "분석 데이터로 전달", en: "published for analysis" } },
             { value: "Airflow", label: { ko: "과거 기간 재처리와 재시도 자동화", en: "backfill and retry automation" } },
           ],
-          caption: { ko: "원본 파일 버전과 품질 검사를 거친 데이터만 집계합니다.", en: "Only data that passed source-version and quality checks is aggregated." },
+          caption: { ko: "대여 통계에는 격리한 기록을 넣지 않고, 품질 집계에서는 따로 셉니다.", en: "Trip statistics exclude quarantined records; quality totals count them separately." },
         },
       },
       {
