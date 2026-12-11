@@ -322,7 +322,7 @@ export const portfolio = {
       },
       {
         anchor: "project-benefit-compass", title: { ko: "혜택나침반", en: "BenefitCompass" }, type: [{ ko: "개인", en: "Personal" }, { ko: "RAG 시스템", en: "RAG system" }], period: { ko: "2026.06~2026.09", en: "2026.06 — 2026.09" },
-        role: { ko: "두 출처의 검색 결과를 비교해 키워드 보정을 채택했습니다. 고정 문항에서 상위 10개 안 정답 포함률은 온통청년 60문항 46.7%→51.7%, 정부24 21문항 61.9%→76.2%로 올랐습니다.", en: "I chose keyword boosting after comparing both sources. On fixed questions, top-10 recall rose from 46.7% to 51.7% for Youth Policy (60 questions) and from 61.9% to 76.2% for Gov24 (21 questions)." },
+        role: { ko: "두 출처의 검색 결과를 비교해 키워드 보정을 채택했습니다. 고정 문항에서 상위 10개 안 정답 포함률이 두 출처 모두 올랐습니다(온통청년 60문항 46.7%→51.7%).", en: "I chose keyword boosting after comparing both sources. On fixed questions, top-10 recall rose for both sources (Youth Policy, 60 questions: 46.7% to 51.7%)." },
         subtitle: { ko: "정부 정책 통합 검색과 질의응답 서비스", en: "Unified government policy search and Q&A" },
         background: { ko: "여러 공식 사이트를 따로 뒤지지 않고, 한 번의 질문으로 관련 지원 정책과 답변 근거를 함께 찾도록 만들고자 했습니다.", en: "I wanted a single question to surface relevant benefits and the official sources behind the answer, without searching several sites separately." },
         tech: ["Spring Boot", "FastAPI", "pgvector", "React", "E5", "Prometheus"],
@@ -401,7 +401,7 @@ export const portfolio = {
         anchor: "project-traceverity", title: "TraceVerity",
         subtitle: { ko: "공개 업무 로그의 처리 시간과 재작업을 보는 분석 도구", en: "Analytics for processing times and rework in public business logs" },
         background: { ko: "개인 프로젝트이고 공개 예제 데이터(BPIC12, Help Desk)를 썼습니다.", en: "A personal project on public example datasets (BPIC12, Help Desk)." },
-        role: { ko: "웹과 AI가 같은 계산 결과를 쓰도록 요구사항을 정했습니다. 고정 질문 12개를 3회씩 시험해, 수치와 근거 기록 번호가 맞는 AI 답이 연결 방식 두 가지 모두 24/36에서 35~36/36으로 늘었음을 확인했습니다. 공개 로그 2종의 지표는 독립 계산과 대조해 불일치가 없었습니다.", en: "I set the requirement that the web and the AI use the same calculation results. After running 12 fixed questions three times each, I confirmed that AI answers with correct figures and evidence IDs rose from 24/36 to 35–36/36 on both connection routes. Metrics on the two public logs matched independent calculations with no mismatches." },
+        role: { ko: "웹과 AI가 같은 계산 결과를 쓰도록 요구사항을 정했고, 같은 질문으로 AI 답이 근거를 맞게 짚는지 확인했습니다. 공개 로그 2종의 지표는 독립 계산과 대조해 불일치가 없었습니다.", en: "I set the requirement that the web and the AI use the same calculation results, and checked with the same questions that the AI's answers point to the right evidence. Metrics on the two public logs matched independent calculations with no mismatches." },
         tech: ["Python", "DuckDB", "FastAPI", "React", "MCP", "PM4Py"],
         links: [{ href: "https://github.com/jgjoe/traceverity", label: "GitHub" }, { href: "https://github.com/jgjoe/traceverity/blob/main/evidence/public-verification-summary.json", label: { ko: "검증 요약", en: "Verification summary" } }, { href: "https://github.com/jgjoe/traceverity/blob/main/docs/REPRODUCTION.md", label: { ko: "재현 가이드", en: "Reproduction guide" } }],
       },
