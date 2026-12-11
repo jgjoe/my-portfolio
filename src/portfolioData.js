@@ -64,47 +64,81 @@ export const portfolio = {
     ]
   },
   aiFlow: {
-    title: { ko: "AI는 이렇게 씁니다", en: "How I work with AI tools" },
-    tools: { ko: "사용 도구: Claude Code, Codex", en: "Tools: Claude Code, Codex" },
-    note: { ko: "링크는 단계마다 해당 프로젝트의 공개 기록입니다", en: "Each link is a public record for that step." },
-    steps: [
+    title: { ko: "AI 작업 체계", en: "How my AI work is organized" },
+    note: { ko: "현재 쓰는 작업 체계입니다. 아래 프로젝트가 모두 이 구성으로 만들어졌다는 뜻은 아니며, 모델 선택 이유는 제 판단이지 측정 결과가 아닙니다.", en: "This is my current setup. It does not mean every project below was built this way, and the reasons for each model are my judgment, not measured results." },
+    stages: [
       {
-        mine: true,
-        actor: { ko: "제가", en: "Me" },
-        title: { ko: "기준을 정합니다", en: "I set the criteria" },
-        short: { ko: "요구사항·판정 기준 설정", en: "I set requirements and criteria" },
-        copy: { ko: "요구사항과 판정 기준을 먼저 정합니다.", en: "I define the requirements and pass/fail criteria first." },
-        link: { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/db-tuning.md", label: { ko: "Build Your Health 측정 설계", en: "Build Your Health measurement design" } },
+        human: true,
+        items: [{
+          role: { ko: "기준", en: "Criteria" },
+          who: { ko: "제가", en: "Me" },
+          job: { ko: "요구사항과 판정 기준을 정합니다.", en: "I set the requirements and pass/fail criteria." },
+          short: { ko: "제가 기준 설정", en: "I set criteria" },
+        }],
       },
       {
-        actor: { ko: "AI 도구", en: "AI tool" },
-        title: { ko: "AI가 구현합니다", en: "AI implements" },
-        short: { ko: "AI 구현", en: "AI implements" },
-        copy: { ko: "AI 코딩 도구가 코드를 씁니다.", en: "An AI coding tool writes the code." },
-        link: { href: "https://github.com/jgjoe/build-your-health/pull/8", label: { ko: "Build Your Health 병합 PR #8", en: "Build Your Health merged PR #8" } },
+        items: [{
+          role: { ko: "리드", en: "Lead" },
+          who: { ko: "Claude Opus", en: "Claude Opus" },
+          job: { ko: "계획·위임·판단", en: "Plans, delegates, decides" },
+          why: { ko: "조율에 강한 Claude를 리드로 둡니다.", en: "Claude, strong at coordination, leads." },
+          short: { ko: "리드 Claude Opus", en: "Lead: Claude Opus" },
+        }],
       },
       {
-        actor: { ko: "AI 도구", en: "AI tool" },
-        title: { ko: "테스트·측정", en: "Test and measure" },
-        short: { ko: "테스트·측정", en: "Test and measure" },
-        copy: { ko: "테스트와 측정으로 결과를 냅니다.", en: "Tests and measurements produce the results." },
-        link: { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/load-test-v3.md#L3-L6", label: { ko: "Build Your Health V3 측정 기록", en: "Build Your Health V3 measurement record" } },
+        items: [
+          {
+            role: { ko: "구현", en: "Build" },
+            who: { ko: "Codex", en: "Codex" },
+            job: { ko: "구현하고 검증 출력과 커밋으로 보고", en: "Builds and reports with test output and commits" },
+            why: { ko: "구현에 강한 Codex에 맡깁니다.", en: "Codex, strong at implementation, builds." },
+            short: { ko: "구현 Codex", en: "Build: Codex" },
+          },
+          {
+            role: { ko: "화면", en: "UI" },
+            who: { ko: "Claude Sonnet", en: "Claude Sonnet" },
+            job: { ko: "화면·디자인 작업", en: "Screen and design work" },
+            short: { ko: "화면 Claude Sonnet", en: "UI: Claude Sonnet" },
+          },
+        ],
       },
       {
-        actor: { ko: "별도 세션", en: "Separate session" },
-        title: { ko: "분리해 검토합니다", en: "A separate session reviews" },
-        short: { ko: "분리된 세션의 읽기 전용 검토", en: "Read-only review in a separate session" },
-        copy: { ko: "측정 결과를 구현과 분리된 세션이 읽기 전용으로 검토합니다.", en: "A session separate from the implementation reviews the results read-only." },
+        items: [{
+          role: { ko: "일상 검토", en: "Routine review" },
+          who: { ko: "Gemini", en: "Gemini" },
+          job: { ko: "계획과 중간 결과를 읽기만 하고 검토", en: "Reads plans and interim results, read-only" },
+          why: { ko: "다른 회사 모델로 교차 검토합니다.", en: "A different company's model cross-checks." },
+          tag: { ko: "리드·구현과 다른 회사", en: "Different company from lead and builder" },
+          short: { ko: "일상 검토 Gemini(읽기 전용)", en: "Routine review: Gemini (read-only)" },
+        }],
       },
       {
-        mine: true,
-        actor: { ko: "제가", en: "Me" },
-        title: { ko: "채택하거나 보류합니다", en: "I adopt or hold" },
-        short: { ko: "채택·보류(push·배포는 제가 승인)", en: "I adopt or hold (I approve push and deploy)" },
-        copy: { ko: "결과를 보고 정하고, push·배포는 제가 승인합니다.", en: "I decide from the results and approve every push and deployment." },
-        link: { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", label: { ko: "오늘도 신선 배포 보류 기록", en: "Fridge D-Day release hold record" } },
+        items: [{
+          role: { ko: "최종 검수", en: "Final check" },
+          who: { ko: "Codex 상위 모델", en: "Codex, higher tier" },
+          job: { ko: "작성 세션과 분리해 읽기만 하고 완료를 판정", en: "Read-only, separate from the writing session; judges completion" },
+          tag: { ko: "구현과 같은 회사", en: "Same company as the builder" },
+          short: { ko: "최종 검수 Codex 상위 모델(읽기 전용)", en: "Final check: Codex higher tier (read-only)" },
+        }],
+      },
+      {
+        human: true,
+        items: [{
+          role: { ko: "승인", en: "Approval" },
+          who: { ko: "제가", en: "Me" },
+          job: { ko: "push·배포·외부 공개는 제가 승인합니다.", en: "I approve every push, deployment, and public release." },
+          why: { ko: "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다.", en: "Hard-to-undo git and file-deletion commands are blocked by a hook." },
+          short: { ko: "제가 승인(push·배포·공개)", en: "I approve (push, deploy, publish)" },
+        }],
       },
     ],
+    evidence: {
+      label: { ko: "AI 에이전트가 만들고 제가 확인한 공개 기록 예:", en: "Public records of AI-agent work that I checked, for example:" },
+      links: [
+        { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/load-test-v3.md#L3-L6", label: { ko: "BYH V3 측정 기록", en: "BYH V3 measurement record" } },
+        { href: "https://github.com/jgjoe/build-your-health/pull/8", label: { ko: "병합 PR #8", en: "Merged PR #8" } },
+      ],
+    },
   },
   projects: {
     title: { ko: "대표 프로젝트", en: "Selected projects" },
