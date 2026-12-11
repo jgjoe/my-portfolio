@@ -178,7 +178,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .project-visual {
   padding: clamp(1rem, 2vw, 1.5rem); padding-top: clamp(1.5rem, 3.6vw, 2.6rem);
   background: var(--surface-soft); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: center;
 }
+/* An expanded card is tall: pin the media to the top so it sits beside the text being read. */
+.project-card:has(.deep-dive[open]) .project-visual { justify-content: flex-start; }
 /* Media pins to the top of its column and follows the reader through long, expanded cards; 6rem clears the floating nav. */
 .project-visual-sticky { position: sticky; top: 6rem; display: flex; flex-direction: column; align-items: center; }
 .poster-scope { max-width: 34rem; margin: .8rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.5; word-break: keep-all; }
@@ -443,6 +446,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (max-width: 940px) {
   .project-card, .contact-panel { grid-template-columns: 1fr; }
   .project-visual { padding-top: clamp(1rem, 2vw, 1.5rem); border-left: 0; border-top: 1px solid var(--line); }
+  .project-visual { justify-content: flex-start; }
   .project-visual-sticky { position: static; }
   .credential-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill-groups { grid-template-columns: 1fr; }
