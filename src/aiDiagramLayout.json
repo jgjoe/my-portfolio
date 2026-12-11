@@ -1,7 +1,7 @@
 {
  "wide": {
   "W": 1160,
-  "H": 760,
+  "H": 792,
   "narrow": false,
   "nodes": [
    {
@@ -15,7 +15,7 @@
    {
     "id": "lead",
     "x": 112,
-    "y": 144,
+    "y": 176,
     "w": 200,
     "h": 96,
     "kind": "focal"
@@ -23,7 +23,7 @@
    {
     "id": "ui",
     "x": 376,
-    "y": 272,
+    "y": 304,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -31,7 +31,7 @@
    {
     "id": "build",
     "x": 376,
-    "y": 388,
+    "y": 420,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -39,7 +39,7 @@
    {
     "id": "daily",
     "x": 640,
-    "y": 516,
+    "y": 548,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -47,7 +47,7 @@
    {
     "id": "final",
     "x": 904,
-    "y": 516,
+    "y": 548,
     "w": 200,
     "h": 96,
     "kind": "ai"
@@ -63,28 +63,28 @@
   ],
   "edges": [
    {
-    "d": "M212 112 V144"
+    "d": "M212 112 V176"
    },
    {
-    "d": "M312 176 H344 Q352 176 352 184 V312 Q352 320 360 320 H376"
+    "d": "M312 208 H344 Q352 208 352 216 V344 Q352 352 360 352 H376"
    },
    {
-    "d": "M312 208 H328 Q336 208 336 216 V428 Q336 436 344 436 H376"
+    "d": "M312 240 H328 Q336 240 336 248 V460 Q336 468 344 468 H376"
    },
    {
-    "d": "M576 320 H764 Q772 320 772 328 V516"
+    "d": "M576 352 H764 Q772 352 772 360 V548"
    },
    {
-    "d": "M576 436 H700 Q708 436 708 444 V516"
+    "d": "M576 468 H700 Q708 468 708 476 V548"
    },
    {
-    "d": "M840 564 H904"
+    "d": "M840 596 H904"
    },
    {
-    "d": "M1004 516 V112"
+    "d": "M1092 548 V112"
    },
    {
-    "d": "M1004 612 V644 Q1004 652 996 652 H484 Q476 652 476 644 V484",
+    "d": "M1004 644 V676 Q1004 684 996 684 H484 Q476 684 476 676 V516",
     "loop": true
    }
   ],
@@ -92,62 +92,63 @@
    {
     "key": "delegate",
     "cx": 362,
-    "cy": 232,
+    "cy": 264,
     "side": "r"
    },
    {
     "key": "review",
     "cx": 670,
-    "cy": 296,
+    "cy": 328,
     "side": "c"
    },
    {
     "key": "pass",
-    "cx": 1014,
-    "cy": 300,
+    "cx": 1102,
+    "cy": 332,
     "side": "r"
    },
    {
     "key": "reject",
     "cx": 740,
-    "cy": 626,
+    "cy": 658,
     "side": "c",
     "loop": true
    }
   ],
   "hook": {
-   "x": 872,
-   "y": 72,
-   "anchor": "end"
+   "x": 916,
+   "y": 132,
+   "anchor": "start",
+   "lh": 16
   },
-  "legendY": 700,
+  "legendY": 732,
   "lanes": [
    {
     "id": "human",
     "y0": 0,
-    "y1": 128
+    "y1": 160
    },
    {
     "id": "lead",
-    "y0": 128,
-    "y1": 256
+    "y0": 160,
+    "y1": 288
    },
    {
     "id": "exec",
-    "y0": 256,
-    "y1": 500
+    "y0": 288,
+    "y1": 532
    },
    {
     "id": "verify",
-    "y0": 500,
-    "y1": 676
+    "y0": 532,
+    "y1": 708
    }
   ],
   "gutter": 96
  },
  "narrow": {
   "W": 360,
-  "H": 1068,
+  "H": 1080,
   "narrow": true,
   "nodes": [
    {
@@ -256,11 +257,12 @@
    }
   ],
   "hook": {
-   "x": 180,
-   "y": 968,
-   "anchor": "middle"
+   "x": 144,
+   "y": 960,
+   "anchor": "middle",
+   "lh": 16
   },
-  "legendY": 992,
+  "legendY": 1004,
   "zones": [
    {
     "id": "exec",
@@ -295,8 +297,7 @@
     "ui": {
      "tag": "화면",
      "name": "Claude Sonnet",
-     "l1": "화면·디자인 작업",
-     "l2": "리드가 위임"
+     "l1": "화면·디자인 작업"
     },
     "build": {
      "tag": "구현",
@@ -330,7 +331,10 @@
     "reject": "반려 · 재작업",
     "rejectShort": "반려"
    },
-   "hook": "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다",
+   "hook": [
+    "되돌리기 어려운 git·파일",
+    "삭제 명령은 훅이 막습니다"
+   ],
    "legend": {
     "human": "사람 단계",
     "lead": "리드(조율)",
@@ -363,8 +367,7 @@
     "ui": {
      "tag": "UI",
      "name": "Claude Sonnet",
-     "l1": "Screen and design",
-     "l2": "Delegated by the lead"
+     "l1": "Screen and design"
     },
     "build": {
      "tag": "Build",
@@ -398,7 +401,10 @@
     "reject": "back to build",
     "rejectShort": "back"
    },
-   "hook": "A hook blocks hard-to-undo git and file-deletion commands",
+   "hook": [
+    "Hook blocks hard-to-undo",
+    "git and file deletions"
+   ],
    "legend": {
     "human": "Human step",
     "lead": "Lead (coordinator)",
