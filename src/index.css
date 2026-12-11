@@ -166,76 +166,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .ai-flow { padding-block: 3.2rem 1.8rem; }
 .ai-flow-title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.035em; word-break: keep-all; }
 .ai-flow-note { margin: .3rem 0 0; max-width: 46rem; color: var(--muted); font-size: .78rem; line-height: 1.55; }
-.ai-flow-steps { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.05rem; align-items: start; }
-.ai-flow-stage { position: relative; display: flex; flex-direction: column; gap: .6rem; }
-.ai-flow-stage:not(:last-child)::after {
-  content: "→"; position: absolute; top: 1rem; right: -1.05rem; width: 1.05rem; color: var(--muted);
-  font-size: .85rem; font-weight: 800; text-align: center;
-}
-.ai-flow-node {
-  display: flex; flex-direction: column; gap: .28rem; padding: .85rem .9rem .95rem;
-  border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
-}
-.is-group { gap: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
-.is-group .ai-flow-node { border: 0; border-radius: 0; background: none; }
-.is-group .ai-flow-node + .ai-flow-node { border-top: 1px solid var(--line); }
-.is-human .ai-flow-node { border-color: color-mix(in srgb, var(--blue) 38%, var(--line)); background: var(--blue-soft); }
-.ai-flow-role { margin: 0; color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
-.is-human .ai-flow-role { color: var(--blue-strong); }
-.ai-flow-node h3 { margin: 0; font-size: .96rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
-.ai-flow-job { margin: 0; color: var(--ink); font-size: .8rem; line-height: 1.5; }
-.ai-flow-tag {
-  margin: .1rem 0 0; align-self: flex-start; padding: .1rem .5rem; border-radius: .6rem;
-  background: var(--surface-soft); color: var(--muted); font-size: .68rem; font-weight: 800; line-height: 1.4;
-}
-.ai-flow-why { margin: 0; padding-top: .35rem; color: var(--muted); font-size: .74rem; line-height: 1.5; }
 .ai-flow-evidence { margin: 1rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
 .ai-flow-evidence a { color: var(--ink); font-weight: 800; }
 .ai-flow-evidence a:hover, .ai-flow-evidence a:focus-visible { color: var(--blue-strong); text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 1100px) {
-  .ai-flow-steps { grid-template-columns: 1fr; gap: 1.1rem; }
-  .ai-flow-stage:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -1.1rem; left: 1.4rem; width: 1.1rem; height: 1.1rem; line-height: 1.1rem; }
-}
 @media (max-width: 720px) { .ai-flow { padding-block: 2.4rem 1.4rem; } }
 
-/* ai diagram drafts (?diagram=a|b|ab) */
-.aid-stack { margin-top: 1rem; display: grid; gap: 2rem; }
-.aid-figure { margin: 0; --loop: #b45309; }
-.dark .aid-figure { --loop: #f59e0b; }
-.aid-svg { display: block; width: 100%; height: auto; overflow: visible; }
-.aid-svg.is-narrow { max-width: 420px; margin-inline: auto; }
-.aid-lane { fill: var(--surface-soft); opacity: .55; }
-.aid-lane.is-alt { fill: var(--blue-soft); opacity: .5; }
-.aid-panel { fill: var(--surface-soft); stroke: var(--line); stroke-width: 1; opacity: .8; }
-.aid-panel.is-dash { fill: none; stroke-dasharray: 4 4; }
-.aid-panel-label { fill: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .02em; }
-.aid-edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
-.aid-edge.is-dashed { stroke-dasharray: 5 5; }
-.aid-edge.is-loop { stroke: var(--loop); stroke-width: 1.8; }
-.aid-head { fill: var(--muted); }
-.aid-head.is-loop { fill: var(--loop); }
-.aid-label { fill: var(--muted); font-size: 12px; font-weight: 750; }
-.aid-label.is-loop { fill: var(--loop); }
-.aid-pill { fill: var(--surface); stroke: var(--loop); stroke-width: 1.2; }
-.aid-hook-text { fill: var(--muted); font-size: 11.5px; }
-.aid-hook { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; text-align: center; }
-.aid-node {
-  box-sizing: border-box; width: 100%; height: 100%; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px;
-  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 12px; line-height: 1.4;
-}
-.aid-node p { margin: 0; }
-.aid-node.is-lead { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
-.aid-node.is-human { justify-content: center; border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); border-radius: 22px; background: var(--blue-soft); }
-.aid-role { color: var(--muted); font-size: 11.5px; font-weight: 800; }
-.aid-model { font-size: 15px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; }
-.is-human .aid-model { color: var(--blue-strong); font-size: 13px; }
-.aid-why { color: var(--muted); font-size: 11.5px; }
-.is-human .aid-why { color: var(--ink); font-size: 12px; }
-.aid-badge { align-self: flex-start; margin-top: auto !important; padding: 0 6px; border-radius: 6px; background: var(--surface-soft); color: var(--muted); font-size: 10.5px; font-weight: 800; }
-.aid-caption { margin: .5rem 0 0; color: var(--muted); font-size: .78rem; }
-
-/* ai diagram draft c: swimlane from the diagram-design skill, site tokens */
-.dg-figure { margin: 0; }
+/* ai work system diagram: diagram-design swimlane drawn with site tokens */
+.dg-figure { margin: 1rem 0 0; }
 .dg-svg { display: block; width: 100%; height: auto; font-family: inherit; }
 .dg-svg.is-narrow { max-width: 420px; margin-inline: auto; }
 .dg-mask { fill: var(--page); }

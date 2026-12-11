@@ -66,95 +66,14 @@ export const portfolio = {
   aiFlow: {
     title: { ko: "AI 작업 체계", en: "How my AI work is organized" },
     note: { ko: "지금 쓰는 작업 체계입니다. 모델 선택 이유는 제 판단입니다.", en: "This is the setup I use now. The reasons for each model are my own judgment." },
-    stages: [
-      {
-        human: true,
-        items: [{
-          role: { ko: "기준", en: "Criteria" },
-          who: { ko: "제가", en: "Me" },
-          job: { ko: "요구사항과 판정 기준을 정합니다.", en: "I set the requirements and pass/fail criteria." },
-          short: { ko: "제가 기준 설정", en: "I set criteria" },
-        }],
-      },
-      {
-        items: [{
-          role: { ko: "리드", en: "Lead" },
-          who: { ko: "Claude Opus", en: "Claude Opus" },
-          job: { ko: "계획·위임·판단", en: "Plans, delegates, decides" },
-          why: { ko: "조율에 강한 Claude를 리드로 둡니다.", en: "Claude, strong at coordination, leads." },
-          short: { ko: "리드 Claude Opus", en: "Lead: Claude Opus" },
-        }],
-      },
-      {
-        items: [
-          {
-            role: { ko: "구현", en: "Build" },
-            who: { ko: "Codex", en: "Codex" },
-            job: { ko: "구현하고 검증 출력과 커밋으로 보고", en: "Builds and reports with test output and commits" },
-            why: { ko: "구현에 강한 Codex에 맡깁니다.", en: "Codex, strong at implementation, builds." },
-            short: { ko: "구현 Codex", en: "Build: Codex" },
-          },
-          {
-            role: { ko: "화면", en: "UI" },
-            who: { ko: "Claude Sonnet", en: "Claude Sonnet" },
-            job: { ko: "화면·디자인 작업", en: "Screen and design work" },
-            short: { ko: "화면 Claude Sonnet", en: "UI: Claude Sonnet" },
-          },
-        ],
-      },
-      {
-        items: [{
-          role: { ko: "일상 검토", en: "Routine review" },
-          who: { ko: "Gemini", en: "Gemini" },
-          job: { ko: "계획과 중간 결과를 읽기만 하고 검토", en: "Reads plans and interim results, read-only" },
-          why: { ko: "다른 회사 모델로 교차 검토합니다.", en: "A different company's model cross-checks." },
-          tag: { ko: "리드·구현과 다른 회사", en: "Different company from lead and builder" },
-          short: { ko: "일상 검토 Gemini(읽기 전용)", en: "Routine review: Gemini (read-only)" },
-        }],
-      },
-      {
-        items: [{
-          role: { ko: "최종 검수", en: "Final check" },
-          who: { ko: "Codex 상위 모델", en: "Codex, higher tier" },
-          job: { ko: "작성 세션과 분리해 읽기만 하고 완료를 판정", en: "Read-only, separate from the writing session; judges completion" },
-          tag: { ko: "구현과 같은 회사", en: "Same company as the builder" },
-          short: { ko: "최종 검수 Codex 상위 모델(읽기 전용)", en: "Final check: Codex higher tier (read-only)" },
-        }],
-      },
-      {
-        human: true,
-        items: [{
-          role: { ko: "승인", en: "Approval" },
-          who: { ko: "제가", en: "Me" },
-          job: { ko: "push·배포·외부 공개는 제가 승인합니다.", en: "I approve every push, deployment, and public release." },
-          why: { ko: "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다.", en: "Hard-to-undo git and file-deletion commands are blocked by a hook." },
-          short: { ko: "제가 승인(push·배포·공개)", en: "I approve (push, deploy, publish)" },
-        }],
-      },
+    printFlow: [
+      { human: true, label: { ko: "제가 기준 설정", en: "I set criteria" } },
+      { label: { ko: "리드 Claude Opus", en: "Lead: Claude Opus" } },
+      { label: { ko: "구현 Codex · 화면 Claude Sonnet", en: "Build: Codex · UI: Claude Sonnet" } },
+      { label: { ko: "일상 검토 Gemini(읽기 전용)", en: "Routine review: Gemini (read-only)" } },
+      { label: { ko: "최종 검수 Codex 상위 모델(읽기 전용)", en: "Final check: Codex higher tier (read-only)" } },
+      { human: true, label: { ko: "제가 승인(push·배포·공개)", en: "I approve (push, deploy, publish)" } },
     ],
-    diagram: {
-      label: { ko: "AI 작업 체계 구조도", en: "AI work system diagram" },
-      nodes: {
-        gate1: { kind: "human", who: { ko: "제가 · 기준", en: "Me · criteria" }, line: { ko: "요구사항과 판정 기준을 정합니다", en: "I set requirements and pass/fail criteria" } },
-        gate2: { kind: "human", who: { ko: "제가 · 승인", en: "Me · approval" }, line: { ko: "push·배포·외부 공개를 승인합니다", en: "I approve every push, deploy, and release" } },
-        lead: { kind: "ai", role: { ko: "리드 · 계획·위임·판단", en: "Lead · plan, delegate, decide" }, model: "Claude Opus", why: { ko: "조율에 강한 Claude를 리드로", en: "Claude, strong at coordination" } },
-        build: { kind: "ai", role: { ko: "구현 · 검증 출력과 커밋으로 보고", en: "Build · reports with test output" }, model: "Codex", why: { ko: "구현에 강한 Codex에 맡김", en: "Codex, strong at implementation" } },
-        ui: { kind: "ai", role: { ko: "화면 · 디자인 작업", en: "UI · screen and design" }, model: "Claude Sonnet" },
-        daily: { kind: "ai", role: { ko: "일상 검토 · 읽기 전용", en: "Routine review · read-only" }, model: "Gemini", why: { ko: "다른 회사 모델로 교차 검토", en: "A different company cross-checks" }, badge: { ko: "리드·구현과 다른 회사", en: "Different from lead and builder" } },
-        final: { kind: "ai", role: { ko: "최종 검수 · 읽기 전용", en: "Final check · read-only" }, model: { ko: "Codex 상위 모델", en: "Codex, higher tier" }, why: { ko: "작성 세션과 분리해 완료 판정", en: "Separate session judges completion" }, badge: { ko: "구현과 같은 회사", en: "Same company as the builder" } },
-      },
-      panels: {
-        lanes: { human: { ko: "사람", en: "Human" }, lead: { ko: "조율", en: "Coordinate" }, exec: { ko: "실행", en: "Execute" }, verify: { ko: "검증", en: "Verify" } },
-      },
-      labels: {
-        delegate: { ko: "위임", en: "delegate" },
-        review: { ko: "검토 요청", en: "review" },
-        pass: { ko: "통과", en: "pass" },
-        reject: { ko: "지적이 나오면 구현으로 되돌립니다", en: "findings go back to the builder" },
-        rejectShort: { ko: "반려", en: "back" },
-      },
-      hook: { ko: "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다", en: "Hard-to-undo git and file-deletion commands are blocked by a hook" },
-    },
     evidence: {
       label: { ko: "제가 계획과 정책을 승인한 AI 작업 기록:", en: "AI work records where I approved the plan and policy:" },
       links: [
