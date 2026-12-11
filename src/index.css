@@ -167,6 +167,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .ai-flow-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; }
 .ai-flow-title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.035em; word-break: keep-all; }
 .ai-flow-tools { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 650; }
+.ai-flow-note { margin: .25rem 0 0; color: var(--muted); font-size: .78rem; }
 .ai-flow-steps { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.05rem; }
 .ai-flow-step {
   position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .95rem 1rem 1rem;
@@ -668,6 +669,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-ai-flow li { position: relative; padding: .6mm 2mm; border: .25mm solid var(--print-line); border-radius: 2.5mm; background: var(--print-soft); font-size: 8pt; line-height: 1.35; }
   .print-ai-flow li.is-mine { border-color: var(--print-blue); color: var(--print-blue-strong); font-weight: 700; }
   .print-ai-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -2.4mm; top: .4mm; width: 2.2mm; color: var(--print-muted); font-size: 7pt; text-align: center; }
+  .print-ai-flow-note { margin: .3mm 0 0; color: var(--print-muted); font-size: 7.8pt; }
   .print-ai-flow-tools { margin: 1mm 0 0; color: var(--print-muted); font-size: 7.8pt; }
   .print-summary-page .print-contact-lines { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1mm 3mm; text-align: left; font-size: 8.5pt; }
   .print-summary-page .print-contact-lines a { color: var(--print-blue-strong); }

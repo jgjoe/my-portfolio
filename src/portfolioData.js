@@ -66,6 +66,7 @@ export const portfolio = {
   aiFlow: {
     title: { ko: "AI는 이렇게 씁니다", en: "How I work with AI tools" },
     tools: { ko: "사용 도구: Claude Code, Codex", en: "Tools: Claude Code, Codex" },
+    note: { ko: "각 단계는 서로 다른 프로젝트의 사례입니다", en: "Each step is an example from a different project" },
     steps: [
       {
         mine: true,
@@ -83,17 +84,17 @@ export const portfolio = {
         link: { href: "https://github.com/jgjoe/build-your-health/pull/8", label: { ko: "Build Your Health 병합 PR #8", en: "Build Your Health merged PR #8" } },
       },
       {
-        actor: { ko: "별도 세션", en: "Separate session" },
-        title: { ko: "분리해 검토합니다", en: "A separate session reviews" },
-        short: { ko: "분리된 세션의 읽기 전용 검토", en: "Read-only review in a separate session" },
-        copy: { ko: "구현과 분리된 세션이 읽기 전용으로 검토합니다.", en: "A session separate from the implementation reviews the changes read-only." },
-      },
-      {
         actor: { ko: "AI 도구", en: "AI tool" },
         title: { ko: "테스트·측정", en: "Test and measure" },
         short: { ko: "테스트·측정", en: "Test and measure" },
         copy: { ko: "테스트와 측정으로 결과를 냅니다.", en: "Tests and measurements produce the results." },
-        link: { href: "https://github.com/jgjoe/seoul-bike-data-pipeline/blob/main/docs/production-validation.md", label: { ko: "공공자전거 건수 대조 기록", en: "Seoul bike count reconciliation" } },
+        link: { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/load-test-v3.md#L3-L6", label: { ko: "Build Your Health V3 측정 기록", en: "Build Your Health V3 measurement record" } },
+      },
+      {
+        actor: { ko: "별도 세션", en: "Separate session" },
+        title: { ko: "분리해 검토합니다", en: "A separate session reviews" },
+        short: { ko: "분리된 세션의 읽기 전용 검토", en: "Read-only review in a separate session" },
+        copy: { ko: "측정 결과를 구현과 분리된 세션이 읽기 전용으로 검토합니다.", en: "A session separate from the implementation reviews the results read-only." },
       },
       {
         mine: true,
