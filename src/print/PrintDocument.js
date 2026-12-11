@@ -69,6 +69,7 @@ function SummaryPage({ t }) {
           <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
           <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
         </div>
+        <p className="print-ai-note">{t(portfolio.projects.intro)}</p>
       </div>
 
       <h2 className="print-section-title">{t(portfolio.proof.title)}</h2>
