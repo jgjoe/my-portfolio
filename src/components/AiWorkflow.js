@@ -1,4 +1,7 @@
 import { portfolio } from "../portfolioData";
+import AiDiagram from "./AiDiagram";
+
+const DIAGRAM = new URLSearchParams(window.location.search).get("diagram");
 
 export default function AiWorkflow({ t }) {
   const { title, note, stages, evidence } = portfolio.aiFlow;
@@ -6,6 +9,12 @@ export default function AiWorkflow({ t }) {
     <section className="section-shell ai-flow" aria-labelledby="ai-flow-title">
       <h2 id="ai-flow-title" className="ai-flow-title">{t(title)}</h2>
       <p className="ai-flow-note">{t(note)}</p>
+      {DIAGRAM ? (
+        <div className="aid-stack">
+          {DIAGRAM.includes("a") && <AiDiagram variant="a" t={t} />}
+          {DIAGRAM.includes("b") && <AiDiagram variant="b" t={t} />}
+        </div>
+      ) : (
       <ol className="ai-flow-steps">
         {stages.map((stage) => (
           <li key={t(stage.items[0].role)} className={`ai-flow-stage${stage.human ? " is-human" : ""}${stage.items.length > 1 ? " is-group" : ""}`}>
@@ -21,6 +30,7 @@ export default function AiWorkflow({ t }) {
           </li>
         ))}
       </ol>
+      )}
       <p className="ai-flow-evidence">
         {t(evidence.label)}{" "}
         {evidence.links.map((link, index) => (

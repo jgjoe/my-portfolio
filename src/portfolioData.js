@@ -132,8 +132,31 @@ export const portfolio = {
         }],
       },
     ],
+    diagram: {
+      label: { ko: "AI 작업 체계 구조도", en: "AI work system diagram" },
+      nodes: {
+        gate1: { kind: "human", who: { ko: "제가 · 기준", en: "Me · criteria" }, line: { ko: "요구사항과 판정 기준을 정합니다", en: "I set requirements and pass/fail criteria" } },
+        gate2: { kind: "human", who: { ko: "제가 · 승인", en: "Me · approval" }, line: { ko: "push·배포·외부 공개를 승인합니다", en: "I approve every push, deploy, and release" } },
+        lead: { kind: "ai", role: { ko: "리드 · 계획·위임·판단", en: "Lead · plan, delegate, decide" }, model: "Claude Opus", why: { ko: "조율에 강한 Claude를 리드로", en: "Claude, strong at coordination" } },
+        build: { kind: "ai", role: { ko: "구현 · 검증 출력과 커밋으로 보고", en: "Build · reports with test output" }, model: "Codex", why: { ko: "구현에 강한 Codex에 맡김", en: "Codex, strong at implementation" } },
+        ui: { kind: "ai", role: { ko: "화면 · 디자인 작업", en: "UI · screen and design" }, model: "Claude Sonnet" },
+        daily: { kind: "ai", role: { ko: "일상 검토 · 읽기 전용", en: "Routine review · read-only" }, model: "Gemini", why: { ko: "다른 회사 모델로 교차 검토", en: "A different company cross-checks" }, badge: { ko: "리드·구현과 다른 회사", en: "Different from lead and builder" } },
+        final: { kind: "ai", role: { ko: "최종 검수 · 읽기 전용", en: "Final check · read-only" }, model: { ko: "Codex 상위 모델", en: "Codex, higher tier" }, why: { ko: "작성 세션과 분리해 완료 판정", en: "Separate session judges completion" }, badge: { ko: "구현과 같은 회사", en: "Same company as the builder" } },
+      },
+      panels: {
+        lanes: { human: { ko: "사람", en: "Human" }, lead: { ko: "조율", en: "Coordinate" }, exec: { ko: "실행", en: "Execute" }, verify: { ko: "검증", en: "Verify" } },
+      },
+      labels: {
+        delegate: { ko: "위임", en: "delegate" },
+        review: { ko: "검토 요청", en: "review" },
+        pass: { ko: "통과", en: "pass" },
+        reject: { ko: "지적이 나오면 구현으로 되돌립니다", en: "findings go back to the builder" },
+        rejectShort: { ko: "반려", en: "back" },
+      },
+      hook: { ko: "되돌리기 어려운 git·파일 삭제 명령은 훅이 막습니다", en: "Hard-to-undo git and file-deletion commands are blocked by a hook" },
+    },
     evidence: {
-      label: { ko: "AI 에이전트가 만들고 제가 확인한 공개 기록 예:", en: "Public records of AI-agent work that I checked, for example:" },
+      label: { ko: "제가 계획과 정책을 승인한 AI 작업 기록:", en: "AI work records where I approved the plan and policy:" },
       links: [
         { href: "https://github.com/jgjoe/build-your-health/blob/main/docs/load-test-v3.md#L3-L6", label: { ko: "BYH V3 측정 기록", en: "BYH V3 measurement record" } },
         { href: "https://github.com/jgjoe/build-your-health/pull/8", label: { ko: "병합 PR #8", en: "Merged PR #8" } },
