@@ -1,3 +1,4 @@
+import AiDiagram from "../components/AiDiagram";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import OpenSourceCase from "../components/OpenSourceCase";
 import ProjectDetails from "../components/ProjectDetails";
@@ -5,7 +6,10 @@ import { portfolio } from "../portfolioData";
 import { publicAsset } from "../publicAsset";
 
 const PORTFOLIO_URL = "https://jgjoe.github.io/my-portfolio/";
-const PAGE_COUNT = portfolio.projects.featured.length + 2;
+/* Page 1 summary, page 2 AI work system, one page per featured project, last page for the rest. */
+const AI_PAGE = 2;
+const FIRST_PROJECT_PAGE = 3;
+const PAGE_COUNT = portfolio.projects.featured.length + 3;
 
 /* Printed URLs stay readable on one line: drop the scheme, and shorten deep
    GitHub file paths to repo/…/file. The anchor keeps the full address. */
@@ -24,6 +28,7 @@ export default function PrintDocument({ t }) {
   return (
     <div className="print-document" aria-hidden="true">
       <SummaryPage t={t} />
+      <AiSystemPage t={t} />
       {portfolio.projects.featured.map((project, index) => (
         <ProjectPage key={project.anchor} project={project} index={index} t={t} />
       ))}
@@ -69,15 +74,7 @@ function SummaryPage({ t }) {
           <a href={portfolio.contact.github}>{displayUrl(portfolio.contact.github)}</a>
           <a href={PORTFOLIO_URL}>{displayUrl(PORTFOLIO_URL)}</a>
         </div>
-        <div className="print-ai-flow">
-          <p className="print-ai-flow-title">{t(portfolio.aiFlow.title)}</p>
-          <p className="print-ai-flow-note">{t(portfolio.aiFlow.note)}</p>
-          <ol>
-            {portfolio.aiFlow.printFlow.map((step) => (
-              <li key={t(step.label)} className={step.human ? "is-mine" : undefined}>{t(step.label)}</li>
-            ))}
-          </ol>
-        </div>
+        <p className="print-ai-ref">{t(portfolio.aiFlow.title)} · p.{AI_PAGE}</p>
       </div>
 
       <h2 className="print-section-title">{t(portfolio.proof.title)}</h2>
@@ -90,7 +87,7 @@ function SummaryPage({ t }) {
               {t({ ko: "상세", en: "Details" })}{" "}
               {item.targets.map((target) => {
                 const index = portfolio.projects.featured.findIndex((project) => project.anchor === target);
-                return `p.${index >= 0 ? index + 2 : PAGE_COUNT}`;
+                return `p.${index >= 0 ? index + FIRST_PROJECT_PAGE : PAGE_COUNT}`;
               }).join(", ")}
             </p>
           </article>
@@ -110,6 +107,51 @@ function SummaryPage({ t }) {
       <OpenSourceCase t={t} print />
 
       <PageFooter t={t} page={1} />
+    </section>
+  );
+}
+
+function AiSystemPage({ t }) {
+  const { title, note, printFlow, rolesTitle, principlesTitle, principles, evidence } = portfolio.aiFlow;
+  return (
+    <section className="print-page print-ai-page">
+      <header>
+        <h2 className="print-project-title">{t(title)}</h2>
+        <p className="print-project-lead">{t(note)}</p>
+      </header>
+
+      <div className="print-ai-diagram">
+        <AiDiagram t={t} forceWide idPrefix="print-dg" />
+      </div>
+
+      <div className="print-ai-columns">
+        <div>
+          <h3 className="print-subtitle">{t(rolesTitle)}</h3>
+          <ol className="print-ai-roles">
+            {printFlow.map((step) => (
+              <li key={t(step.label)} className={step.human ? "is-mine" : undefined}>{t(step.label)}</li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h3 className="print-subtitle">{t(principlesTitle)}</h3>
+          <dl className="print-ai-principles">
+            {principles.map((item) => (
+              <div key={t(item.label)}>
+                <dt>{t(item.label)}</dt>
+                <dd>{t(item.copy)}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      <div className="print-evidence-band">
+        <p className="print-ai-evidence-label">{t(evidence.label)}</p>
+        <PrintLinks links={evidence.links} t={t} />
+      </div>
+
+      <PageFooter t={t} page={AI_PAGE} />
     </section>
   );
 }
@@ -164,7 +206,7 @@ function ProjectPage({ project, index, t }) {
         <PrintLinks links={project.links} t={t} />
       </div>
 
-      <PageFooter t={t} page={index + 2} />
+      <PageFooter t={t} page={index + FIRST_PROJECT_PAGE} />
     </section>
   );
 }

@@ -663,13 +663,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-summary-page { padding: 11mm 14mm 9mm; }
   .print-summary-page .print-headline { margin: 0; font-size: 18pt; line-height: 1.25; }
   .print-summary-page .print-role { font-size: 10pt; }
-  .print-ai-flow { margin-top: 2.5mm; }
-  .print-ai-flow-title { margin: 0; font-size: 8.6pt; font-weight: 800; }
-  .print-ai-flow-note { margin: .3mm 0 0; color: var(--print-muted); font-size: 7.4pt; line-height: 1.35; }
-  .print-ai-flow ol { margin: 1.2mm 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.4mm 2.6mm; list-style: none; }
-  .print-ai-flow li { position: relative; padding: .6mm 2mm; border: .25mm solid var(--print-line); border-radius: 2.5mm; background: var(--print-soft); font-size: 8pt; line-height: 1.35; }
-  .print-ai-flow li.is-mine { border-color: var(--print-blue); color: var(--print-blue-strong); font-weight: 700; }
-  .print-ai-flow li:not(:last-child)::after { content: "→"; position: absolute; right: -2.4mm; top: .4mm; width: 2.2mm; color: var(--print-muted); font-size: 7pt; text-align: center; }
+  .print-ai-ref { margin: 1.6mm 0 0; color: var(--print-blue-strong); font-size: 8.5pt; font-weight: 800; }
   .print-summary-page .print-contact-lines { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1mm 3mm; text-align: left; font-size: 8.5pt; }
   .print-summary-page .print-contact-lines a { color: var(--print-blue-strong); }
   .print-summary-page .print-section-title { margin-top: 3mm; font-size: 10pt; }
@@ -696,10 +690,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-project-meta span:first-child { color: var(--print-blue); }
   .print-project-title { margin: 1.4mm 0 0; font-size: 21pt; font-weight: 800; line-height: 1.12; letter-spacing: -.025em; }
   .print-project-subtitle { margin: 0; color: var(--print-blue); font-size: 9.5pt; font-weight: 800; }
-  html[lang="en"] .print-project-page { padding-top: 10mm; padding-bottom: 8mm; }
-  html[lang="en"] .print-project-page .print-evidence-band { margin-top: 2mm; padding-top: 2.4mm; }
-  html[lang="en"] .print-project-page .print-project-lead { margin-top: 2.4mm; }
-  html[lang="en"] .print-project-page .print-project-body { margin-top: 2.4mm; }
+  html[lang="en"] .print-project-page { padding-top: 7.5mm; padding-bottom: 8mm; }
+  html[lang="en"] .print-project-page .print-evidence-band { margin-top: 1.6mm; padding-top: 2.4mm; }
+  html[lang="en"] .print-project-page .print-project-lead { margin-top: 1.8mm; }
+  html[lang="en"] .print-project-page .print-project-body { margin-top: 2mm; }
   html[lang="en"] .print-project-page .print-evidence-links { margin-top: 2mm; row-gap: 1mm; }
   .print-project-lead { margin: 3mm 0 0; color: var(--print-muted); font-size: 9.2pt; line-height: 1.6; }
 
@@ -809,4 +803,42 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-architecture .architecture-decision-card span,
   .print-architecture .architecture-decision-card small { margin-top: .5mm; color: var(--print-muted); font-size: 6.8pt; line-height: 1.35; }
   .print-architecture .architecture-block > p { margin: 2mm 0 0; color: var(--print-muted); font-size: 7pt; line-height: 1.4; }
+
+  /* page 2: AI work system. The swimlane SVG always uses the wide layout and the
+     light print palette, whatever theme the screen was in when printing started. */
+  .print-ai-page .print-project-lead { max-width: 150mm; }
+  .print-ai-diagram { margin-top: 5mm; }
+  .print-document .dg-figure { margin: 0; }
+  .print-document .dg-svg { width: 100%; max-width: none; font-family: inherit; }
+  .print-document .dg-mask { fill: #ffffff; }
+  .print-document .dg-node.is-ai { fill: #ffffff; stroke: var(--print-ink); }
+  .print-document .dg-node.is-human { fill: var(--print-soft); stroke: var(--print-muted); }
+  .print-document .dg-node.is-focal { fill: #eff4ff; stroke: var(--print-blue); }
+  .print-document .dg-tag { fill: transparent; stroke: var(--print-muted); }
+  .print-document .dg-tag-text, .print-document .dg-line, .print-document .dg-lane,
+  .print-document .dg-label, .print-document .dg-hook, .print-document .dg-legend { fill: var(--print-muted); }
+  .print-document .dg-name, .print-document .dg-badge-text { fill: var(--print-ink); }
+  .print-document .dg-badge { fill: var(--print-soft); stroke: var(--print-muted); }
+  .print-document .dg-rule { stroke: var(--print-line); }
+  .print-document .dg-zone { fill: var(--print-soft); stroke: var(--print-line); }
+  .print-document .dg-edge { stroke: var(--print-muted); }
+  .print-document .dg-edge.is-loop { stroke: var(--print-blue); }
+  .print-document .dg-head { fill: var(--print-muted); }
+  .print-document .dg-head.is-loop { fill: var(--print-blue); }
+  .print-document .dg-label.is-loop { fill: var(--print-blue-strong); }
+
+  .print-ai-columns { margin-top: 6mm; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8mm; align-items: start; }
+  .print-ai-roles { margin: 0; padding: 0; list-style: none; counter-reset: ai-step; display: grid; gap: 0; }
+  .print-ai-roles li {
+    counter-increment: ai-step; display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 1.5mm;
+    padding: 1.6mm 0; border-top: 1px solid var(--print-line); font-size: 8.8pt; line-height: 1.4;
+  }
+  .print-ai-roles li::before { content: counter(ai-step); color: var(--print-muted); font-size: 8pt; font-variant-numeric: tabular-nums; }
+  .print-ai-roles li.is-mine { color: var(--print-blue-strong); font-weight: 800; }
+  .print-ai-principles { margin: 0; display: grid; gap: 0; }
+  .print-ai-principles > div { padding: 1.6mm 0; border-top: 1px solid var(--print-line); }
+  .print-ai-principles dt { color: var(--print-ink); font-size: 8.8pt; font-weight: 800; line-height: 1.4; }
+  .print-ai-principles dd { margin: .5mm 0 0; color: var(--print-muted); font-size: 8.6pt; line-height: 1.45; }
+  .print-ai-page .print-evidence-band { margin-top: 5mm; }
+  .print-ai-evidence-label { margin: 0; color: var(--print-ink); font-size: 8.6pt; font-weight: 800; }
 }

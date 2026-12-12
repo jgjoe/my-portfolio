@@ -21,28 +21,28 @@ function useNarrow(max) {
   return narrow;
 }
 
-function Defs() {
+function Defs({ prefix }) {
   const w = 8;
   const h = 6;
   return (
     <defs>
-      <marker id="dg-arrow" markerWidth={w} markerHeight={h} refX={w - 1} refY={h / 2} orient="auto">
+      <marker id={`${prefix}-arrow`} markerWidth={w} markerHeight={h} refX={w - 1} refY={h / 2} orient="auto">
         <polygon className="dg-head" points={`0 0, ${w} ${h / 2}, 0 ${h}`} />
       </marker>
-      <marker id="dg-arrow-loop" markerWidth={w} markerHeight={h} refX={w - 1} refY={h / 2} orient="auto">
+      <marker id={`${prefix}-arrow-loop`} markerWidth={w} markerHeight={h} refX={w - 1} refY={h / 2} orient="auto">
         <polygon className="dg-head is-loop" points={`0 0, ${w} ${h / 2}, 0 ${h}`} />
       </marker>
     </defs>
   );
 }
 
-function Edges({ edges }) {
+function Edges({ edges, prefix }) {
   return edges.map((edge) => (
     <path
       key={edge.d}
       className={`dg-edge${edge.loop ? " is-loop" : ""}`}
       d={edge.d}
-      markerEnd={`url(#dg-${edge.loop ? "arrow-loop" : "arrow"})`}
+      markerEnd={`url(#${prefix}-${edge.loop ? "arrow-loop" : "arrow"})`}
     />
   ));
 }
@@ -72,7 +72,7 @@ function Node({ node, s }) {
   );
 }
 
-function Legend({ g, S }) {
+function Legend({ g, S, prefix }) {
   const y = g.legendY;
   if (g.narrow) {
     return (
@@ -82,9 +82,9 @@ function Legend({ g, S }) {
         <text className="dg-legend" x="36" y={y + 18}>{S.legend.human}</text>
         <rect className="dg-node is-focal" x="172" y={y + 8} width="16" height="12" rx="2" />
         <text className="dg-legend" x="196" y={y + 18}>{S.legend.lead}</text>
-        <line className="dg-edge" x1="12" y1={y + 40} x2="40" y2={y + 40} markerEnd="url(#dg-arrow)" />
+        <line className="dg-edge" x1="12" y1={y + 40} x2="40" y2={y + 40} markerEnd={`url(#${prefix}-arrow)`} />
         <text className="dg-legend" x="48" y={y + 44}>{S.legend.flow}</text>
-        <line className="dg-edge is-loop" x1="172" y1={y + 40} x2="200" y2={y + 40} markerEnd="url(#dg-arrow-loop)" />
+        <line className="dg-edge is-loop" x1="172" y1={y + 40} x2="200" y2={y + 40} markerEnd={`url(#${prefix}-arrow-loop)`} />
         <text className="dg-legend" x="208" y={y + 44}>{S.legend.loop}</text>
       </g>
     );
@@ -96,16 +96,17 @@ function Legend({ g, S }) {
       <text className="dg-legend" x="48" y={y + 22}>{S.legend.human}</text>
       <rect className="dg-node is-focal" x="196" y={y + 12} width="16" height="12" rx="2" />
       <text className="dg-legend" x="220" y={y + 22}>{S.legend.lead}</text>
-      <line className="dg-edge" x1="392" y1={y + 18} x2="420" y2={y + 18} markerEnd="url(#dg-arrow)" />
+      <line className="dg-edge" x1="392" y1={y + 18} x2="420" y2={y + 18} markerEnd={`url(#${prefix}-arrow)`} />
       <text className="dg-legend" x="428" y={y + 22}>{S.legend.flow}</text>
-      <line className="dg-edge is-loop" x1="584" y1={y + 18} x2="612" y2={y + 18} markerEnd="url(#dg-arrow-loop)" />
+      <line className="dg-edge is-loop" x1="584" y1={y + 18} x2="612" y2={y + 18} markerEnd={`url(#${prefix}-arrow-loop)`} />
       <text className="dg-legend" x="620" y={y + 22}>{S.legend.loop}</text>
     </g>
   );
 }
 
-function ScreenDiagram({ lang }) {
-  const narrow = useNarrow(1000);
+function ScreenDiagram({ lang, forceWide, prefix }) {
+  const narrowViewport = useNarrow(1000);
+  const narrow = !forceWide && narrowViewport;
   const S = layout.strings[lang];
   const g = narrow ? layout.narrow : layout.wide;
   return (
@@ -113,11 +114,11 @@ function ScreenDiagram({ lang }) {
       className={`dg-svg${narrow ? " is-narrow" : ""}`}
       viewBox={`0 0 ${g.W} ${g.H}`}
       role="img"
-      aria-labelledby="dg-title dg-desc"
+      aria-labelledby={`${prefix}-title ${prefix}-desc`}
     >
-      <title id="dg-title">{S.title}</title>
-      <desc id="dg-desc">{S.desc}</desc>
-      <Defs />
+      <title id={`${prefix}-title`}>{S.title}</title>
+      <desc id={`${prefix}-desc`}>{S.desc}</desc>
+      <Defs prefix={prefix} />
       {!narrow && (
         <g>
           {[...new Set(g.lanes.flatMap((lane) => [lane.y0, lane.y1]))].sort((a, b) => a - b).map((y) => (
@@ -135,7 +136,7 @@ function ScreenDiagram({ lang }) {
           {zone.label && <text className="dg-lane" x={zone.x + 12} y={zone.y + 20}>{S.lanes[zone.id]}</text>}
         </g>
       ))}
-      <Edges edges={g.edges} />
+      <Edges edges={g.edges} prefix={prefix} />
       {g.labels.map((label) => {
         const text = S.labels[label.key];
         const w = up4(textWidth(text) + 8);
@@ -150,15 +151,17 @@ function ScreenDiagram({ lang }) {
       {S.hook.map((line, index) => (
         <text key={line} className="dg-hook" x={g.hook.x} y={g.hook.y + index * g.hook.lh} textAnchor={g.hook.anchor}>{line}</text>
       ))}
-      <Legend g={g} S={S} />
+      <Legend g={g} S={S} prefix={prefix} />
     </svg>
   );
 }
 
-export default function AiDiagram({ t }) {
+/* forceWide keeps the swimlane layout regardless of viewport (the print page uses it);
+   idPrefix keeps marker, title and desc IDs unique when two copies share a document. */
+export default function AiDiagram({ t, forceWide = false, idPrefix = "dg" }) {
   return (
     <figure className="dg-figure">
-      <ScreenDiagram lang={t({ ko: "ko", en: "en" })} />
+      <ScreenDiagram lang={t({ ko: "ko", en: "en" })} forceWide={forceWide} prefix={idPrefix} />
     </figure>
   );
 }
