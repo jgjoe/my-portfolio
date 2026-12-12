@@ -22,35 +22,35 @@ STR = {
   "lanes": {"human": "사람", "lead": "조율", "exec": "실행", "verify": "검증"},
   "nodes": {
    "gate1": {"tag": "기준", "name": "제가", "l1": "요구사항과 판정 기준을", "l2": "먼저 정합니다"},
-   "lead":  {"tag": "리드", "name": "Claude Opus", "l1": "계획·위임·판단", "l2": "조율에 강한 Claude"},
-   "ui":    {"tag": "화면", "name": "Claude Sonnet", "l1": "화면·디자인 작업"},
-   "build": {"tag": "구현", "name": "Codex", "l1": "출력·커밋으로 보고", "l2": "구현에 강한 Codex"},
-   "daily": {"tag": "일상 검토", "name": "Gemini", "l1": "읽기 전용 교차 검토", "badge": "리드·구현과 다른 회사"},
-   "final": {"tag": "최종 검수", "name": "Codex 상위 모델", "l1": "읽기 전용·작성과 분리", "badge": "구현과 같은 회사"},
+   "lead":  {"tag": "리드", "name": "Gemini", "l1": "계획·위임·판단", "l2": "조율 담당 Gemini"},
+   "ui":    {"tag": "화면", "name": "Claude Opus", "l1": "화면·디자인 작업"},
+   "build": {"tag": "구현", "name": "Codex", "l1": "출력·커밋으로 보고", "l2": "구현 담당 Codex"},
+   "daily": {"tag": "교차 검토", "name": "Claude Opus · Codex", "l1": "읽기 전용 교차 검토", "badge": "작성자와 다른 회사"},
+   "final": {"tag": "최종 검수", "name": "Gemini 상위 추론", "l1": "외부 공개·보안 변경 검수", "badge": "리드와 별도 세션"},
    "gate2": {"tag": "승인", "name": "제가", "l1": "push·배포·외부 공개를", "l2": "직접 승인합니다"},
   },
   "labels": {"delegate": "위임", "review": "검토 요청", "pass": "통과", "reject": "반려 · 재작업"},
-  "hook": ["되돌리기 어려운 git·파일", "삭제 명령은 훅이 막습니다"],
+  "hook": ["되돌리기 어려운 git·파일", "삭제·루트 탐색은 훅이 막습니다"],
   "legend": {"human": "사람 단계", "lead": "리드(조율)", "flow": "전달·위임", "loop": "반려 루프"},
   "title": "AI 작업 체계 구조도",
-  "desc": "사람이 기준을 정하면 리드 Claude Opus가 구현(Codex)과 화면(Claude Sonnet)에 일을 맡기고, 일상 검토(Gemini)와 최종 검수(Codex 상위 모델)를 거쳐 사람이 승인한다. 지적이 나오면 구현으로 되돌린다.",
+  "desc": "사람이 기준을 정하면 리드 Gemini가 구현(Codex)과 화면(Claude Opus)에 일을 맡기고, 작성자와 다른 회사 모델(Claude Opus·Codex)의 읽기 전용 교차 검토와 리드와 별도 세션인 Gemini 상위 추론의 최종 검수(외부 공개·보안 변경)를 거쳐 사람이 승인한다. 지적이 나오면 구현으로 되돌린다.",
  },
  "en": {
   "lanes": {"human": "Human", "lead": "Lead", "exec": "Execute", "verify": "Verify"},
   "nodes": {
    "gate1": {"tag": "Criteria", "name": "Me", "l1": "I set requirements", "l2": "and pass criteria first"},
-   "lead":  {"tag": "Lead", "name": "Claude Opus", "l1": "Plan, delegate, decide", "l2": "Strong at coordination"},
-   "ui":    {"tag": "UI", "name": "Claude Sonnet", "l1": "Screen and design"},
+   "lead":  {"tag": "Lead", "name": "Gemini", "l1": "Plan, delegate, decide", "l2": "Strong at coordination"},
+   "ui":    {"tag": "UI", "name": "Claude Opus", "l1": "Screen and design"},
    "build": {"tag": "Build", "name": "Codex", "l1": "Reports test output", "l2": "Strong at implementing"},
-   "daily": {"tag": "Routine review", "name": "Gemini", "l1": "Read-only cross-check", "badge": "Different from builder"},
-   "final": {"tag": "Final check", "name": "Codex, higher tier", "l1": "Read-only, own session", "badge": "Same as builder"},
+   "daily": {"tag": "Cross review", "name": "Claude Opus · Codex", "l1": "Read-only cross-check", "badge": "Different from builder"},
+   "final": {"tag": "Final check", "name": "Gemini, higher tier", "l1": "External release & security", "badge": "Separate from lead"},
    "gate2": {"tag": "Approval", "name": "Me", "l1": "I approve every push,", "l2": "deploy, and release"},
   },
   "labels": {"delegate": "delegate", "review": "review", "pass": "pass", "reject": "back to build"},
-  "hook": ["Hook blocks destructive", "Git commands and", "file deletions"],
+  "hook": ["Hook blocks destructive", "Git, file deletions, and", "root-level scans"],
   "legend": {"human": "Human step", "lead": "Lead (coordinator)", "flow": "Handoff", "loop": "Rejection loop"},
   "title": "AI work system diagram",
-  "desc": "A person sets the criteria, the Claude Opus lead delegates to Codex for building and Claude Sonnet for screens, routine review by Gemini and final review by a higher-tier Codex follow, and the person approves. Findings go back to the builder.",
+  "desc": "A person sets the criteria, the Gemini lead delegates building to Codex and screens to Claude Opus, a model from a different company than the builder (Claude Opus or Codex) cross-checks read-only, a higher-tier Gemini in a session separate from the lead checks external releases and security changes, and the person approves. Findings go back to the builder.",
  },
 }
 
@@ -103,8 +103,8 @@ def wide():
         node("ui", cx[1], 320, "ai"),
         node("build", cx[1], 436, "ai"),
         node("daily", cx[2], 564, "ai"),
-        node("final", cx[3], 564, "ai"),
-        node("gate2", cx[3], 16, "human"),
+        node("final", cx[3], 564, "ai", 216),
+        node("gate2", cx[3], 16, "human", 216),
     ]
     lanes = [("human", 0, 176), ("lead", 176, 304), ("exec", 304, 548), ("verify", 548, 724)]
     zones = [dict(id="exec", x=360, y=312, w=232, h=228, label=False)]
@@ -125,7 +125,7 @@ def wide():
         dict(key="reject", cx=740, cy=674, side="c", loop=True),
     ]
     return dict(W=W, H=H, nodes=nodes, lanes=lanes, zones=zones, edges=edges, labels=labels, gutter=96, laneX0=24, laneX1=W-24,
-                hook=dict(x=916, y=132, anchor="start", lh=16), legendY=748, narrow=False)
+                hook=dict(x=884, y=52, anchor="end", lh=16), legendY=748, narrow=False)
 
 def narrow2():
     g = narrow()
