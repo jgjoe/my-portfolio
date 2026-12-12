@@ -324,7 +324,7 @@
     },
     "final": {
      "tag": "최종 검수",
-     "name": "Codex 상위 모델",
+     "name": "Codex 고강도 추론",
      "l1": "외부 공개·보안 변경 검수",
      "badge": "읽기 전용·작성과 분리"
     },
@@ -353,7 +353,7 @@
     "loop": "반려 루프"
    },
    "title": "AI 작업 체계 구조도",
-   "desc": "사람이 기준을 정하면 리드 Gemini가 구현(Codex)과 화면(Claude Opus)에 일을 맡기고, 작성자와 다른 회사 모델(Claude Opus·Codex)의 읽기 전용 교차 검토와 작성 세션과 분리된 Codex 상위 모델의 읽기 전용 최종 검수(외부 공개·보안 변경)를 거쳐 사람이 승인한다. 지적이 나오면 구현으로 되돌린다."
+   "desc": "사람이 기준을 정하면 리드 Gemini가 구현(Codex)과 화면(Claude Opus)에 일을 맡기고, 작성자와 다른 회사 모델(Claude Opus·Codex)의 읽기 전용 교차 검토와 작성 세션과 분리된 Codex 고강도 추론의 읽기 전용 최종 검수(외부 공개·보안 변경)를 거쳐 사람이 승인한다. 지적이 나오면 구현으로 되돌린다."
   },
   "en": {
    "lanes": {
@@ -394,7 +394,7 @@
     },
     "final": {
      "tag": "Final check",
-     "name": "Codex, higher tier",
+     "name": "Codex (higher reasoning)",
      "l1": "External release & security",
      "badge": "Own read-only session"
     },
@@ -414,8 +414,8 @@
    },
    "hook": [
     "Hook blocks destructive",
-    "Git, file deletions, and",
-    "root-level scans"
+    "Git & file deletions,",
+    "and root-level scans"
    ],
    "legend": {
     "human": "Human step",
@@ -424,7 +424,7 @@
     "loop": "Rejection loop"
    },
    "title": "AI work system diagram",
-   "desc": "A person sets the criteria, the Gemini lead delegates building to Codex and screens to Claude Opus, a model from a different company than the builder (Claude Opus or Codex) cross-checks read-only, a higher-tier Codex in its own read-only session checks external releases and security changes, and the person approves. Findings go back to the builder."
+   "desc": "A person sets the criteria, the Gemini lead delegates building to Codex and screens to Claude Opus, a model from a different company than the builder (Claude Opus or Codex) cross-checks read-only, Codex with higher reasoning effort, in its own read-only session, checks external releases and security changes, and the person approves. Findings go back to the builder."
   }
  }
 }
