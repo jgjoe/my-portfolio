@@ -71,7 +71,7 @@ export const portfolio = {
       { label: { ko: "리드 Gemini", en: "Lead: Gemini" } },
       { label: { ko: "구현 Codex · 화면 Claude Opus", en: "Build: Codex · UI: Claude Opus" } },
       { label: { ko: "교차 검토 Claude Opus · Codex(작성자와 다른 회사, 읽기 전용)", en: "Cross review: Claude Opus · Codex (different from builder, read-only)" } },
-      { label: { ko: "최종 검수 Codex 상위 모델(외부 공개·보안 변경, 읽기 전용)", en: "Final check: Codex, higher tier (external release & security, read-only)" } },
+      { label: { ko: "최종 검수 Codex 고강도 추론(외부 공개·보안 변경, 읽기 전용)", en: "Final check: Codex with higher reasoning effort (external release & security, read-only)" } },
       { human: true, label: { ko: "제가 승인(push·배포·공개)", en: "I approve (push, deploy, publish)" } },
     ],
     rolesTitle: { ko: "역할", en: "Roles" },
@@ -79,8 +79,8 @@ export const portfolio = {
     principles: [
       { label: { ko: "기준이 먼저", en: "Criteria first" }, copy: { ko: "요구사항과 판정 기준은 제가 먼저 정하고, 리드는 계획·위임·판단을 맡습니다.", en: "I set requirements and pass criteria first; the lead plans, delegates, and decides." } },
       { label: { ko: "작성과 검토 분리", en: "Builder never reviews itself" }, copy: { ko: "교차 검토는 작성자와 다른 회사 모델이 읽기 전용으로 하고, 지적이 나오면 구현으로 되돌립니다.", en: "A model from a different company than the builder cross-checks read-only, and findings go back to the builder." } },
-      { label: { ko: "공개 전 별도 검수", en: "Separate final check" }, copy: { ko: "외부 공개·보안 변경은 작성 세션과 분리된 Codex 상위 모델이 읽기 전용으로 최종 검수합니다.", en: "External releases and security changes get a read-only final check from a higher-tier Codex in a separate session." } },
-      { label: { ko: "되돌리기 어려운 일은 사람이", en: "Irreversible steps stay human" }, copy: { ko: "push·배포·외부 공개는 제가 직접 승인하고, 되돌리기 어려운 git·파일 삭제·루트 탐색은 훅이 막습니다.", en: "I approve every push, deploy, and release; a hook blocks destructive Git, file deletions, and root-level scans." } },
+      { label: { ko: "공개 전 별도 검수", en: "Separate final check" }, copy: { ko: "외부 공개·보안 변경은 작성 세션과 분리된 Codex 고강도 추론이 읽기 전용으로 최종 검수합니다.", en: "External releases and security changes get a read-only final check from Codex with higher reasoning effort in a separate session." } },
+      { label: { ko: "되돌리기 어려운 일은 사람이", en: "Irreversible steps stay human" }, copy: { ko: "push·배포·외부 공개는 제가 직접 승인하고, 되돌리기 어려운 git·파일 삭제·루트 탐색은 훅이 막습니다.", en: "I approve every push, deploy, and release; a hook blocks destructive Git commands, destructive file deletions, and root-level scans." } },
     ],
     evidence: {
       label: { ko: "제가 계획과 정책을 승인한 AI 작업 기록:", en: "AI work records where I approved the plan and policy:" },
