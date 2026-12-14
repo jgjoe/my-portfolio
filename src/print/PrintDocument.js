@@ -1,5 +1,6 @@
 import AiDiagram from "../components/AiDiagram";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
+import PrintArchitectureSvg, { hasPrintDiagram } from "./PrintArchitectureSvg";
 import ProjectDetails from "../components/ProjectDetails";
 import { portfolio } from "../portfolioData";
 import { publicAsset } from "../publicAsset";
@@ -106,7 +107,10 @@ function SummaryPage({ t }) {
               <h3 className="print-proof-value">{t(project.title)}</h3>
               <p className="print-proof-metric">{t(card.metric)}</p>
               <p className="print-proof-label">{t(card.copy)}</p>
-              <p className="print-proof-project">{details} p.{pageOf(card.target)}</p>
+              <p className="print-proof-project">
+                <span>{details} p.{pageOf(card.target)}</span>
+                {card.context && <span className="print-proof-context">{t(card.context)}</span>}
+              </p>
             </article>
           );
         })}
@@ -186,7 +190,7 @@ function ProjectPage({ project, index, t }) {
   const evidenceNotes = project.evidenceNotes.filter((note) => note.showInPrint !== false);
 
   return (
-    <section className="print-page print-project-page">
+    <section className={`print-page print-project-page print-project-page--${project.anchor}`}>
       <header>
         <p className="print-project-meta">
           <span>0{index + 1}</span>
@@ -206,15 +210,24 @@ function ProjectPage({ project, index, t }) {
         </div>
 
         <div className="print-project-side">
-          {/* A diagram explains the solution better than a screenshot, so it wins when both exist. */}
-          {project.architecture ? (
+          {/* A diagram explains the solution better than a screenshot, so it wins when both exist.
+              The print-only SVG takes precedence over the site's HTML diagram. */}
+          {hasPrintDiagram(project.anchor) ? (
+            <PrintArchitectureSvg anchor={project.anchor} t={t} />
+          ) : project.architecture ? (
             <div className="print-architecture">
               <ArchitectureDiagram architecture={project.architecture} t={t} />
             </div>
           ) : (
             <PrintMedia media={project.media} t={t} />
           )}
-          {project.architecture && project.printShot && <PrintMedia media={project.media} t={t} compact />}
+          {typeof project.printShot === "string" ? (
+            <figure className="print-shot print-shot-crop">
+              <img src={publicAsset(project.printShot)} alt={t(project.media.images[0].alt)} />
+            </figure>
+          ) : (
+            project.architecture && project.printShot && <PrintMedia media={project.media} t={t} compact />
+          )}
           {project.printStats && project.printStats.placement !== "main" && <PrintStats stats={project.printStats} t={t} />}
           <div className="print-tags print-tech">
             {project.tech.map((tech) => (
@@ -241,9 +254,9 @@ function ProjectPage({ project, index, t }) {
   );
 }
 
-/* Before/after bars or a small count ledger beside the project write-up. */
+/* Before/after bars, before/after KPI figures, or a small count ledger beside the project write-up. */
 function PrintStats({ stats, t }) {
-  const unit = stats.unit || "";
+  const unit = typeof stats.unit === "string" ? stats.unit : "";
   return (
     <div className={`print-stats print-stats-${stats.kind}`}>
       <p className="print-stats-title">
@@ -274,6 +287,22 @@ function PrintStats({ stats, t }) {
         </ul>
       )}
 
+      {stats.kind === "kpi" && (
+        <div className="print-kpis">
+          {stats.items.map((item) => (
+            <div className="print-kpi" key={t(item.label)}>
+              <p className="print-kpi-label">{t(item.label)}</p>
+              <p className="print-kpi-value">
+                <span className="is-before">{formatNumber(item.before)}</span>
+                <span className="print-kpi-arrow" aria-hidden="true">→</span>
+                <strong>{formatNumber(item.after)}</strong>
+                <span className="print-kpi-unit">{t(stats.unit)}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+
       {stats.kind === "ledger" && (
         <dl className="print-ledger">
           {stats.items.map((item) => (
@@ -301,13 +330,14 @@ function AdditionalProjectsPage({ t }) {
     .map((anchor) => portfolio.projects.more.find((project) => project.anchor === anchor))
     .filter(Boolean);
   const oss = portfolio.openSource.printCard;
+  const badges = portfolio.printSummary.archiveBadges;
   return (
     <section className="print-page print-additional">
       <h2 className="print-project-title">{t(portfolio.printSummary.additionalTitle)}</h2>
       <div className="print-archive-grid">
         {projects.map((project) => (
           <article key={project.anchor} className="print-archive">
-            <p className="print-project-subtitle">{t(project.subtitle)}</p>
+            <ArchiveKicker badge={badges[project.anchor]} subtitle={project.subtitle} t={t} />
             <h3>{t(project.title)}</h3>
             <div>
               {project.background && <p className="print-detail-copy">{t(project.background)}</p>}
@@ -330,7 +360,7 @@ function AdditionalProjectsPage({ t }) {
           </article>
         ))}
         <article className="print-archive print-archive-oss">
-          <p className="print-project-subtitle">{t(oss.subtitle)}</p>
+          <ArchiveKicker badge={badges.logfire} subtitle={oss.subtitle} t={t} />
           <h3>{oss.title}</h3>
           <div>
             {oss.lines.map((line) => <p key={t(line)} className="print-detail-copy">{t(line)}</p>)}
@@ -343,6 +373,17 @@ function AdditionalProjectsPage({ t }) {
       </div>
       <PageFooter t={t} page={ADDITIONAL_PAGE} />
     </section>
+  );
+}
+
+/* The badge (team size, award, lab, upstream merge) rides in the subtitle row so
+   the shared subgrid rows stay subtitle, title, body. */
+function ArchiveKicker({ badge, subtitle, t }) {
+  return (
+    <p className="print-project-subtitle print-archive-kicker">
+      {badge && <span className="print-archive-badge">{t(badge)}</span>}
+      <span>{t(subtitle)}</span>
+    </p>
   );
 }
 
