@@ -40,32 +40,45 @@ export const portfolio = {
   },
   printSummary: {
     skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Docker", "Kotlin", "Android (Jetpack Compose)"],
+    identity: { ko: "기준을 먼저 세우고, 실행계획·건수 대조·사용자 관찰로 결과를 검증합니다.", en: "I set the criteria first, then verify results with execution plans, record counts, and user observation." },
+    quickRefs: {
+      openSource: { ko: "오픈소스 logfire #2260·#2989", en: "Open source: logfire #2260 · #2989" },
+    },
+    /* One card per featured project, in page order (p.2 → p.5). The title comes from the project itself. */
     cards: [
       {
-        title: { ko: "조회 인덱스는 실행계획으로 고릅니다", en: "Choose query indexes from execution plans" },
-        copy: { ko: "측정할 쿼리와 판정 기준을 데이터를 만들기 전에 정하고 인덱스를 비교했습니다. 로컬 Oracle의 생성 주문 60만 건에서 주문 상세 조회가 읽는 DB 블록 수(논리 읽기)가 6,285에서 14로 줄었습니다.", en: "I fixed the queries and decision rules before generating data, then compared indexes. On 600,000 generated orders in local Oracle, the DB blocks read for an order-detail query (logical reads) fell from 6,285 to 14." },
-        targets: ["project-build-health"]
+        target: "project-build-health",
+        metric: { ko: "논리 읽기 6,285 → 14블록", en: "Logical reads 6,285 → 14" },
+        copy: { ko: "로컬 Oracle 생성 주문 60만 건에서 실행계획을 비교해 인덱스를 골랐습니다. 주문 1만 건 회원의 첫 페이지는 8,113 → 55블록입니다.", en: "I chose indexes by comparing execution plans on 600,000 generated orders in local Oracle. A 10,000-order user's first page went from 8,113 to 55 blocks." },
       },
       {
-        title: { ko: "실패한 작업은 복구 뒤 결과를 대조합니다", en: "Check results after recovering failed work" },
-        copy: { ko: "공공자전거 데이터는 실패한 달만 다시 처리해도 기존 결과가 유지되는지 확인했고, 78개월 건수를 로컬에서 원본과 대조했습니다. Kubernetes 실습(로컬)에서는 실패한 배포를 되돌리고 HTTP 응답을 확인했습니다.", en: "For the Seoul bike data I confirmed that reprocessing only the failed months kept existing results, and reconciled 78 months of counts against the source locally. In the local Kubernetes lab I rolled back a failed deployment and checked the HTTP response." },
-        targets: ["project-seoul-bike", "project-kubernetes"]
+        target: "project-seoul-bike",
+        metric: { ko: "원본 241,350,472건 정합성", en: "241,350,472 source rows reconciled" },
+        copy: { ko: "78개월 원본 = 정상 241,320,806건 + 격리 29,666건으로 맞췄고, 실패한 달만 다시 처리해도 기존 결과가 유지됐습니다.", en: "78 months: source = 241,320,806 accepted + 29,666 quarantined. Reprocessing only failed months left existing results unchanged." },
       },
       {
-        title: { ko: "AI 개선안은 평가로 고릅니다", en: "Evaluate AI changes before adoption" },
-        copy: { ko: "고정 질문으로 AI 답변과 정책 검색을 평가한 결과를 보고 수정안을 골랐습니다.", en: "I reviewed fixed-question evaluations of AI answers and policy search, then chose which changes to adopt." },
-        targets: ["project-traceverity", "project-benefit-compass"]
+        target: "project-today-fresh",
+        metric: { ko: "ONEstore·Google Play 양대 스토어 출시", en: "Released on ONEstore and Google Play" },
+        copy: { ko: "막혔던 사용자 2명의 재시도 8/8 완료, v2 단위 테스트 107/107 통과로 고친 흐름을 확인했습니다.", en: "Blocked users completed 8/8 retries of the fixed flows, and v2 passed 107/107 unit tests." },
       },
       {
-        title: { ko: "출시 후 사용자 관찰로 개선합니다", en: "Release and improve with users" },
-        copy: { ko: "사용자 4명에게 8개 과업을 시험해 막힌 흐름을 고치고, 막혔던 2명이 고친 흐름을 다시 해 보게 했습니다.", en: "I had four users try 8 tasks and fixed the flows that blocked them, then had the two who were blocked retry the corrected flows." },
-        targets: ["project-today-fresh"]
+        target: "project-benefit-compass",
+        metric: { ko: "공식 정책 13,589개 통합 검색", en: "13,589 official policies in one search" },
+        copy: { ko: "Recall@10 온통청년 60문항 46.7% → 51.7%, 정부24 21문항 61.9% → 76.2%로 오른 보정만 반영했습니다.", en: "Shipped only the change that lifted Recall@10: Youth Policy (60 q) 46.7% → 51.7%, Gov24 (21 q) 61.9% → 76.2%." },
       },
-    ]
+    ],
+    openSourceBanner: {
+      title: { ko: "오픈소스 업스트림 병합", en: "Merged upstream in open source" },
+      lines: [
+        { ko: "pydantic/logfire #2260: 자체 호스팅 서버 주소가 설정돼 있으면 CLI 인증이 그 주소를 쓰도록 한 줄 수정과 회귀 테스트를 작성해 2026년 10월 업스트림에 병합됐습니다.", en: "pydantic/logfire #2260: a one-line fix and regression tests so CLI authentication uses a configured self-hosted server URL, merged upstream in October 2026." },
+        { ko: "#2426 → #2989: urllib3 요청 계측을 구현했고, 관리자가 이를 원본 저장소 브랜치로 다시 만들어 #2989로 병합했습니다.", en: "#2426 → #2989: I implemented urllib3 request instrumentation; a maintainer recreated it on an upstream branch and merged it as #2989." },
+      ],
+    },
+    additionalTitle: { ko: "추가 프로젝트와 오픈소스", en: "Additional projects & open source" },
   },
   aiFlow: {
     title: { ko: "AI 작업 체계", en: "How my AI work is organized" },
-    note: { ko: "지금 쓰는 작업 체계입니다. 모델 선택 이유는 제 판단입니다.", en: "This is the setup I use now. The reasons for each model are my own judgment." },
+    note: { ko: "요구사항과 판정 기준 설정부터 교차 검토, 최종 승인까지의 AI 협업 절차입니다.", en: "My AI collaboration workflow from setting requirements and pass criteria to cross-review and final approval." },
     printFlow: [
       { human: true, label: { ko: "제가 기준 설정", en: "I set criteria" } },
       { label: { ko: "리드 Gemini", en: "Lead: Gemini" } },
@@ -134,7 +147,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 그래서 쿼리를 고치기로 했습니다. SQL 수정과 측정은 AI 에이전트가 했고, 저는 계획을 채택하고 결과를 확인했습니다. 아래는 같은 인덱스, 로컬 Oracle의 생성 주문 60만 건에서 해당 회원의 첫 10건을 조회한 전후 비교입니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table, so I decided to rewrite the query. An AI agent made the SQL changes and ran the measurements; I adopted the plan and checked the results. Below is a before-and-after comparison of that user's first 10 orders, with the same indexes on 600,000 generated orders in local Oracle." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. AI 에이전트가 비교한 상수 제한·FIRST_ROWS·ROWNUM 세 안 중 첫 페이지 계약을 유지하는 ROWNUM 조기 종료안을 채택했고, 로컬 Oracle 생성 주문 60만 건에서 실행계획 전환과 같은 결과(주문 10건·상품 조인 23행)를 확인했습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. Among three options compared by an AI agent (constant limit, FIRST_ROWS, and ROWNUM), I adopted the ROWNUM early-stop plan that kept the first-page contract, and verified the execution-plan change and identical results (10 orders, 23 joined item rows) on 600,000 generated orders in local Oracle." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -258,6 +271,16 @@ export const portfolio = {
             "en": "The order-detail foreign-key index and per-user composite index were integrated into the app schema."
           }
         },
+        /* Print-only comparison under the diagram: before/after DB block reads. */
+        printStats: {
+          kind: "bars",
+          title: { ko: "논리 읽기(DB 블록) 전후", en: "Logical reads (DB blocks), before → after" },
+          items: [
+            { label: { ko: "주문 상세 조회", en: "Order detail" }, before: 6285, after: 14 },
+            { label: { ko: "주문 1만 건 회원 첫 페이지", en: "First page, 10,000-order user" }, before: 8113, after: 55 },
+          ],
+          note: { ko: "로컬 Oracle, 생성 주문 60만 건 · 두 회차 같은 값", en: "Local Oracle, 600,000 generated orders · same value in both runs" },
+        },
         "media": {
           "type": "data-flow",
           "label": {
@@ -320,7 +343,7 @@ export const portfolio = {
           { label: "projectLearning", copy: { ko: "복구 절차는 실제 실패 상황에서도 작동하는지 확인해야 한다는 점을 배웠습니다.", en: "I learned that a recovery procedure needs to be tested against a real failure." } },
         ],
         evidenceNotes: [
-          { label: { ko: "전 기간 건수 검증", en: "Full-period count check" }, copy: { ko: "2020-01~2026-06의 78개월에서 정상 기록과 격리 기록의 합이 원본 건수와 일치했습니다. 격리한 행은 분석에 쓰지 않았습니다. 정확한 건수는 건수 대조 기록에 있습니다.", en: "For January 2020 through June 2026, accepted plus quarantined records matched the source count. Quarantined rows were excluded from analysis. Exact counts are in the count-reconciliation record." } },
+          { label: { ko: "전 기간 건수 검증", en: "Full-period count check" }, copy: { ko: "2020-01~2026-06 78개월 Clean/원천 대조에서 원본 241,350,472건 = 정상 241,320,806건 + 격리 29,666건(충돌 묶음 13,034개)으로 일치했습니다. 격리한 행은 분석에 쓰지 않았습니다. Google Cloud Storage·BigQuery 대조는 대표 2개월 범위입니다.", en: "In the Clean-versus-source check for the 78 months from January 2020 to June 2026, 241,350,472 source rows = 241,320,806 accepted + 29,666 quarantined (13,034 conflict groups). Quarantined rows were excluded from analysis. The Google Cloud Storage and BigQuery check covers two representative months." } },
           { label: { ko: "재처리 기준", en: "Reprocessing rule" }, copy: { ko: "원천 파일의 버전과 SHA-256을 기록해 변경된 월만 다시 처리하도록 구성했습니다.", en: "Source versions and SHA-256 hashes identify changed months so only affected periods are rebuilt." } },        ],
         links: [{ href: "https://github.com/jgjoe/seoul-bike-data-pipeline", label: "GitHub" }, { href: "https://github.com/jgjoe/seoul-bike-data-pipeline/blob/main/docs/production-validation.md", doc: true, label: { ko: "건수 대조 기록", en: "Count-reconciliation record" } }, { href: "https://github.com/jgjoe/seoul-bike-data-pipeline/blob/main/docs/prd-v1.0-final.md", doc: true, label: { ko: "설계 기준 문서", en: "Design specification" } }],
         media: {
@@ -340,10 +363,21 @@ export const portfolio = {
           ],
           caption: { ko: "대여 통계에는 격리한 기록을 넣지 않고, 품질 집계에서는 따로 셉니다.", en: "Trip statistics exclude quarantined records; quality totals count them separately." },
         },
+        printStats: {
+          kind: "ledger",
+          title: { ko: "2.41억 건 전 기간 정합성", en: "241M rows reconciled across the full period" },
+          items: [
+            { value: "241,350,472", label: { ko: "원본", en: "Source" } },
+            { value: "241,320,806", label: { ko: "정상", en: "Accepted" } },
+            { value: "29,666", label: { ko: "격리", en: "Quarantined" } },
+            { value: "13,034", label: { ko: "충돌 묶음", en: "Conflict groups" } },
+          ],
+          note: { ko: "원본 = 정상 + 격리 · 78개월 Clean/원천 대조", en: "Source = accepted + quarantined · 78-month Clean-vs-source check" },
+        },
       },
       {
         anchor: "project-benefit-compass", title: { ko: "혜택나침반", en: "BenefitCompass" }, type: [{ ko: "개인", en: "Personal" }, { ko: "RAG 시스템", en: "RAG system" }], period: { ko: "2026.06~2026.09", en: "2026.06 — 2026.09" },
-        role: { ko: "공식 출처 검색의 요구사항과 평가 기준을 정했고, 비교 결과로 키워드 보정은 채택하고 재순위 모델은 쓰지 않기로 했습니다. 고정 문항에서 상위 10개 안 정답 포함률이 두 출처 모두 올랐습니다(온통청년 60문항 46.7%→51.7%).", en: "I set the requirements and evaluation criteria for searching official sources, then adopted keyword boosting and decided against a reranker based on the comparison. On fixed questions, top-10 recall rose for both sources (Youth Policy, 60 questions: 46.7% to 51.7%)." },
+        role: { ko: "공식 출처 검색의 요구사항과 평가 기준을 정했고, 비교 결과로 키워드 보정은 채택하고 재순위 모델은 쓰지 않기로 했습니다. 고정 문항에서 상위 10개 안 정답 포함률이 두 출처 모두 올랐습니다(온통청년 60문항 46.7%→51.7%, 정부24 21문항 61.9%→76.2%).", en: "I set the requirements and evaluation criteria for searching official sources, then adopted keyword boosting and decided against a reranker based on the comparison. On fixed questions, top-10 recall rose for both sources (Youth Policy, 60 questions: 46.7% to 51.7%; Gov24, 21 questions: 61.9% to 76.2%)." },
         subtitle: { ko: "정부 정책 통합 검색과 질의응답 서비스", en: "Unified government policy search and Q&A" },
         background: { ko: "여러 공식 사이트를 따로 뒤지지 않고, 한 번의 질문으로 관련 지원 정책과 답변 근거를 함께 찾도록 만들고자 했습니다.", en: "I wanted a single question to surface relevant benefits and the official sources behind the answer, without searching several sites separately." },
         tech: ["Spring Boot", "FastAPI", "pgvector", "React", "E5", "Prometheus"],
@@ -375,6 +409,20 @@ export const portfolio = {
           },
           note: { ko: "같은 평가 문항으로 어휘 보정 전후와 리랭커 후보를 비교", en: "Lexical bias and reranker candidates compared on the same evaluation queries" },
         },
+        printStats: {
+          kind: "bars",
+          placement: "main",
+          scale: 100,
+          unit: "%",
+          title: { ko: "Recall@10, 키워드 보정 전 → 후", en: "Recall@10, before → after keyword boosting" },
+          items: [
+            { label: { ko: "온통청년 60문항", en: "Youth Policy, 60 queries" }, before: 46.7, after: 51.7 },
+            { label: { ko: "정부24 21문항", en: "Gov24, 21 queries" }, before: 61.9, after: 76.2 },
+          ],
+          verdict: { label: { ko: "리랭커", en: "Reranker" }, value: "No-Go", copy: { ko: "온통청년 지표가 떨어져 쓰지 않음", en: "dropped Youth Policy recall, not used" } },
+          note: { ko: "문항 수가 적은 문서 기반 평가셋 · 공개 데모와 같은 검색 조건", en: "Small document-based evaluation sets · same retrieval conditions as the public demo" },
+        },
+        printShot: true,
         links: [{ href: "https://jgjoe.github.io/benefit-compass", label: { ko: "데모 보기", en: "View demo" } }, { href: "https://github.com/jgjoe/benefit-compass", label: "GitHub" }, { href: "https://github.com/jgjoe/benefit-compass/tree/main/eval", doc: true, label: { ko: "평가셋과 측정 스크립트", en: "Evaluation set & scripts" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/PRODUCTION_LAB_2_2026-07-21.md", doc: true, label: { ko: "실험 기록", en: "Experiment record" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/RUNBOOK.md", doc: true, label: { ko: "절차 문서", en: "Procedure notes" } }],
         media: { type: "browser-gallery", host: "jgjoe.github.io/benefit-compass", label: { ko: "혜택나침반 검색 화면 선택", en: "Choose a BenefitCompass search view" }, images: [
           { src: "/benefit-compass-source.jpg", tab: { ko: "답변의 근거", en: "Supporting source" }, alt: { ko: "혜택나침반 답변과 출처, 지원 조건, 공식 안내 링크", en: "BenefitCompass answer, source, eligibility details, and official link" }, caption: { ko: "답변 아래에서 정책의 출처, 지원 조건과 공식 안내 링크를 확인합니다.", en: "The policy card below the answer shows its source, eligibility details, and official link." } },
@@ -392,12 +440,13 @@ export const portfolio = {
             { ko: "촬영으로 날짜 후보를 읽고 식품 기록은 기기에 저장하도록 구현안을 정했습니다.", en: "I chose on-device recognition to read candidate dates from photos and local storage for food records." },
             { ko: "Galaxy A32 실기기에서 백업·복원과 위젯을 확인했습니다. 막혔던 두 사용자에게 고친 네 흐름을 다시 해 보게 했고, 8번 모두 끝까지 완료했습니다.", en: "I checked backup, restore, and the widget on a Galaxy A32. The two users who had been blocked retried the four corrected flows and completed all 8 attempts." },
           ] },
-          { label: "projectRecovery", copy: { ko: "날짜를 잘못 읽는 사례를 발견해 차기 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했습니다.", en: "I held the next release after finding misread dates. I added a confirm-before-save step, verified it with tests, and re-released on ONEstore." } },
+          { label: "projectRecovery", copy: { ko: "고정 라벨 55장 중 15장에서 날짜를 잘못 읽어 v1.1 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했고, 이어 Google Play에 정식 출시했습니다.", en: "Dates were misread on 15 of 55 fixed labels, so I held the v1.1 release. I added a confirm-before-save step, verified it with tests, re-released on ONEstore, and then launched on Google Play." } },
           { label: "projectLearning", copy: { ko: "앱은 출시로 끝나지 않았습니다. 실제 사용에서 드러난 불편을 고친 뒤 같은 흐름을 다시 확인하는 것까지 제품 개발이라는 점을 배웠습니다.", en: "Shipping was not the end. I learned that product development includes fixing issues found in real use and checking those same workflows again." } },
         ],
         evidenceNotes: [
           { label: { ko: "OCR 확인", en: "OCR check" }, copy: { ko: "서로 다른 한국 식품 라벨 55장으로 OCR 변경 전후를 비교해 인식 결과가 떨어지지 않았는지 확인했습니다.", en: "I compared OCR results before and after the change on the same 55 distinct Korean food labels to check for regressions." } },
           { label: { ko: "수정 확인", en: "Fix check" }, copy: { ko: "초기 4명이 각 8과업을 수행한 32건의 관찰 뒤, 결함을 겪은 2명이 수정한 흐름 4개를 다시 수행했고 이 8건의 관찰에서 모두 과업을 완료했습니다.", en: "After 32 initial observations (4 users × 8 tasks), the 2 users who encountered defects retried the 4 corrected flows, and all 8 of those observations ended in completed tasks." } },
+          { label: { ko: "v2.0.0 출시 후보 검증", en: "v2.0.0 release-candidate checks" }, copy: { ko: "JVM 단위 테스트 107/107, Galaxy A32 실기기 계측(OCR 외) 65/65, lint 0 errors를 통과했습니다.", en: "Passed 107/107 JVM unit tests, 65/65 on-device instrumentation tests on a Galaxy A32 (excluding OCR), and lint with 0 errors." } },
         ],
         links: [{ href: "https://m.onestore.co.kr/v2/ko-kr/app/0001003331", label: { ko: "ONEstore에서 보기", en: "View on ONEstore" } }, { href: "https://play.google.com/store/apps/details?id=app.fridgedday", label: { ko: "Google Play에서 보기", en: "View on Google Play" } }, { href: "https://github.com/jgjoe/fridge-d-day", label: "GitHub" }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", doc: true, label: { ko: "QA와 릴리스 기록", en: "QA & release record" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/docs/qa/OCR_BENCHMARK.md", doc: true, label: { ko: "OCR 벤치마크", en: "OCR benchmark" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/.github/workflows/android-ci.yml", doc: true, label: { ko: "CI 설정", en: "CI workflow" } }],
         media: { type: "gallery", inlineCount: 2, label: { ko: "오늘도 신선 대표 화면", en: "Fridge D-Day highlights" }, images: [
@@ -405,6 +454,17 @@ export const portfolio = {
           { src: "/today-fresh-2.png", alt: { ko: "오늘도 신선 Scan 화면", en: "Fridge D-Day Scan screen" } },
           { src: "/today-fresh-3.png", alt: { ko: "오늘도 신선 Record 화면", en: "Fridge D-Day Record screen" } },
         ] },
+        printStats: {
+          kind: "ledger",
+          title: { ko: "출시와 검증 기록", en: "Release and verification record" },
+          items: [
+            { value: { ko: "2곳", en: "2 stores" }, label: { ko: "ONEstore·Google Play 출시", en: "ONEstore, Google Play" } },
+            { value: "8/8", label: { ko: "막혔던 사용자 재시도 완료", en: "Blocked users' retries" } },
+            { value: "107/107", label: { ko: "JVM 단위 테스트", en: "JVM unit tests" } },
+            { value: "65/65", label: { ko: "A32 실기기 계측(OCR 외)", en: "A32 device tests (excl. OCR)" } },
+          ],
+          note: { ko: "단위·실기기 계측은 v2.0.0 출시 후보 기준이며, 실기기 계측에는 OCR 검사가 포함되지 않습니다.", en: "Unit and on-device results are for the v2.0.0 release candidate; the on-device suite excludes OCR." },
+        },
       },
     ],
     posterOpen: { ko: "프로젝트 포스터 보기", en: "View project poster" },
@@ -478,6 +538,21 @@ export const portfolio = {
       { href: "https://github.com/pydantic/logfire/pull/2260/commits/e13564cbf7b29da3ee5fde5a73fbc5fbf8ced3d5", label: { ko: "본인 변경과 테스트", en: "My change and tests" } },
       { href: "https://github.com/pydantic/logfire/pull/2260", label: { ko: "병합 PR #2260", en: "Merged PR #2260" } },
     ],
+    /* Short card for the printed additional-projects grid (subtitle, title, body). */
+    printCard: {
+      subtitle: { ko: "오픈소스 기여 · pydantic/logfire", en: "Open-source contribution · pydantic/logfire" },
+      title: "logfire #2260 · #2989",
+      lines: [
+        { ko: "자체 호스팅 서버 주소가 환경변수에 있어도 CLI 인증이 지역을 다시 물었습니다.", en: "CLI authentication asked for a region even when a self-hosted server URL was set." },
+        { ko: "서버 주소 선택 함수에 한 줄을 추가하고 회귀 테스트를 작성해 업스트림에 병합됐습니다(#2260).", en: "I added one line to the URL selection function with regression tests, merged upstream (#2260)." },
+        { ko: "#2426 → #2989: urllib3 요청 계측을 구현했고, 관리자가 원본 저장소 브랜치로 다시 만들어 병합했습니다.", en: "#2426 → #2989: I implemented urllib3 instrumentation; a maintainer recreated it upstream and merged it." },
+      ],
+      links: [
+        { href: "https://github.com/pydantic/logfire/pull/2260", label: { ko: "병합 PR #2260", en: "Merged PR #2260" } },
+        { href: "https://github.com/pydantic/logfire/pull/2989", label: { ko: "재작성·병합 PR #2989", en: "Recreated and merged PR #2989" } },
+      ],
+      tech: ["Python", "pytest", "OpenTelemetry"],
+    },
     related: { href: "https://github.com/pydantic/logfire/pull/2989", label: { ko: "별도 기여: urllib3 요청 계측을 구현했고(PR #2426), 관리자가 이를 원본 저장소 브랜치로 다시 만들어 #2989로 병합", en: "Separate contribution: I implemented urllib3 request instrumentation (PR #2426); a maintainer recreated it on an upstream branch and merged it as #2989" } },
   },
   skills: [

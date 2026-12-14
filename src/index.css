@@ -661,26 +661,44 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-contact-lines a { color: #ffffff; }
 
   .print-summary-page { padding: 11mm 14mm 9mm; }
-  .print-summary-page .print-headline { margin: 0; font-size: 18pt; line-height: 1.25; }
+  .print-summary-page .print-headline { margin: 0; font-size: 21pt; line-height: 1.2; letter-spacing: -.02em; }
   .print-summary-page .print-role { font-size: 10pt; }
-  .print-ai-ref { margin: 1.6mm 0 0; color: var(--print-blue-strong); font-size: 8.5pt; font-weight: 800; }
+  .print-identity { margin: 1.4mm 0 0; color: var(--print-ink); font-size: 10pt; font-weight: 600; line-height: 1.45; }
+  .print-quick-refs { margin: 1.6mm 0 0; display: flex; flex-wrap: wrap; gap: 1mm 5mm; color: var(--print-blue-strong); font-size: 8.5pt; font-weight: 800; }
   .print-summary-page .print-contact-lines { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 1mm 3mm; text-align: left; font-size: 8.5pt; }
   .print-summary-page .print-contact-lines a { color: var(--print-blue-strong); }
-  .print-summary-page .print-section-title { margin-top: 3mm; font-size: 10pt; }
-  /* Five cards: three across, then two wider, so the grid stays balanced and the page keeps its height. */
-  .print-summary-page .print-proof-row { margin-top: 2mm; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
-  .print-summary-page .print-proof-card { padding: 3mm; }
+  .print-summary-page .print-section-title { margin-top: 5.5mm; font-size: 10.5pt; }
+  /* Four project cards in a 2 x 2 grid, in page order. */
+  .print-summary-page .print-proof-row { margin-top: 2.2mm; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5mm; }
+  .print-summary-page .print-proof-card { padding: 3.8mm 4mm; }
   .print-summary-page .print-proof-value { margin: 0; font-size: 11pt; line-height: 1.3; }
   .print-summary-page .print-proof-label { margin-top: 1.4mm; font-size: 9.5pt; line-height: 1.4; }
   .print-summary-page .print-proof-project { padding-top: 2mm; font-size: 9pt; }
   .print-summary-page .print-tags { margin-top: 2mm; gap: 1mm 1.5mm; }
   .print-summary-page .print-tags span { font-size: 9pt; padding: .5mm 1.5mm; }
-  .print-summary-page .print-credentials { margin-top: 4mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; }
+  .print-summary-page .print-credentials { margin-top: 5.5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 5mm; }
   .print-summary-page .print-credential + .print-credential { margin-top: 0; }
   .print-summary-page .print-subtitle { margin-bottom: 1mm; font-size: 9.5pt; }
   .print-summary-page .print-credential li { padding-left: 0; font-size: 9pt; line-height: 1.35; }
   .print-summary-page .print-credential li::before { display: none; }
   .print-summary-page .print-credential ul { gap: .5mm; }
+  /* Korean copy runs shorter than English, so page 1 takes a slightly looser rhythm in Korean. */
+  html[lang="ko"] .print-summary-page .print-section-title { margin-top: 7mm; }
+  html[lang="ko"] .print-summary-page .print-proof-label { font-size: 10pt; line-height: 1.5; }
+  html[lang="ko"] .print-summary-page .print-credentials { margin-top: 7mm; gap: 5mm 5mm; }
+  html[lang="ko"] .print-summary-page .print-credential li { font-size: 9.5pt; line-height: 1.45; }
+  html[lang="ko"] .print-summary-page .print-identity { margin-top: 2mm; }
+  .print-proof-metric { margin: 1mm 0 0; color: var(--print-blue-strong); font-size: 10.5pt; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  /* Slim open-source summary at the foot of page 1; the full card is on the additional-projects page. */
+  .print-oss-banner {
+    margin-top: 6mm; padding: 3mm 3.8mm; border: 1px solid var(--print-line); border-radius: 2.5mm;
+    background: var(--print-soft); color: var(--print-muted); font-size: 8.6pt; line-height: 1.45;
+  }
+  .print-oss-banner p { margin: 0; }
+  .print-oss-banner p + p { margin-top: .6mm; }
+  .print-oss-banner-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; margin-bottom: 1mm !important; }
+  .print-oss-banner-head strong { color: var(--print-ink); font-size: 9.5pt; font-weight: 800; }
+  .print-oss-banner-head span { color: var(--print-blue-strong); font-size: 9pt; font-weight: 800; white-space: nowrap; }
 
   /* Each featured project gets one page; page count follows the selected data. */
   .print-project-meta {
@@ -774,7 +792,38 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-evidence-links { margin-top: 2.5mm; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6mm 6mm; }
   .print-link { display: block; break-inside: avoid; }
   .print-link a { display: block; color: var(--print-blue-strong); font-size: 8pt; font-weight: 800; }
-  .print-link-url { display: block; color: var(--print-muted); font-size: 7.6pt; line-height: 1.35; overflow-wrap: anywhere; }
+  .print-link a.print-link-url { display: block; color: var(--print-muted); font-size: 7.6pt; font-weight: 400; line-height: 1.35; overflow-wrap: anywhere; text-decoration: none; }
+  .print-link-mark { font-weight: 400; }
+
+  /* Small before/after comparison or count ledger in a project's side column. */
+  .print-stats { margin-top: 3mm; padding: 2.5mm 2.8mm; border: 1px solid var(--print-line); border-radius: 2.5mm; break-inside: avoid; }
+  .print-stats-title { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 3mm; }
+  .print-stats-title > strong { color: var(--print-ink); font-size: 8.4pt; font-weight: 800; line-height: 1.35; }
+  .print-stats-legend { display: flex; gap: 2.2mm; flex: none; color: var(--print-muted); font-size: 6.8pt; }
+  .print-stats-legend span::before {
+    content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; margin-right: .8mm; border-radius: .4mm; vertical-align: -.2mm;
+  }
+  .print-stats-legend .is-before::before { background: #c4cad3; }
+  .print-stats-legend .is-after::before { background: var(--print-blue); }
+  .print-bars { margin: 2mm 0 0; padding: 0; list-style: none; display: grid; gap: 2.4mm; }
+  .print-bar-label { margin: 0 0 .9mm; display: flex; align-items: baseline; justify-content: space-between; gap: 2mm; color: var(--print-muted); font-size: 7.6pt; line-height: 1.3; }
+  .print-bar-label strong { flex: none; color: var(--print-ink); font-size: 8.2pt; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .print-bar { display: block; min-width: .8mm; height: 2.1mm; border-radius: .5mm; }
+  .print-bar.is-before { background: #c4cad3; }
+  .print-bar.is-after { margin-top: .7mm; background: var(--print-blue); }
+  .print-ledger { margin: 2mm 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5mm; }
+  .print-ledger > div { display: flex; flex-direction: column; justify-content: space-between; padding: 1.6mm 2.2mm; border-radius: 1.6mm; background: var(--print-soft); }
+  .print-ledger > div:first-child { background: #eff4ff; }
+  .print-ledger dt { color: var(--print-muted); font-size: 7pt; line-height: 1.3; }
+  .print-ledger dd { margin: .3mm 0 0; color: var(--print-ink); font-size: 10pt; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .print-stats-verdict { margin: 2.2mm 0 0; padding-top: 1.8mm; border-top: 1px solid var(--print-line); display: flex; align-items: baseline; gap: 2mm; color: var(--print-muted); font-size: 7.6pt; line-height: 1.35; }
+  .print-stats-verdict strong { flex: none; color: var(--print-ink); font-size: 8pt; font-weight: 800; }
+  .print-stats-note { margin: 1.8mm 0 0; color: var(--print-muted); font-size: 7pt; line-height: 1.4; }
+  .print-architecture + .print-shot { margin-top: 3mm; }
+  .print-architecture + .print-shot img { max-height: 48mm; object-fit: cover; object-position: top; }
+  .print-project-main .print-stats { margin-top: 4mm; }
+  html[lang="en"] .print-additional .print-archive { padding: 2.2mm 0; margin-top: 1.4mm; }
+  html[lang="en"] .print-additional .print-archive h3 { font-size: 12.5pt; }
 
   /* project diagram in the side column (replaces the screenshot when present) */
   .print-architecture .architecture-block {
@@ -804,7 +853,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-architecture .architecture-decision-card small { margin-top: .5mm; color: var(--print-muted); font-size: 6.8pt; line-height: 1.35; }
   .print-architecture .architecture-block > p { margin: 2mm 0 0; color: var(--print-muted); font-size: 7pt; line-height: 1.4; }
 
-  /* page 2: AI work system. The swimlane SVG always uses the wide layout and the
+  /* last page: AI work system. The swimlane SVG always uses the wide layout and the
      light print palette, whatever theme the screen was in when printing started. */
   .print-ai-page .print-project-lead { max-width: 150mm; }
   .print-ai-diagram { margin-top: 5mm; }
