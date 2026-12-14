@@ -49,12 +49,13 @@ export const portfolio = {
       {
         target: "project-build-health",
         metric: { ko: "논리 읽기 6,285 → 14블록", en: "Logical reads 6,285 → 14" },
-        copy: { ko: "로컬 Oracle 생성 주문 60만 건에서 실행계획을 비교해 인덱스를 골랐습니다. 주문 1만 건 회원의 첫 페이지는 8,113 → 55블록입니다.", en: "I chose indexes by comparing execution plans on 600,000 generated orders in local Oracle. A 10,000-order user's first page went from 8,113 to 55 blocks." },
+        copy: { ko: "실행계획을 비교해 인덱스를 골랐고, 후속 V3로 1만 건 회원 첫 페이지는 8,113 → 55블록입니다.", en: "Indexes picked by execution plan; V3 cut a 10,000-order user's first page from 8,113 to 55 blocks." },
+        context: { ko: "로컬 Oracle · 생성 주문 60만 건", en: "Local Oracle · 600,000 generated orders" },
       },
       {
         target: "project-seoul-bike",
         metric: { ko: "원본 241,350,472건 정합성", en: "241,350,472 source rows reconciled" },
-        copy: { ko: "78개월 원본 = 정상 241,320,806건 + 격리 29,666건으로 맞췄고, 실패한 달만 다시 처리해도 기존 결과가 유지됐습니다.", en: "78 months: source = 241,320,806 accepted + 29,666 quarantined. Reprocessing only failed months left existing results unchanged." },
+        copy: { ko: "78개월 원본 = 정상 241,320,806 + 격리 29,666건으로 맞췄고, 실패한 달만 재처리해도 기존 결과가 유지됐습니다.", en: "78 months: 241,320,806 accepted + 29,666 quarantined; rerunning only failed months kept results." },
       },
       {
         target: "project-today-fresh",
@@ -64,7 +65,7 @@ export const portfolio = {
       {
         target: "project-benefit-compass",
         metric: { ko: "공식 정책 13,589개 통합 검색", en: "13,589 official policies in one search" },
-        copy: { ko: "Recall@10 온통청년 60문항 46.7% → 51.7%, 정부24 21문항 61.9% → 76.2%로 오른 보정만 반영했습니다.", en: "Shipped only the change that lifted Recall@10: Youth Policy (60 q) 46.7% → 51.7%, Gov24 (21 q) 61.9% → 76.2%." },
+        copy: { ko: "Recall@10 온통청년 60문항 46.7% → 51.7%, 정부24 21문항 61.9% → 76.2%로 오른 보정만 반영했습니다.", en: "Kept the boost that lifted Recall@10: Youth\u00a0Policy (60\u00a0q) 46.7% → 51.7%, Gov24 (21\u00a0q) 61.9% → 76.2%." },
       },
     ],
     openSourceBanner: {
@@ -75,6 +76,15 @@ export const portfolio = {
       ],
     },
     additionalTitle: { ko: "추가 프로젝트와 오픈소스", en: "Additional projects & open source" },
+    /* Print-only nature badge on each additional-projects card, keyed by anchor. */
+    archiveBadges: {
+      "project-gildong": { ko: "팀 6인 · 은상", en: "6-person team · Silver" },
+      "project-ssodam": { ko: "팀 11인 · 우수논문상", en: "11-person team · Paper Award" },
+      "project-kubernetes": { ko: "로컬 실습", en: "Local lab" },
+      "project-traceverity": { ko: "개인", en: "Personal" },
+      "project-movie-diary": { ko: "개인", en: "Personal" },
+      logfire: { ko: "업스트림 병합", en: "Merged upstream" },
+    },
   },
   aiFlow: {
     title: { ko: "AI 작업 체계", en: "How my AI work is organized" },
@@ -273,11 +283,12 @@ export const portfolio = {
         },
         /* Print-only comparison under the diagram: before/after DB block reads. */
         printStats: {
-          kind: "bars",
+          kind: "kpi",
+          unit: { ko: "블록", en: "blocks" },
           title: { ko: "논리 읽기(DB 블록) 전후", en: "Logical reads (DB blocks), before → after" },
           items: [
             { label: { ko: "주문 상세 조회", en: "Order detail" }, before: 6285, after: 14 },
-            { label: { ko: "주문 1만 건 회원 첫 페이지", en: "First page, 10,000-order user" }, before: 8113, after: 55 },
+            { label: { ko: "1만 건 회원 첫 페이지", en: "10K-order user, page 1" }, before: 8113, after: 55 },
           ],
           note: { ko: "로컬 Oracle, 생성 주문 60만 건 · 두 회차 같은 값", en: "Local Oracle, 600,000 generated orders · same value in both runs" },
         },
@@ -365,6 +376,7 @@ export const portfolio = {
         },
         printStats: {
           kind: "ledger",
+          placement: "main",
           title: { ko: "2.41억 건 전 기간 정합성", en: "241M rows reconciled across the full period" },
           items: [
             { value: "241,350,472", label: { ko: "원본", en: "Source" } },
@@ -422,7 +434,7 @@ export const portfolio = {
           verdict: { label: { ko: "리랭커", en: "Reranker" }, value: "No-Go", copy: { ko: "온통청년 지표가 떨어져 쓰지 않음", en: "dropped Youth Policy recall, not used" } },
           note: { ko: "문항 수가 적은 문서 기반 평가셋 · 공개 데모와 같은 검색 조건", en: "Small document-based evaluation sets · same retrieval conditions as the public demo" },
         },
-        printShot: true,
+        printShot: "/benefit-compass-source-print.jpg",
         links: [{ href: "https://jgjoe.github.io/benefit-compass", label: { ko: "데모 보기", en: "View demo" } }, { href: "https://github.com/jgjoe/benefit-compass", label: "GitHub" }, { href: "https://github.com/jgjoe/benefit-compass/tree/main/eval", doc: true, label: { ko: "평가셋과 측정 스크립트", en: "Evaluation set & scripts" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/PRODUCTION_LAB_2_2026-07-21.md", doc: true, label: { ko: "실험 기록", en: "Experiment record" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/RUNBOOK.md", doc: true, label: { ko: "절차 문서", en: "Procedure notes" } }],
         media: { type: "browser-gallery", host: "jgjoe.github.io/benefit-compass", label: { ko: "혜택나침반 검색 화면 선택", en: "Choose a BenefitCompass search view" }, images: [
           { src: "/benefit-compass-source.jpg", tab: { ko: "답변의 근거", en: "Supporting source" }, alt: { ko: "혜택나침반 답변과 출처, 지원 조건, 공식 안내 링크", en: "BenefitCompass answer, source, eligibility details, and official link" }, caption: { ko: "답변 아래에서 정책의 출처, 지원 조건과 공식 안내 링크를 확인합니다.", en: "The policy card below the answer shows its source, eligibility details, and official link." } },
@@ -456,6 +468,7 @@ export const portfolio = {
         ] },
         printStats: {
           kind: "ledger",
+          placement: "main",
           title: { ko: "출시와 검증 기록", en: "Release and verification record" },
           items: [
             { value: { ko: "2곳", en: "2 stores" }, label: { ko: "ONEstore·Google Play 출시", en: "ONEstore, Google Play" } },
@@ -540,7 +553,7 @@ export const portfolio = {
     ],
     /* Short card for the printed additional-projects grid (subtitle, title, body). */
     printCard: {
-      subtitle: { ko: "오픈소스 기여 · pydantic/logfire", en: "Open-source contribution · pydantic/logfire" },
+      subtitle: { ko: "오픈소스 기여 · pydantic/logfire", en: "Open-source contribution\u00a0· pydantic/logfire" },
       title: "logfire #2260 · #2989",
       lines: [
         { ko: "자체 호스팅 서버 주소가 환경변수에 있어도 CLI 인증이 지역을 다시 물었습니다.", en: "CLI authentication asked for a region even when a self-hosted server URL was set." },
