@@ -519,8 +519,8 @@ export const portfolio = {
       {
         anchor: "project-movie-diary", title: { ko: "오늘극장", en: "DiaryFilm" },
         subtitle: { ko: "일기를 읽고 오늘 볼 영화를 고르는 웹 서비스", en: "A web app that picks films from a diary entry" },
-        background: { ko: "개인 프로젝트입니다. 2025년에 만든 Movie Diary를 다시 설계해 2026년 12월 무광고 웹으로 배포했습니다.", en: "A personal project: Movie Diary (2025), redesigned as an ad-free web app in Dec. 2026." },
-        role: { ko: "기분을 말한 문장과 피하고 싶은 장면을 요청한 문장을 구분하고, 관람 등급·아이 동반·제외 조건을 AI보다 먼저 적용해 통과한 영화 안에서만 고르도록 설계했습니다. 무료 사용량을 넘으면 브라우저 안의 추천으로 이어지게 했고, 자체 작성한 80문장 시험에서 응답 55건의 추천 정확도 96.4%와 등급·제외 조건 위반 0건을 확인한 뒤 공개했습니다.", en: "I designed it to tell a mood from a request to skip scenes and to apply age ratings, child cues, and exclusions before the AI picks. Past the free quota, picks continue in the browser. A self-written 80-sentence test showed 96.4% accuracy on 55 answers and zero rating or exclusion violations." },
+        background: { ko: "개인 프로젝트입니다. 감정 한 단어로 영화를 고르던 2025년 첫 버전을 일기에 적힌 요청까지 읽도록 다시 설계해 2026년 12월 공개했습니다.", en: "A personal project. I redesigned my 2025 one-mood-word version to read the diary itself and released it in Dec. 2026." },
+        role: { ko: "일기에 피하고 싶은 장면이나 아이 동반이 적혀 있으면 관람 등급을 확인한 180편에서 먼저 걸러 내고, 남은 영화 안에서만 AI가 고르도록 했습니다. 무료 사용량을 넘거나 요청이 몰리면 브라우저가 같은 180편에서 같은 안전 기준으로 고르게 했습니다. 자체 시험 문장 80개를 개발 환경에서 실제 API로 돌려 등급·제외 조건 위반 0건을 확인했습니다.", en: "When a diary mentions scenes to avoid or a child viewer, I made the app filter 180 rating-checked films first, so the AI picks only from what passes. Under load or past the free quota, the browser picks by the same rules. A dev test of 80 sentences on real APIs showed no rating or exclusion violations." },
         tech: ["React", "Cloudflare Pages Functions", "Workers AI", "TMDB"],
         links: [{ href: "https://diaryfilm.pages.dev", label: { ko: "웹에서 보기", en: "Open the web app" } }, { href: "https://github.com/jgjoe/movie-diary#readme", label: "GitHub" }],
       },
