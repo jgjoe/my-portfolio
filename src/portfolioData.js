@@ -172,7 +172,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 상수 제한, FIRST_ROWS, ROWNUM 세 안을 비교해 첫 페이지 계약을 지키는 ROWNUM 조기 종료안을 적용하자 로컬 Oracle 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌고 첫 페이지 논리 읽기가 8,113에서 55블록으로 줄었으며, 주문 10건과 상품 조인 23행은 그대로 유지됐습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. Of a constant limit, FIRST_ROWS, and ROWNUM, the ROWNUM early stop kept the first-page contract. With it, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks on 600,000 generated orders in local Oracle, with the same 10 orders and 23 joined item rows." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 후속 V3에서 첫 페이지 계약을 지키는 ROWNUM 조기 종료를 적용한 결과, 로컬 Oracle 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌고 첫 페이지 논리 읽기가 8,113에서 55블록으로 줄었으며, 주문 10건과 상품 조인 23행은 그대로 유지됐습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. Of a constant limit, FIRST_ROWS, and ROWNUM, the ROWNUM early stop kept the first-page contract. With it, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks on 600,000 generated orders in local Oracle, with the same 10 orders and 23 joined item rows." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
