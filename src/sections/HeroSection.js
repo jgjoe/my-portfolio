@@ -1,11 +1,11 @@
 import { portfolio } from "../portfolioData";
 
-export default function HeroSection({ t }) {
+export default function HeroSection({ t, view }) {
   return (
     <section id="top" className="section-shell hero-section">
       <div className="profile-top">
         <p className="profile-name">{t(portfolio.name)}</p>
-        <p className="profile-role">{t(portfolio.hero.profileRole)}</p>
+        <p className="profile-role">{t(view.profileRole)}</p>
       </div>
       <div className="hero-copy">
         <h1>{t(portfolio.hero.title)}</h1>

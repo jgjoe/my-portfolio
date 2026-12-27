@@ -162,40 +162,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .section-copy {
   margin: 1.2rem 0 0; color: var(--muted); font-size: 1.02rem; line-height: 1.8; word-break: keep-all;
 }
-/* ai workflow */
-.ai-flow { padding-block: 3.2rem 1.8rem; }
-.ai-flow-title { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.035em; word-break: keep-all; }
-.ai-flow-note { margin: .3rem 0 0; max-width: 46rem; color: var(--muted); font-size: .78rem; line-height: 1.55; }
-.ai-flow-evidence { margin: 1rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.6; }
-.ai-flow-evidence a { color: var(--ink); font-weight: 800; }
-.ai-flow-evidence a:hover, .ai-flow-evidence a:focus-visible { color: var(--blue-strong); text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 720px) { .ai-flow { padding-block: 2.4rem 1.4rem; } }
-
-/* ai work system diagram: diagram-design swimlane drawn with site tokens */
-.dg-figure { margin: 1rem 0 0; }
-.dg-svg { display: block; width: 100%; height: auto; font-family: inherit; }
-.dg-svg.is-narrow { max-width: 420px; margin-inline: auto; }
-.dg-mask { fill: var(--page); }
-.dg-node { stroke-width: 1; }
-.dg-node.is-ai { fill: var(--surface); stroke: var(--ink); }
-.dg-node.is-human { fill: var(--surface-soft); stroke: var(--muted); }
-.dg-node.is-focal { fill: var(--blue-soft); stroke: var(--blue); }
-.dg-tag { fill: transparent; stroke: var(--muted); stroke-opacity: .45; stroke-width: .8; }
-.dg-tag-text { fill: var(--muted); font-size: 12px; font-weight: 500; }
-.dg-name { fill: var(--ink); font-size: 12px; font-weight: 600; }
-.dg-line { fill: var(--muted); font-size: 12px; }
-.dg-badge { fill: var(--surface-soft); stroke: var(--muted); stroke-opacity: .5; stroke-width: .8; }
-.dg-badge-text { fill: var(--ink); font-size: 12px; font-weight: 500; }
-.dg-rule { stroke: var(--line); stroke-width: 1; }
-.dg-lane { fill: var(--muted); font-size: 12px; font-weight: 500; }
-.dg-zone { fill: var(--surface-soft); stroke: var(--line); stroke-width: 1; }
-.dg-edge { fill: none; stroke: var(--muted); stroke-width: 1.2; }
-.dg-edge.is-loop { stroke: var(--blue); stroke-width: 1.4; stroke-dasharray: 5 4; }
-.dg-head { fill: var(--muted); }
-.dg-head.is-loop { fill: var(--blue); }
-.dg-label { fill: var(--muted); font-size: 12px; font-weight: 500; }
-.dg-label.is-loop { fill: var(--blue-strong); }
-.dg-hook, .dg-legend { fill: var(--muted); font-size: 12px; }
+/* how AI is used in development */
+.ai-cases { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: .8rem; row-gap: .8rem; }
+/* Title, problem, check, decision and link share rows, so the three cards read across. */
+.ai-case {
+  grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: 0;
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
+}
+.ai-case h3 { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.35; font-weight: 750; letter-spacing: -.02em; word-break: keep-all; text-wrap: balance; }
+.ai-case .project-purpose { font-size: .8rem; }
+.ai-case-steps { display: contents; }
+.ai-case-steps > div { padding: .8rem 0; border-top: 1px solid var(--line); }
+.ai-case-steps dt { font-size: .83rem; font-weight: 800; }
+.ai-case-steps dd { margin: .25rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; word-break: keep-all; }
+.ai-case > a { display: inline-flex; min-height: 2.5rem; align-items: center; align-self: end; justify-self: start; gap: .22rem; color: var(--blue); font-size: .82rem; font-weight: 750; }
+.ai-case > a:hover { color: var(--blue-strong); text-decoration: underline; text-underline-offset: .18em; }
 
 /* projects */
 #projects { padding-top: 2rem; scroll-margin-top: 5.5rem; }
@@ -405,7 +386,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* credentials */
 .credential-grid { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; }
 .open-source-case {
-  margin-top: .8rem; padding: clamp(1rem, 2.3vw, 1.6rem); scroll-margin-top: 7.5rem;
+  margin-top: 1.6rem; padding: clamp(1rem, 2.3vw, 1.6rem); scroll-margin-top: 11.5rem;
   border: 1px solid var(--line); border-radius: 1rem; background: var(--surface);
   color: var(--muted); font-size: .94rem; line-height: 1.6; word-break: keep-all;
 }
@@ -479,7 +460,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .evidence-source-list a:hover { border-color: color-mix(in srgb, var(--blue) 35%, var(--line)); }
 
 @media (max-width: 940px) {
-  .project-card, .contact-panel { grid-template-columns: 1fr; }
+  .project-card, .contact-panel, .ai-cases { grid-template-columns: 1fr; }
   .project-visual { padding-top: clamp(1rem, 2vw, 1.5rem); border-left: 0; border-top: 1px solid var(--line); }
   .project-visual { justify-content: flex-start; }
   .project-visual-sticky { position: static; }
@@ -738,7 +719,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-document .open-source-case pre { background: white; padding: 1mm 2mm; }
   .print-document .open-source-case ul { margin: 1mm 0; padding-inline-start: 4mm; }
   .print-document .related-contribution a { color: var(--print-blue-strong); }
-  html[lang="en"] .print-additional { padding-top: 10mm; padding-bottom: 8mm; }
+  .print-additional { padding-top: 10mm; padding-bottom: 8mm; }
   .print-archive-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6mm; }
   /* Each card spans three rows (subtitle, title, body) shared with its neighbour, so titles line up even when one subtitle wraps. */
   .print-archive {
@@ -858,46 +839,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-architecture .architecture-decision-card small { margin-top: .5mm; color: var(--print-muted); font-size: 6.8pt; line-height: 1.35; }
   .print-architecture .architecture-block > p { margin: 2mm 0 0; color: var(--print-muted); font-size: 7pt; line-height: 1.4; }
 
-  /* last page: AI work system. The swimlane SVG always uses the wide layout and the
-     light print palette, whatever theme the screen was in when printing started. */
-  .print-ai-page .print-project-lead { max-width: 150mm; }
-  .print-ai-diagram { margin-top: 5mm; }
-  .print-document .dg-figure { margin: 0; }
-  .print-document .dg-svg { width: 100%; max-width: none; font-family: inherit; }
-  .print-document .dg-mask { fill: #ffffff; }
-  .print-document .dg-node.is-ai { fill: #ffffff; stroke: var(--print-ink); }
-  .print-document .dg-node.is-human { fill: var(--print-soft); stroke: var(--print-muted); }
-  .print-document .dg-node.is-focal { fill: #eff4ff; stroke: var(--print-blue); }
-  .print-document .dg-tag { fill: transparent; stroke: var(--print-muted); }
-  .print-document .dg-tag-text, .print-document .dg-line, .print-document .dg-lane,
-  .print-document .dg-label, .print-document .dg-hook, .print-document .dg-legend { fill: var(--print-muted); }
-  .print-document .dg-name, .print-document .dg-badge-text { fill: var(--print-ink); }
-  .print-document .dg-badge { fill: var(--print-soft); stroke: var(--print-muted); }
-  .print-document .dg-rule { stroke: var(--print-line); }
-  .print-document .dg-zone { fill: var(--print-soft); stroke: var(--print-line); }
-  .print-document .dg-edge { stroke: var(--print-muted); }
-  .print-document .dg-edge.is-loop { stroke: var(--print-blue); }
-  .print-document .dg-head { fill: var(--print-muted); }
-  .print-document .dg-head.is-loop { fill: var(--print-blue); }
-  .print-document .dg-label.is-loop { fill: var(--print-blue-strong); }
+  /* last page: open source and AI use */
+  .print-practice .open-source-case { margin-top: 4mm; padding: 4mm 5mm; font-size: 9.2pt; line-height: 1.55; }
+  .print-practice .open-source-case h3 { font-size: 12pt; }
+  .print-ai-title { margin-top: 10mm; }
+  .print-practice .print-project-lead { margin-top: 2mm; }
+  .print-ai-cases { margin-top: 4mm; display: grid; }
+  .print-ai-cases > article { padding: 4mm 0; border-top: 1px solid var(--print-line); break-inside: avoid; }
+  .print-ai-cases .print-project-subtitle { display: flex; justify-content: space-between; }
+  .print-ai-cases .print-project-subtitle span { color: var(--print-blue-strong); font-size: 8.5pt; }
+  .print-ai-cases h3 { margin: .8mm 0 1.6mm; font-size: 12pt; font-weight: 800; line-height: 1.3; }
+  .print-ai-cases dl { margin: 0; display: grid; gap: 1mm; }
+  .print-ai-cases dl > div { display: grid; grid-template-columns: 16mm minmax(0, 1fr); gap: 2mm; font-size: 9.2pt; line-height: 1.5; }
+  .print-ai-cases dt { color: var(--print-ink); font-weight: 800; }
+  .print-ai-cases dd { margin: 0; color: var(--print-muted); }
+  /* An odd last card takes the full width instead of leaving an empty cell. */
+  .print-archive:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .print-archive:last-child:nth-child(odd) .print-evidence-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-  .print-ai-columns { margin-top: 6mm; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8mm; align-items: start; }
-  .print-ai-roles { margin: 0; padding: 0; list-style: none; counter-reset: ai-step; display: grid; gap: 0; }
-  .print-ai-roles li {
-    counter-increment: ai-step; display: grid; grid-template-columns: 5mm minmax(0, 1fr); gap: 1.5mm;
-    padding: 1.6mm 0; border-top: 1px solid var(--print-line); font-size: 8.8pt; line-height: 1.4;
-  }
-  .print-ai-roles li::before { content: counter(ai-step); color: var(--print-muted); font-size: 8pt; font-variant-numeric: tabular-nums; }
-  .print-ai-roles li.is-mine { color: var(--print-blue-strong); font-weight: 800; }
-  .print-ai-principles { margin: 0; display: grid; gap: 0; }
-  .print-ai-principles > div { padding: 1.6mm 0; border-top: 1px solid var(--print-line); }
-  .print-ai-principles dt { color: var(--print-ink); font-size: 8.8pt; font-weight: 800; line-height: 1.4; }
-  .print-ai-principles dd { margin: .5mm 0 0; color: var(--print-muted); font-size: 8.6pt; line-height: 1.45; }
-  .print-ai-page .print-evidence-band { margin-top: 5mm; }
-  .print-ai-evidence-label { margin: 0; color: var(--print-ink); font-size: 8.6pt; font-weight: 800; }
-
-  /* Print-only project diagrams (PrintArchitectureSvg). Same vocabulary as the
-     p.7 swimlane: white node with ink stroke, soft zone, one or two blue focal
+  /* Print-only project diagrams (PrintArchitectureSvg). White node with ink stroke, soft zone, one or two blue focal
      nodes, muted arrows, dashed blue for a follow-up step. */
   .pdg-figure { margin: 0; }
   .pdg-svg { display: block; width: 100%; height: auto; font-family: inherit; }

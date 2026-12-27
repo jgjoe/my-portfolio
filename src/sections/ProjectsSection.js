@@ -6,12 +6,12 @@ import ProjectMedia from "../components/ProjectMedia";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import ProjectDetails from "../components/ProjectDetails";
 
-export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
+export default function ProjectsSection({ t, view, onOpenMedia, onOpenEvidence }) {
   return (
     <section id="projects" className="section-shell section-gap">
       <SectionHeading title={t(portfolio.projects.title)} />
       <div className="project-stack">
-        {portfolio.projects.featured.map((project) => (
+        {view.featured.map((project) => (
           <FeaturedProject
             key={project.anchor}
             project={project}
@@ -25,7 +25,7 @@ export default function ProjectsSection({ t, onOpenMedia, onOpenEvidence }) {
       <div className="more-work">
         <h3>{t(portfolio.projects.moreTitle)}</h3>
         <div className="archive-grid">
-          {portfolio.projects.more.map((project) => (
+          {view.more.map((project) => (
             <ArchiveProject key={project.anchor} project={project} t={t} onOpenMedia={onOpenMedia} />
           ))}
         </div>

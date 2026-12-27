@@ -1,26 +1,22 @@
-import AiDiagram from "../components/AiDiagram";
 import ArchitectureDiagram from "../components/ArchitectureDiagram";
 import PrintArchitectureSvg, { hasPrintDiagram } from "./PrintArchitectureSvg";
+import OpenSourceCase from "../components/OpenSourceCase";
 import ProjectDetails from "../components/ProjectDetails";
 import { portfolio } from "../portfolioData";
 import { publicAsset } from "../publicAsset";
 
 const PORTFOLIO_URL = "https://jgjoe.github.io/my-portfolio/";
-/* Page 1 summary, one page per featured project, then additional projects and
-   open source, and the AI work system last. */
+/* Page 1 summary, one page per featured project, then the additional
+   projects, and a last page with open source and AI use. */
 const FIRST_PROJECT_PAGE = 2;
-const ADDITIONAL_PAGE = 6;
-const AI_PAGE = 7;
-const PAGE_COUNT = portfolio.projects.featured.length + 3;
-
-/* Print-only order for the additional-projects grid: team projects first, then
-   the two labs, then Movie Diary beside the open-source card. The site keeps
-   the order of portfolio.projects.more. */
-const ADDITIONAL_ORDER = ["project-gildong", "project-ssodam", "project-kubernetes", "project-traceverity", "project-movie-diary"];
-
-const pageOf = (anchor) => {
-  const index = portfolio.projects.featured.findIndex((project) => project.anchor === anchor);
-  return index >= 0 ? index + FIRST_PROJECT_PAGE : ADDITIONAL_PAGE;
+const pagesOf = (view) => ({
+  additional: view.featured.length + FIRST_PROJECT_PAGE,
+  practice: view.featured.length + FIRST_PROJECT_PAGE + 1,
+  count: view.featured.length + FIRST_PROJECT_PAGE + 1,
+});
+const pageOf = (view, anchor) => {
+  const index = view.featured.findIndex((project) => project.anchor === anchor);
+  return index >= 0 ? index + FIRST_PROJECT_PAGE : pagesOf(view).additional;
 };
 
 /* Entry addresses (repository roots, demos, store pages) print in full.
@@ -38,28 +34,30 @@ const shortPath = (href) => {
 const formatNumber = (value) => value.toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: Number.isInteger(value) ? 0 : 1 });
 
 /* The document is hidden on screen and becomes the only printed content under
-   @media print. Every sentence comes from portfolioData.js. */
-export default function PrintDocument({ t }) {
+   @media print. Every sentence comes from portfolioData.js, and the project order
+   comes from the current track view. */
+export default function PrintDocument({ t, view }) {
+  const pages = pagesOf(view);
   return (
     <div className="print-document" aria-hidden="true">
-      <SummaryPage t={t} />
-      {portfolio.projects.featured.map((project, index) => (
-        <ProjectPage key={project.anchor} project={project} index={index} t={t} />
+      <SummaryPage t={t} view={view} pages={pages} />
+      {view.featured.map((project, index) => (
+        <ProjectPage key={project.anchor} project={project} index={index} t={t} pageCount={pages.count} />
       ))}
-      <AdditionalProjectsPage t={t} />
-      <AiSystemPage t={t} />
+      <AdditionalProjectsPage t={t} view={view} pages={pages} />
+      <PracticePage t={t} view={view} pages={pages} />
     </div>
   );
 }
 
-function PageFooter({ t, page }) {
+function PageFooter({ t, page, pageCount }) {
   return (
     <footer className="print-footer">
       <span>
         {t(portfolio.name)}, {PORTFOLIO_URL}
       </span>
       <span>
-        {page} / {PAGE_COUNT}
+        {page} / {pageCount}
       </span>
     </footer>
   );
@@ -78,14 +76,14 @@ function CredentialGroup({ group, t }) {
   );
 }
 
-function SummaryPage({ t }) {
-  const { identity, quickRefs, cards, openSourceBanner } = portfolio.printSummary;
+function SummaryPage({ t, view, pages }) {
+  const { identity, quickRefs, openSourceBanner } = portfolio.printSummary;
   const details = t({ ko: "상세", en: "Details" });
   return (
     <section className="print-page print-summary-page">
       <header className="print-summary-copy">
         <h1 className="print-headline">{t(portfolio.name)}</h1>
-        <p className="print-role">{t(portfolio.hero.profileRole)}</p>
+        <p className="print-role">{t(view.profileRole)}</p>
         <p className="print-identity">{t(identity)}</p>
         <div className="print-contact-lines">
           <a href={`mailto:${portfolio.contact.email}`}>{portfolio.contact.email}</a>
@@ -93,27 +91,24 @@ function SummaryPage({ t }) {
           <a href={PORTFOLIO_URL}>{bareUrl(PORTFOLIO_URL)}</a>
         </div>
         <p className="print-quick-refs">
-          <span>{t(quickRefs.openSource)} · p.{ADDITIONAL_PAGE}</span>
-          <span>{t(portfolio.aiFlow.title)} · p.{AI_PAGE}</span>
+          <span>{t(quickRefs.openSource)} · p.{pages.practice}</span>
+          <span>{t(portfolio.aiPractice.title)} · p.{pages.practice}</span>
         </p>
       </header>
 
       <h2 className="print-section-title">{t(portfolio.proof.title)}</h2>
       <div className="print-proof-row">
-        {cards.map((card) => {
-          const project = portfolio.projects.featured.find((item) => item.anchor === card.target);
-          return (
-            <article className="print-proof-card" key={card.target}>
-              <h3 className="print-proof-value">{t(project.title)}</h3>
-              <p className="print-proof-metric">{t(card.metric)}</p>
-              <p className="print-proof-label">{t(card.copy)}</p>
-              <p className="print-proof-project">
-                <span>{details} p.{pageOf(card.target)}</span>
-                {card.context && <span className="print-proof-context">{t(card.context)}</span>}
-              </p>
-            </article>
-          );
-        })}
+        {view.printCards.map(({ card, project }) => (
+          <article className="print-proof-card" key={card.target}>
+            <h3 className="print-proof-value">{t(project.title)}</h3>
+            <p className="print-proof-metric">{t(card.metric)}</p>
+            <p className="print-proof-label">{t(card.copy)}</p>
+            <p className="print-proof-project">
+              <span>{details} p.{pageOf(view, card.target)}</span>
+              {card.context && <span className="print-proof-context">{t(card.context)}</span>}
+            </p>
+          </article>
+        ))}
       </div>
 
       <div className="print-skills">
@@ -130,62 +125,17 @@ function SummaryPage({ t }) {
       <aside className="print-oss-banner">
         <p className="print-oss-banner-head">
           <strong>{t(openSourceBanner.title)}</strong>
-          <span>{details} p.{ADDITIONAL_PAGE}</span>
+          <span>{details} p.{pages.practice}</span>
         </p>
         {openSourceBanner.lines.map((line) => <p key={t(line)}>{t(line)}</p>)}
       </aside>
 
-      <PageFooter t={t} page={1} />
+      <PageFooter t={t} page={1} pageCount={pages.count} />
     </section>
   );
 }
 
-function AiSystemPage({ t }) {
-  const { title, note, printFlow, rolesTitle, principlesTitle, principles, evidence } = portfolio.aiFlow;
-  return (
-    <section className="print-page print-ai-page">
-      <header>
-        <h2 className="print-project-title">{t(title)}</h2>
-        <p className="print-project-lead">{t(note)}</p>
-      </header>
-
-      <div className="print-ai-diagram">
-        <AiDiagram t={t} forceWide idPrefix="print-dg" />
-      </div>
-
-      <div className="print-ai-columns">
-        <div>
-          <h3 className="print-subtitle">{t(rolesTitle)}</h3>
-          <ol className="print-ai-roles">
-            {printFlow.map((step) => (
-              <li key={t(step.label)} className={step.human ? "is-mine" : undefined}>{t(step.label)}</li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <h3 className="print-subtitle">{t(principlesTitle)}</h3>
-          <dl className="print-ai-principles">
-            {principles.map((item) => (
-              <div key={t(item.label)}>
-                <dt>{t(item.label)}</dt>
-                <dd>{t(item.copy)}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-
-      <div className="print-evidence-band">
-        <p className="print-ai-evidence-label">{t(evidence.label)}</p>
-        <PrintLinks links={evidence.links} t={t} />
-      </div>
-
-      <PageFooter t={t} page={AI_PAGE} />
-    </section>
-  );
-}
-
-function ProjectPage({ project, index, t }) {
+function ProjectPage({ project, index, t, pageCount }) {
   const typeItems = Array.isArray(project.type) ? project.type : [project.type];
   const evidenceNotes = project.evidenceNotes.filter((note) => note.showInPrint !== false);
 
@@ -249,7 +199,7 @@ function ProjectPage({ project, index, t }) {
         <PrintLinks links={project.links} t={t} />
       </div>
 
-      <PageFooter t={t} page={index + FIRST_PROJECT_PAGE} />
+      <PageFooter t={t} page={index + FIRST_PROJECT_PAGE} pageCount={pageCount} />
     </section>
   );
 }
@@ -325,17 +275,13 @@ function PrintStats({ stats, t }) {
   );
 }
 
-function AdditionalProjectsPage({ t }) {
-  const projects = ADDITIONAL_ORDER
-    .map((anchor) => portfolio.projects.more.find((project) => project.anchor === anchor))
-    .filter(Boolean);
-  const oss = portfolio.openSource.printCard;
+function AdditionalProjectsPage({ t, view, pages }) {
   const badges = portfolio.printSummary.archiveBadges;
   return (
     <section className="print-page print-additional">
       <h2 className="print-project-title">{t(portfolio.printSummary.additionalTitle)}</h2>
       <div className="print-archive-grid">
-        {projects.map((project) => (
+        {view.more.map((project) => (
           <article key={project.anchor} className="print-archive">
             <ArchiveKicker badge={badges[project.anchor]} subtitle={project.subtitle} t={t} />
             <h3>{t(project.title)}</h3>
@@ -359,19 +305,39 @@ function AdditionalProjectsPage({ t }) {
             </div>
           </article>
         ))}
-        <article className="print-archive print-archive-oss">
-          <ArchiveKicker badge={badges.logfire} subtitle={oss.subtitle} t={t} />
-          <h3>{oss.title}</h3>
-          <div>
-            {oss.lines.map((line) => <p key={t(line)} className="print-detail-copy">{t(line)}</p>)}
-            <PrintLinks links={oss.links} t={t} />
-            <div className="print-tags print-tech">
-              {oss.tech.map((tech) => <span key={tech}>{tech}</span>)}
-            </div>
-          </div>
-        </article>
       </div>
-      <PageFooter t={t} page={ADDITIONAL_PAGE} />
+      <PageFooter t={t} page={pages.additional} pageCount={pages.count} />
+    </section>
+  );
+}
+
+function PracticePage({ t, view, pages }) {
+  const { title, intro, labels, cases } = portfolio.aiPractice;
+  const details = t({ ko: "상세", en: "Details" });
+  return (
+    <section className="print-page print-practice">
+      <h2 className="print-project-title">{t(portfolio.openSource.sectionTitle)}</h2>
+      <OpenSourceCase t={t} print />
+
+      <h2 className="print-project-title print-ai-title">{t(title)}</h2>
+      <p className="print-project-lead">{t(intro)}</p>
+      <div className="print-ai-cases">
+        {cases.map((item) => (
+          <article key={item.target}>
+            <p className="print-project-subtitle">{t(item.project)}<span>{details} p.{pageOf(view, item.target)}</span></p>
+            <h3>{t(item.title)}</h3>
+            <dl>
+              {["problem", "check", "decision"].map((step) => (
+                <div key={step}>
+                  <dt>{t(labels[step])}</dt>
+                  <dd>{t(item[step])}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <PageFooter t={t} page={pages.practice} pageCount={pages.count} />
     </section>
   );
 }

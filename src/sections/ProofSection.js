@@ -1,10 +1,10 @@
 import { portfolio } from "../portfolioData";
 
-export default function ProofSection({ t }) {
+export default function ProofSection({ t, view }) {
   return (
     <nav className="section-shell proof-section" aria-label={t(portfolio.proof.title)}>
       <ul className="proof-links">
-        {portfolio.proof.items.map((item) => (
+        {view.proof.map((item) => (
           <li key={item.target}>
             <a href={`#${item.target}`}>{t(item.label)}<span aria-hidden="true">↓</span></a>
           </li>

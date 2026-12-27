@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { portfolio } from "../portfolioData";
 import { reveal } from "../motionPresets";
 import SectionHeading from "../components/SectionHeading";
-import OpenSourceCase from "../components/OpenSourceCase";
 
 export default function CredentialsSection({ t }) {
   return (
@@ -22,7 +21,6 @@ export default function CredentialsSection({ t }) {
           </motion.article>
         ))}
       </div>
-      <OpenSourceCase t={t} />
       <motion.div {...reveal} className="skills-panel">
         <p>{t(portfolio.credentials.skillsTitle)}</p>
         <div className="skill-groups">

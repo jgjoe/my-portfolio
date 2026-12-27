@@ -29,6 +29,9 @@ jobs:
       - name: Install
         run: npm ci --legacy-peer-deps
 
+      - name: Check portfolio content
+        run: node scripts/check-portfolio-content.cjs
+
       - name: Build
         run: npm run build
 

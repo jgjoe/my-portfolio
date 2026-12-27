@@ -1,22 +1,32 @@
 import { portfolio } from "../portfolioData";
-import AiDiagram from "./AiDiagram";
+import SectionHeading from "./SectionHeading";
+
+const STEPS = ["problem", "check", "decision"];
 
 export default function AiWorkflow({ t }) {
-  const { title, note, evidence } = portfolio.aiFlow;
+  const { title, intro, labels, projectLink, cases } = portfolio.aiPractice;
   return (
-    <section className="section-shell ai-flow" aria-labelledby="ai-flow-title">
-      <h2 id="ai-flow-title" className="ai-flow-title">{t(title)}</h2>
-      <p className="ai-flow-note">{t(note)}</p>
-      <AiDiagram t={t} />
-      <p className="ai-flow-evidence">
-        {t(evidence.label)}{" "}
-        {evidence.links.map((link, index) => (
-          <span key={link.href}>
-            {index > 0 && " · "}
-            <a href={link.href} target="_blank" rel="noreferrer">{t(link.label)} <span aria-hidden="true">↗</span></a>
-          </span>
+    <section id="ai-practice" className="section-shell section-gap">
+      <SectionHeading title={t(title)} copy={t(intro)} />
+      <div className="ai-cases">
+        {cases.map((item) => (
+          <article key={item.target} className="ai-case">
+            <h3>
+              <span className="project-purpose">{t(item.project)}</span>
+              {t(item.title)}
+            </h3>
+            <dl className="ai-case-steps">
+              {STEPS.map((step) => (
+                <div key={step}>
+                  <dt>{t(labels[step])}</dt>
+                  <dd>{t(item[step])}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={`#${item.target}`}>{t(projectLink)}<span aria-hidden="true">↑</span></a>
+          </article>
         ))}
-      </p>
+      </div>
     </section>
   );
 }

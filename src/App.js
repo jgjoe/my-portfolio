@@ -9,10 +9,12 @@ import HeroSection from "./sections/HeroSection";
 import ProofSection from "./sections/ProofSection";
 import AiWorkflow from "./components/AiWorkflow";
 import ProjectsSection from "./sections/ProjectsSection";
+import OpenSourceSection from "./sections/OpenSourceSection";
 import CredentialsSection from "./sections/CredentialsSection";
 import ContactSection from "./sections/ContactSection";
 import PrintDocument from "./print/PrintDocument";
 import { publicAsset } from "./publicAsset";
+import { buildPortfolioView, resolveTrack } from "./portfolioView";
 
 function App() {
   const [lang, setLang] = useState(() => localStorage.getItem("portfolio-demo-lang") || "ko");
@@ -23,6 +25,7 @@ function App() {
   });
   const [modalMedia, setModalMedia] = useState(null);
   const [evidenceProject, setEvidenceProject] = useState(null);
+  const [view] = useState(() => buildPortfolioView(portfolio, resolveTrack(window.location.search)));
   const t = useMemo(() => (value) => pick(value, lang), [lang]);
 
   useEffect(() => {
@@ -33,6 +36,18 @@ function App() {
     document.querySelector('meta[property="og:description"]').content = t(portfolio.description);
     localStorage.setItem("portfolio-demo-lang", lang);
   }, [lang, t]);
+
+  /* The browser looks for the hash target before React has rendered it, so a shared
+     link such as ?track=ai#project-movie-diary is scrolled to here. */
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return undefined;
+    const scroll = () => target.scrollIntoView({ behavior: "instant" });
+    scroll();
+    if (document.readyState === "complete") return undefined;
+    window.addEventListener("load", scroll, { once: true });
+    return () => window.removeEventListener("load", scroll);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -52,14 +67,16 @@ function App() {
         />
 
         <main id="main-content">
-          <HeroSection t={t} />
-          <ProofSection t={t} />
-          <AiWorkflow t={t} />
+          <HeroSection t={t} view={view} />
+          <ProofSection t={t} view={view} />
           <ProjectsSection
             t={t}
+            view={view}
             onOpenMedia={setModalMedia}
             onOpenEvidence={setEvidenceProject}
           />
+          <OpenSourceSection t={t} />
+          <AiWorkflow t={t} />
           <CredentialsSection t={t} />
           <ContactSection t={t} />
         </main>
@@ -92,7 +109,7 @@ function App() {
           onClose={() => setEvidenceProject(null)}
         />
 
-        <PrintDocument t={t} />
+        <PrintDocument t={t} view={view} />
       </div>
     </MotionConfig>
   );

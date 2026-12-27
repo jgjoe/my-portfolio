@@ -1,5 +1,5 @@
 /* Print-only architecture diagrams for the featured project pages.
-   They share the p.7 AiDiagram vocabulary (white node with ink stroke, soft
+   They share one vocabulary (white node with ink stroke, soft
    zone, blue focal node, muted arrows, dashed blue for a follow-up step) so
    the whole PDF reads as one system. Geometry sits on a 4-unit grid inside a
    320-unit-wide viewBox that fills the side column; strings are bilingual and
