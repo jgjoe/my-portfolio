@@ -36,7 +36,8 @@
 p, li, figcaption, dd { text-wrap: pretty; }
 .architecture-stage > span, .architecture-hub-core span, .architecture-hub-spoke span, .data-flow-step > span, .data-flow-callouts span { text-wrap: balance; }
 .architecture-hub-core strong { white-space: nowrap; font-size: .74rem !important; }
-body { word-break: keep-all; overflow-wrap: break-word; }
+/* Copy is left aligned with whole words everywhere; only full-width print paragraphs are justified (see the end of the file). */
+body { text-align: left; word-break: keep-all; overflow-wrap: break-word; hyphens: none; }
 html { scroll-behavior: smooth; background: var(--page); }
 body {
   margin: 0;
@@ -563,29 +564,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
-   justified body copy
-   Prose only: headings, labels, tags, figures, links and code stay left aligned.
-   Korean may break inside a word here (the usual rule for justified Korean text),
-   and English may hyphenate, so the gaps between words stay even.
---------------------------------------------------------------------------- */
-:is(
-  .project-background, .project-role, .section-copy, .ai-case-steps dd,
-  .project-details dd, .project-details dd p, .project-details li,
-  .open-source-case p:not(.related-contribution), .open-source-case li
-) { text-align: justify; text-align-last: left; text-wrap: wrap; }
-html[lang="ko"] :is(
-  .project-background, .project-role, .section-copy, .ai-case-steps dd,
-  .project-details dd, .project-details dd p, .project-details li,
-  .open-source-case p:not(.related-contribution), .open-source-case li
-) { word-break: normal; }
-html[lang="en"] :is(
-  .project-background, .project-role, .section-copy, .ai-case-steps dd,
-  .project-details dd, .project-details dd p, .project-details li,
-  .open-source-case p:not(.related-contribution), .open-source-case li
-) { hyphens: auto; }
-:is(.project-details, .open-source-case) :is(pre, code, .inline-sources, .detail-title, strong) { text-align: left; hyphens: manual; }
-
-/* ---------------------------------------------------------------------------
    print document
    A dedicated A4 document built from portfolioData.js. It is hidden
    on screen; under print media every other part of the app is hidden instead
@@ -972,17 +950,11 @@ html[lang="en"] :is(
   html[lang="ko"] .print-additional .print-archive { padding: 3.4mm 0; margin-top: 2.4mm; }
   html[lang="ko"] .print-additional .print-archive .print-detail-copy { line-height: 1.48; }
 
-  /* Justified prose, same rule as on the web. The project details and open-source case share the web selectors. */
+  /* Only full-width paragraphs are justified. Cards and columns stay left aligned, where whole Korean words would leave wide gaps. */
   .print-document :is(
-    .print-proof-label, .print-oss-banner p:not(.print-oss-banner-head), .print-project-lead,
-    .print-detail-copy, .print-evidence-notes p, .print-ai-cases dd
+    .print-oss-banner p:not(.print-oss-banner-head), .print-project-lead, .print-evidence-notes p, .print-ai-cases dd,
+    .open-source-case p:not(.related-contribution), .open-source-case li
   ) { text-align: justify; text-align-last: left; text-wrap: wrap; }
-  /* Only narrow Korean columns break inside words. Full-width paragraphs keep words whole: their gaps stay even. */
-  html[lang="ko"] .print-document :is(.print-proof-label, .print-detail-copy) { word-break: normal; }
-  html[lang="en"] .print-document :is(
-    .print-proof-label, .print-oss-banner p:not(.print-oss-banner-head), .print-project-lead,
-    .print-detail-copy, .print-evidence-notes p, .print-ai-cases dd
-  ) { hyphens: auto; }
-  /* Leave short words whole ("before", "order"); it does not widen the largest gap in print. */
-  html[lang="en"] .print-document { hyphenate-limit-chars: 8 3 3; }
+  /* Korean shares the slack between letters, because whole words leave too much for the word gaps alone. */
+  html[lang="ko"] .print-document { text-justify: inter-character; }
 }

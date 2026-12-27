@@ -26,7 +26,11 @@ function App() {
   const [modalMedia, setModalMedia] = useState(null);
   const [evidenceProject, setEvidenceProject] = useState(null);
   const [view] = useState(() => buildPortfolioView(portfolio, resolveTrack(window.location.search)));
-  const t = useMemo(() => (value) => pick(value, lang), [lang]);
+  /* keep-all still lets a line end between ")" and a Korean particle, so a word joiner holds them together. */
+  const t = useMemo(() => (value) => {
+    const text = pick(value, lang);
+    return typeof text === "string" ? text.replace(/\)(?=[가-힣])/g, ")\u2060") : text;
+  }, [lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
