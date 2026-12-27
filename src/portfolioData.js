@@ -529,6 +529,8 @@ export const portfolio = {
         background: { ko: "개인 프로젝트입니다. 감정 한 단어로 추천하던 2025년 버전을, 일기 본문에서 상황과 취향을 읽어 영화 최대 3편과 한국 OTT를 추천하는 무광고 웹으로 2026년 12월 다시 만들었습니다. 1인·소규모 팀 서비스 마켓 검은망고에서 먼저 입점 안내를 받아, 개편판을 등록하고 공개했습니다.", en: "A personal project. I rebuilt my 2025 single-mood version into an ad-free web app (Dec. 2026) that reads a diary to suggest up to three films with Korean OTT info. Black Mango, a marketplace for services by solo makers and small teams, reached out with a listing invitation, and I listed and published the rebuilt version there." },
         role: { ko: "일반 일기는 AI가 고른 작품을 TMDB와 한국 관람 등급으로 대조해 보여 주고, 피할 장면이나 아이 동반이 있으면 검수한 180편을 먼저 걸러 AI가 고르게 만들었습니다. 무료 한도를 넘거나 오프라인이면 브라우저 엔진으로 이어지며, 테스트 159건과 교차 검증 176건으로 확인했습니다.", en: "I built it to verify AI picks against TMDB and Korean ratings; entries with exclusions or a child viewer filter 180 checked films first. Past the free quota or offline, a browser engine takes over. I verified it with 159 tests and 176 cross-checks." },
         tech: ["React", "Cloudflare Pages Functions", "Workers AI", "TMDB"],
+        printShot: "/today-theater-print.jpg",
+        printShotAlt: { ko: "예시 일기를 적어 둔 오늘극장 첫 화면과 오늘의 상영작 고르기 버튼", en: "DiaryFilm home screen with a sample diary entry and the button that picks today's films" },
         links: [{ href: "https://diaryfilm.pages.dev", label: { ko: "웹에서 보기", en: "Open the web app" } }, { href: "https://www.mangomarket.ai.kr/service/oneultheater", label: { ko: "검은망고 보기", en: "View on Black Mango" } }, { href: "https://github.com/jgjoe/movie-diary#readme", label: "GitHub" }],
       },
     ],

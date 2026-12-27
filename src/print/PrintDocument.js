@@ -281,8 +281,12 @@ function AdditionalProjectsPage({ t, view, pages }) {
     <section className="print-page print-additional">
       <h2 className="print-project-title">{t(portfolio.printSummary.additionalTitle)}</h2>
       <div className="print-archive-grid">
-        {view.more.map((project) => (
-          <article key={project.anchor} className="print-archive">
+        {view.more.map((project, index) => {
+          /* Only an odd last card spans both columns, so only that card has room for a screenshot. */
+          const isWide = index === view.more.length - 1 && index % 2 === 0;
+          const shot = isWide && project.printShot;
+          return (
+          <article key={project.anchor} className={`print-archive${isWide ? " print-archive-wide" : ""}${shot ? " print-archive-with-shot" : ""}`}>
             <ArchiveKicker badge={badges[project.anchor]} subtitle={project.subtitle} t={t} />
             <h3>{t(project.title)}</h3>
             <div>
@@ -303,8 +307,14 @@ function AdditionalProjectsPage({ t, view, pages }) {
                 </div>
               )}
             </div>
+            {shot && (
+              <figure className="print-shot print-archive-shot">
+                <img src={publicAsset(shot)} alt={t(project.printShotAlt)} />
+              </figure>
+            )}
           </article>
-        ))}
+          );
+        })}
       </div>
       <PageFooter t={t} page={pages.additional} pageCount={pages.count} />
     </section>

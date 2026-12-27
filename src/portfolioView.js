@@ -15,7 +15,7 @@ const MOVIE = "project-movie-diary";
 export const TRACKS = {
   default: {
     featured: [BYH, BIKE, FRESH, BENEFIT],
-    more: [KUBERNETES, TRACE, GILDONG, SSODAM, MOVIE],
+    more: [GILDONG, SSODAM, KUBERNETES, TRACE, MOVIE],
     proof: [BYH, BIKE, BENEFIT, KUBERNETES],
   },
   backend: {

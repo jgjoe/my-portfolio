@@ -730,8 +730,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-archive .print-project-subtitle { font-size: 8.5pt; line-height: 1.45; }
   .print-archive .print-detail-copy, .print-archive .project-details dd { font-size: 8.6pt; line-height: 1.35; }
   .print-archive .project-details > div + div { margin-top: 1.5mm; padding-top: 1.5mm; }
-  .print-archive .print-evidence-links { grid-template-columns: 1fr; margin-top: 1mm; }
-  .print-archive .print-tech { margin-top: 1mm; }
+  .print-archive .print-evidence-links { grid-template-columns: 1fr; margin-top: 1.5mm; }
+  .print-archive .print-tech { margin-top: 1.6mm; }
 
   .print-shot { margin: 0; }
   .print-shot img {
@@ -807,7 +807,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-architecture + .print-shot img { max-height: 48mm; object-fit: cover; object-position: top; }
   .print-project-main .print-stats { margin-top: 4mm; }
   html[lang="en"] .print-additional .print-archive { padding: 2.2mm 0; margin-top: 1.4mm; }
-  html[lang="en"] .print-additional .print-archive { gap: .7mm; }
+  html[lang="en"] .print-additional .print-archive { row-gap: .7mm; }
   html[lang="en"] .print-additional .print-archive h3 { margin: .6mm 0; font-size: 12.5pt; }
   html[lang="en"] .print-additional .print-archive .print-evidence-links { row-gap: 1.2mm; }
 
@@ -854,8 +854,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-ai-cases dt { color: var(--print-ink); font-weight: 800; }
   .print-ai-cases dd { margin: 0; color: var(--print-muted); }
   /* An odd last card takes the full width instead of leaving an empty cell. */
-  .print-archive:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .print-archive:last-child:nth-child(odd) .print-evidence-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .print-archive-wide { grid-column: 1 / -1; }
+  .print-archive-wide .print-evidence-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Wide card with a screenshot: text on the left, image on the right across all three rows. */
+  .print-archive-with-shot { grid-template-columns: minmax(0, 1fr) 58mm; column-gap: 5mm; }
+  .print-archive-with-shot > :not(.print-archive-shot) { grid-column: 1; }
+  .print-archive-with-shot .print-evidence-links { grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 3mm; }
+  .print-archive-shot { grid-column: 2; grid-row: 1 / -1; align-self: start; padding-top: 1mm; }
 
   /* Print-only project diagrams (PrintArchitectureSvg). White node with ink stroke, soft zone, one or two blue focal
      nodes, muted arrows, dashed blue for a follow-up step. */
