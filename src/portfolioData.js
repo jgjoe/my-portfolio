@@ -172,7 +172,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 상수 제한, FIRST_ROWS, ROWNUM 세 안의 측정 결과에 따라 첫 페이지 계약을 지키는 ROWNUM 조기 종료안을 채택했고, 로컬 Oracle 생성 주문 60만 건에서 실행계획 전환과 같은 결과(주문 10건·상품 조인 23행)를 확인했습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. After measuring a constant limit, FIRST_ROWS, and ROWNUM, I adopted the ROWNUM early stop, which kept the first-page contract, and verified the plan change and identical results (10 orders, 23 joined item rows) on 600,000 generated orders in local Oracle." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 상수 제한, FIRST_ROWS, ROWNUM 세 안을 비교해 첫 페이지 계약을 지키는 ROWNUM 조기 종료안을 적용하자 로컬 Oracle 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌고 첫 페이지 논리 읽기가 8,113에서 55블록으로 줄었으며, 주문 10건과 상품 조인 23행은 그대로 유지됐습니다.", en: "Even after adding the indexes, the first-page query for a user with 10,000 orders still scanned the full orders table. Of a constant limit, FIRST_ROWS, and ROWNUM, the ROWNUM early stop kept the first-page contract. With it, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks on 600,000 generated orders in local Oracle, with the same 10 orders and 23 joined item rows." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -442,7 +442,7 @@ export const portfolio = {
           note: { ko: "문항 수가 적은 문서 기반 평가셋 · 공개 데모와 같은 검색 조건", en: "Small document-based evaluation sets · same retrieval conditions as the public demo" },
         },
         printShot: "/benefit-compass-source-print.jpg",
-        links: [{ href: "https://jgjoe.github.io/benefit-compass", label: { ko: "데모 보기", en: "View demo" } }, { href: "https://github.com/jgjoe/benefit-compass", label: "GitHub" }, { href: "https://github.com/jgjoe/benefit-compass/tree/main/eval", doc: true, label: { ko: "평가셋과 측정 스크립트", en: "Evaluation set & scripts" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/PRODUCTION_LAB_2_2026-07-21.md", doc: true, label: { ko: "실험 기록", en: "Experiment record" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/RUNBOOK.md", doc: true, label: { ko: "절차 문서", en: "Procedure notes" } }],
+        links: [{ href: "https://jgjoe.github.io/benefit-compass", label: { ko: "데모 보기", en: "View demo" } }, { href: "https://github.com/jgjoe/benefit-compass", label: "GitHub" }, { href: "https://github.com/jgjoe/benefit-compass/tree/main/eval", doc: true, label: { ko: "평가셋과 측정 스크립트", en: "Evaluation set & scripts" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/6efbc5b/docs/CUSTOM_SEARCH_MVP.md", doc: true, label: { ko: "실험 기록", en: "Experiment record" } }, { href: "https://github.com/jgjoe/benefit-compass/blob/main/docs/operations/RUNBOOK.md", doc: true, label: { ko: "절차 문서", en: "Procedure notes" } }],
         media: { type: "browser-gallery", host: "jgjoe.github.io/benefit-compass", label: { ko: "혜택나침반 검색 화면 선택", en: "Choose a BenefitCompass search view" }, images: [
           { src: "/benefit-compass-source.jpg", tab: { ko: "답변의 근거", en: "Supporting source" }, alt: { ko: "혜택나침반 답변과 출처, 지원 조건, 공식 안내 링크", en: "BenefitCompass answer, source, eligibility details, and official link" }, caption: { ko: "답변 아래에서 정책의 출처, 지원 조건과 공식 안내 링크를 확인합니다.", en: "The policy card below the answer shows its source, eligibility details, and official link." } },
           { src: "/benefit-compass-answer.jpg", tab: { ko: "검색과 답변", en: "Query & answer" }, alt: { ko: "혜택나침반의 월세 지원 검색어와 답변", en: "BenefitCompass rental-support query and answer" }, caption: { ko: "배포된 서비스에 ‘월세 지원’을 검색한 화면입니다. (2026.10.15)", en: "A rental-support query on the deployed service, captured on Oct 15, 2026." } },
@@ -450,7 +450,7 @@ export const portfolio = {
       },
       {
         anchor: "project-today-fresh", title: { ko: "오늘도 신선", en: "Fridge D-Day" }, type: [{ ko: "학부 과제 후 개인", en: "Personal, started as coursework" }, { ko: "Android 공개 출시", en: "Android release" }], period: { ko: "2025.09~2026.10", en: "2025.09 — 2026.10" },
-        role: { ko: "유통기한 관리 앱을 만들어 ONEstore와 Google Play에 출시했습니다. 날짜 오인식이 남은 판은 배포를 멈추고 고쳤습니다. 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I built the app and released it on ONEstore and Google Play, holding back and fixing a build that still misread dates. I tried 8 tasks with four users and fixed the flows that blocked them (manual entry, restoring consumed items)." },
+        role: { ko: "유통기한 관리 앱을 만들어 ONEstore와 Google Play에 출시했습니다. 날짜 인식 결과가 정답과 맞지 않은 판은 배포를 멈추고 고쳤습니다. 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I built the app and released it on ONEstore and Google Play, holding back and fixing a build whose date results did not match the labels. I tried 8 tasks with four users and fixed the flows that blocked them (manual entry, restoring consumed items)." },
         subtitle: { ko: "식품 유통기한 관리 Android 앱", en: "Food expiry tracking Android app" },
         background: { ko: "유통기한을 일일이 입력하는 부담을 줄이고, 사진과 식품 기록은 기기 안에 두고자 시작했습니다.", en: "I started the app to make expiry dates easier to enter while keeping photos and food records on the device." },
         tech: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "ML Kit OCR", "MVVM"],
@@ -459,7 +459,7 @@ export const portfolio = {
             { ko: "촬영으로 날짜 후보를 읽고 식품 기록은 기기에 저장하도록 만들었습니다.", en: "I built on-device recognition that reads candidate dates from photos, and kept food records in local storage." },
             { ko: "Galaxy A32 실기기에서 백업·복원과 위젯을 확인했습니다. 막혔던 두 사용자에게 고친 네 흐름을 다시 해 보게 했고, 8번 모두 끝까지 완료했습니다.", en: "I checked backup, restore, and the widget on a Galaxy A32. The two users who had been blocked retried the four corrected flows and completed all 8 attempts." },
           ] },
-          { label: "projectRecovery", copy: { ko: "고정 라벨 55장 중 15장에서 날짜를 잘못 읽어 v1.1 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했고, 이어 Google Play에 정식 출시했습니다.", en: "Dates were misread on 15 of 55 fixed labels, so I held the v1.1 release. I added a confirm-before-save step, verified it with tests, re-released on ONEstore, and then launched on Google Play." } },
+          { label: "projectRecovery", copy: { ko: "고정 라벨 55장 중 15장에서 날짜가 정답과 일치하지 않아 v1.1 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했고, 이어 Google Play에 정식 출시했습니다.", en: "Dates did not match the ground truth on 15 of 55 fixed labels, so I held the v1.1 release. I added a confirm-before-save step, verified it with tests, re-released on ONEstore, and then launched on Google Play." } },
           { label: "projectLearning", copy: { ko: "앱은 출시로 끝나지 않았습니다. 실제 사용에서 드러난 불편을 고친 뒤 같은 흐름을 다시 확인하는 것까지 제품 개발이라는 점을 배웠습니다.", en: "Shipping was not the end. I learned that product development includes fixing issues found in real use and checking those same workflows again." } },
         ],
         evidenceNotes: [

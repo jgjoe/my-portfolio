@@ -16,6 +16,10 @@ const load = (file) => import(`data:text/javascript;base64,${Buffer.from(read(fi
 const BANNED = ["리드 Gemini", "구현 Codex", "화면 Claude", "Lead: Gemini", "Build: Codex", "UI: Claude", "계획과 정책을 승인", "approved the plan and policy", "AI 에이전트가 비교한", "compared by an AI agent", "load-test-v3.md", "build-your-health/pull/8"];
 const DELEGATING = [/(요구사항|기준|규칙|구현안|범위)[을를]? ?정했/, /승인했/, /승인합니다/, /\bI set (the )?(requirements?|rules|scope|criteria)/i, /\bI approved?\b/i];
 
+const REQUIRED_TRACKS = ["default", "backend", "data", "ops", "ai"];
+const AI_CASE_COUNT = 3;
+const AI_CASE_FIELDS = ["target", "project", "title", "problem", "check", "decision"];
+
 function checkWording(file) {
   read(file).split(/\r?\n/).forEach((line, index) => {
     BANNED.filter((text) => line.includes(text)).forEach((text) => errors.push(`${file}:${index + 1} 금지 문구: ${text}`));
@@ -49,7 +53,7 @@ const sameSet = (a, b) => a.length === b.length && new Set(a).size === a.length 
 
 (async () => {
   const { portfolio } = await load("src/portfolioData.js");
-  const { TRACKS, buildPortfolioView } = await load("src/portfolioView.js");
+  const { TRACKS, buildPortfolioView, resolveTrack } = await load("src/portfolioView.js");
   const { featured, more } = portfolio.projects;
 
   checkLanguages(portfolio, "portfolio");
@@ -63,11 +67,26 @@ const sameSet = (a, b) => a.length === b.length && new Set(a).size === a.length 
 
   const known = (target, where) => { if (!anchors.includes(target)) errors.push(`${where}: 없는 anchor ${target}`); };
   portfolio.proof.items.forEach((item) => known(item.target, "proof.items"));
-  portfolio.aiPractice.cases.forEach((item) => known(item.target, "aiPractice.cases"));
   Object.keys(portfolio.printSummary.archiveBadges).forEach((key) => known(key, "archiveBadges"));
   if (!sameSet(portfolio.printSummary.cards.map((card) => card.target), featuredAnchors)) errors.push("printSummary.cards와 대표 프로젝트가 일치하지 않습니다");
 
-  Object.entries(TRACKS).forEach(([track, order]) => {
+  const practice = portfolio.aiPractice || {};
+  const cases = practice.cases || [];
+  if (cases.length !== AI_CASE_COUNT) errors.push(`AI 판단 사례가 ${AI_CASE_COUNT}개가 아니라 ${cases.length}개입니다`);
+  cases.forEach((item, index) => {
+    AI_CASE_FIELDS.filter((field) => !item[field]).forEach((field) => errors.push(`AI 판단 사례 ${index + 1}: ${field} 필드가 없습니다`));
+    if (item.target) known(item.target, "aiPractice.cases");
+  });
+  const targets = cases.map((item) => item.target);
+  if (new Set(targets).size !== targets.length) errors.push("AI 판단 사례의 대상 프로젝트가 중복됩니다");
+  ["problem", "check", "decision"].filter((field) => !practice.labels?.[field]).forEach((field) => errors.push(`aiPractice.labels.${field}가 없습니다`));
+
+  REQUIRED_TRACKS.forEach((track) => {
+    const order = TRACKS[track];
+    if (!order) { errors.push(`${track}: 필수 트랙 정의가 없습니다`); return; }
+    const missing = ["featured", "more", "proof"].filter((field) => !Array.isArray(order[field]) || order[field].length === 0);
+    if (missing.length) { errors.push(`${track}: ${missing.join(", ")} 순서가 없습니다`); return; }
+    if (resolveTrack(`?track=${track}`) !== track) errors.push(`${track}: ?track= 값으로 열리지 않습니다`);
     if (!portfolio.hero.profileRoles[track]) errors.push(`${track}: 역할 문구가 없습니다`);
     if (!sameSet(order.featured, featuredAnchors)) errors.push(`${track}: 대표 순서와 대표 프로젝트가 일치하지 않습니다`);
     if (!sameSet(order.more, moreAnchors)) errors.push(`${track}: 추가 순서와 추가 프로젝트가 일치하지 않습니다`);

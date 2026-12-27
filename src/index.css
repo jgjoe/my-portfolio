@@ -905,6 +905,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-document .print-project-page--project-build-health .query-comparison > div { padding: 1.4mm 2mm; }
   .print-project-page--project-build-health pre { margin: .4mm 0; line-height: 1.4; }
   .print-project-page--project-build-health .project-details > div + div { margin-top: 2.2mm; padding-top: 2.2mm; }
+  html[lang="en"] .print-project-page--project-build-health .project-details > div + div { margin-top: 1.5mm; padding-top: 1.5mm; }
 
   /* Additional-projects cards: a quiet outlined badge leads the subtitle row. */
   /* Inline, so the badge reads as the first word of the subtitle and wraps with it. */

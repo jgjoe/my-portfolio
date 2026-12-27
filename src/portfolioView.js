@@ -40,7 +40,7 @@ export const TRACKS = {
   },
 };
 
-const SELECTABLE = ["backend", "data", "ops", "ai"];
+const SELECTABLE = Object.keys(TRACKS).filter((track) => track !== "default");
 
 /* Missing, empty, unknown, or repeated values fall back to the default view. */
 export function resolveTrack(search) {
