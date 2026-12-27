@@ -563,6 +563,29 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
+   justified body copy
+   Prose only: headings, labels, tags, figures, links and code stay left aligned.
+   Korean may break inside a word here (the usual rule for justified Korean text),
+   and English may hyphenate, so the gaps between words stay even.
+--------------------------------------------------------------------------- */
+:is(
+  .project-background, .project-role, .section-copy, .ai-case-steps dd,
+  .project-details dd, .project-details dd p, .project-details li,
+  .open-source-case p:not(.related-contribution), .open-source-case li
+) { text-align: justify; text-align-last: left; text-wrap: wrap; }
+html[lang="ko"] :is(
+  .project-background, .project-role, .section-copy, .ai-case-steps dd,
+  .project-details dd, .project-details dd p, .project-details li,
+  .open-source-case p:not(.related-contribution), .open-source-case li
+) { word-break: normal; }
+html[lang="en"] :is(
+  .project-background, .project-role, .section-copy, .ai-case-steps dd,
+  .project-details dd, .project-details dd p, .project-details li,
+  .open-source-case p:not(.related-contribution), .open-source-case li
+) { hyphens: auto; }
+:is(.project-details, .open-source-case) :is(pre, code, .inline-sources, .detail-title, strong) { text-align: left; hyphens: manual; }
+
+/* ---------------------------------------------------------------------------
    print document
    A dedicated A4 document built from portfolioData.js. It is hidden
    on screen; under print media every other part of the app is hidden instead
@@ -948,4 +971,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
   html[lang="ko"] .print-additional .print-archive { padding: 3.4mm 0; margin-top: 2.4mm; }
   html[lang="ko"] .print-additional .print-archive .print-detail-copy { line-height: 1.48; }
+
+  /* Justified prose, same rule as on the web. The project details and open-source case share the web selectors. */
+  .print-document :is(
+    .print-proof-label, .print-oss-banner p:not(.print-oss-banner-head), .print-project-lead,
+    .print-detail-copy, .print-evidence-notes p, .print-ai-cases dd
+  ) { text-align: justify; text-align-last: left; text-wrap: wrap; }
+  /* Only narrow Korean columns break inside words. Full-width paragraphs keep words whole: their gaps stay even. */
+  html[lang="ko"] .print-document :is(.print-proof-label, .print-detail-copy) { word-break: normal; }
+  html[lang="en"] .print-document :is(
+    .print-proof-label, .print-oss-banner p:not(.print-oss-banner-head), .print-project-lead,
+    .print-detail-copy, .print-evidence-notes p, .print-ai-cases dd
+  ) { hyphens: auto; }
+  /* Leave short words whole ("before", "order"); it does not widen the largest gap in print. */
+  html[lang="en"] .print-document { hyphenate-limit-chars: 8 3 3; }
 }

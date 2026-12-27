@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { motion } from "framer-motion";
 import { portfolio } from "../portfolioData";
 import { publicAsset } from "../publicAsset";
@@ -123,12 +124,19 @@ function ArchiveProject({ project, t, onOpenMedia, wide }) {
   );
 }
 
+/* "46.7%→51.7%" has no break point of its own, which leaves wide gaps in justified text on phones. */
+function breakAfterArrows(text) {
+  return text.split("→").map((part, index) => (
+    <Fragment key={index}>{index > 0 && <>→<wbr /></>}{part}</Fragment>
+  ));
+}
+
 function ProjectIntro({ project, t }) {
   return (
     <>
       {project.background && <p className="project-background">{t(project.background)}</p>}
       <p className="project-role">
-        <strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}
+        <strong>{t(portfolio.ui.projectRole)}: </strong>{breakAfterArrows(t(project.role))}
       </p>
     </>
   );
