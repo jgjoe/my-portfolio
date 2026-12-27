@@ -1,6 +1,6 @@
-# My Portfolio — 개인 포트폴리오 사이트
+# 조지관 | 개발자 포트폴리오
 
-**신입 지원 | IT 운영과 개발, AI 응용. 만든 것을 측정하고, 결과를 보고 고친 프로젝트와 근거를 보여주는 포트폴리오 사이트**
+**신입 개발자 · 백엔드 · 데이터 · AI 응용. 만든 것을 측정하고, 결과를 보고 고친 프로젝트와 근거를 보여주는 포트폴리오 사이트**
 
 [![Live](https://img.shields.io/badge/live-jgjoe.github.io-success)](https://jgjoe.github.io/my-portfolio/)
 [![Stack](https://img.shields.io/badge/React-Tailwind%20CSS-61DAFB?logo=react&logoColor=black)](#기술-스택)
@@ -27,11 +27,11 @@
 
 | 주소 | 역할 문구 | 대표 프로젝트 순서 |
 |---|---|---|
-| [기본](https://jgjoe.github.io/my-portfolio/) | IT 운영과 개발, AI 응용 | Build Your Health → 공공자전거 → 오늘도 신선 → 혜택나침반 |
-| [`?track=backend`](https://jgjoe.github.io/my-portfolio/?track=backend) | 백엔드 · 웹 · SI 개발 | Build Your Health → 공공자전거 → 혜택나침반 → 오늘도 신선 |
-| [`?track=data`](https://jgjoe.github.io/my-portfolio/?track=data) | 데이터 엔지니어링 · 품질 | 공공자전거 → Build Your Health → 혜택나침반 → 오늘도 신선 |
-| [`?track=ops`](https://jgjoe.github.io/my-portfolio/?track=ops) | IT 운영 · 전산 · 시스템 | Build Your Health → 공공자전거 → 혜택나침반 → 오늘도 신선 |
-| [`?track=ai`](https://jgjoe.github.io/my-portfolio/?track=ai) | AI 응용 · AX | 혜택나침반 → Build Your Health → 공공자전거 → 오늘도 신선 |
+| [기본](https://jgjoe.github.io/my-portfolio/) | 신입 개발자 · 백엔드 · 데이터 · AI 응용 | Build Your Health → 공공자전거 → 오늘도 신선 → 혜택나침반 |
+| [`?track=backend`](https://jgjoe.github.io/my-portfolio/?track=backend) | 신입 개발자 · 백엔드 · 웹 · SI | Build Your Health → 공공자전거 → 혜택나침반 → 오늘도 신선 |
+| [`?track=data`](https://jgjoe.github.io/my-portfolio/?track=data) | 신입 개발자 · 데이터 엔지니어링 · 품질 | 공공자전거 → Build Your Health → 혜택나침반 → 오늘도 신선 |
+| [`?track=ops`](https://jgjoe.github.io/my-portfolio/?track=ops) | 신입 개발자 · IT 운영 · 전산 · 시스템 | Build Your Health → 공공자전거 → 혜택나침반 → 오늘도 신선 |
+| [`?track=ai`](https://jgjoe.github.io/my-portfolio/?track=ai) | 신입 개발자 · AI 응용 · AX | 혜택나침반 → Build Your Health → 공공자전거 → 오늘도 신선 |
 
 값이 없거나 틀리거나 여러 개면 기본 화면을 보여주며, 선택한 트랙은 브라우저에 저장하지 않습니다. `?track=ai#project-movie-diary`처럼 특정 프로젝트로 바로 연결할 수도 있습니다.
 
@@ -109,7 +109,7 @@ node scripts/check-portfolio-content.cjs
 
 ## 만든 사람
 
-**Jigwan Joe** — Entry-level applicant for IT operations, development, and AI applications
+**Jigwan Joe** — Entry-level Developer · Backend · Data · Applied AI
 
 - GitHub: [@jgjoe](https://github.com/jgjoe)
 - Email: jigwan.joe@gmail.com
