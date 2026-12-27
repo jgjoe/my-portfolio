@@ -2,8 +2,8 @@ export const pick = (value, lang) => value && typeof value === "object" && !Arra
 
 export const portfolio = {
   name: { ko: "조지관", en: "Jigwan Joe" },
-  siteTitle: { ko: "조지관 | IT 운영·개발·AI 응용 포트폴리오", en: "Jigwan Joe | IT Operations, Development & AI Applications Portfolio" },
-  description: { ko: "만든 것을 측정하고, 결과를 보고 고칩니다. IT 운영과 개발, AI 응용 신입으로 지원하는 조지관의 포트폴리오입니다. 주문 조회 DB 인덱스 선택, 공공자전거 데이터 재처리, AI 검색 방식 비교, 로컬 Kubernetes 배포 복구 실습을 정리했습니다.", en: "I build, measure, and refine based on results. Portfolio of Jigwan Joe, a new graduate applying for IT operations, development, and AI application roles: database indexes for order lookups, public bike data reprocessing, AI search comparisons, and a local Kubernetes rollout-recovery lab." },
+  siteTitle: { ko: "조지관 | 개발자 포트폴리오", en: "Jigwan Joe | Developer Portfolio" },
+  description: { ko: "만든 것을 측정하고, 결과를 보고 고칩니다. 백엔드·데이터·AI 응용 신입 개발자 조지관의 포트폴리오입니다. 주문 조회 DB 인덱스 선택, 공공자전거 데이터 재처리, AI 검색 방식 비교, 로컬 Kubernetes 배포 복구 실습을 정리했습니다.", en: "I build, measure, and refine based on results. Portfolio of Jigwan Joe, an entry-level developer focused on backend, data, and applied AI: database indexes for order lookups, public bike data reprocessing, AI search comparisons, and a local Kubernetes rollout-recovery lab." },
   ui: {
     projects: { ko: "프로젝트", en: "Projects" }, credentials: { ko: "이력", en: "Credentials" }, contact: { ko: "연락", en: "Contact" },
     viewWork: { ko: "대표 프로젝트 보기", en: "See projects" }, resume: { ko: "PDF로 저장", en: "Save as PDF" }, skipToContent: { ko: "본문으로 바로가기", en: "Skip to content" }, languageLabel: { ko: "영문으로 보기", en: "View in Korean" },
@@ -24,11 +24,11 @@ export const portfolio = {
   hero: {
     /* One label per track; src/portfolioView.js picks it from ?track=. */
     profileRoles: {
-      default: { ko: "신입 지원 | IT 운영과 개발, AI 응용", en: "Entry-level applicant | IT operations, development, AI applications" },
-      backend: { ko: "신입 지원 | 백엔드 · 웹 · SI 개발", en: "Entry-level applicant | Backend · web · systems integration" },
-      data: { ko: "신입 지원 | 데이터 엔지니어링 · 품질", en: "Entry-level applicant | Data engineering · data quality" },
-      ops: { ko: "신입 지원 | IT 운영 · 전산 · 시스템", en: "Entry-level applicant | IT operations · systems" },
-      ai: { ko: "신입 지원 | AI 응용 · AX", en: "Entry-level applicant | Applied AI · AI transformation" },
+      default: { ko: "신입 개발자 · 백엔드 · 데이터 · AI 응용", en: "Entry-level Developer · Backend · Data · Applied AI" },
+      backend: { ko: "신입 개발자 · 백엔드 · 웹 · SI", en: "Entry-level Developer · Backend · Web · Systems" },
+      data: { ko: "신입 개발자 · 데이터 엔지니어링 · 품질", en: "Entry-level Developer · Data Engineering · Quality" },
+      ops: { ko: "신입 개발자 · IT 운영 · 전산 · 시스템", en: "Entry-level Developer · IT Operations · Systems" },
+      ai: { ko: "신입 개발자 · AI 응용 · AX", en: "Entry-level Developer · Applied AI · AX" },
     },
     title: { ko: "만든 것을 측정하고, 결과를 보고 고칩니다", en: "I build, measure, and refine based on results" },
     openSource: { ko: "오픈소스 수정 반영 사례", en: "Open-source fix merged" },
@@ -467,7 +467,7 @@ export const portfolio = {
           { label: { ko: "수정 확인", en: "Fix check" }, copy: { ko: "초기 4명이 각 8과업을 수행한 32건의 관찰 뒤, 결함을 겪은 2명이 수정한 흐름 4개를 다시 수행했고 이 8건의 관찰에서 모두 과업을 완료했습니다.", en: "After 32 initial observations (4 users × 8 tasks), the 2 users who encountered defects retried the 4 corrected flows, and all 8 of those observations ended in completed tasks." } },
           { label: { ko: "v2.0.0 출시 후보 검증", en: "v2.0.0 release-candidate checks" }, copy: { ko: "JVM 단위 테스트 107/107, Galaxy A32 실기기 계측(OCR 외) 65/65, lint 0 errors를 통과했습니다.", en: "Passed 107/107 JVM unit tests, 65/65 on-device instrumentation tests on a Galaxy A32 (excluding OCR), and lint with 0 errors." } },
         ],
-        links: [{ href: "https://m.onestore.co.kr/v2/ko-kr/app/0001003331", label: { ko: "ONEstore에서 보기", en: "View on ONEstore" } }, { href: "https://play.google.com/store/apps/details?id=app.fridgedday", label: { ko: "Google Play에서 보기", en: "View on Google Play" } }, { href: "https://github.com/jgjoe/fridge-d-day", label: "GitHub" }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", doc: true, label: { ko: "QA와 릴리스 기록", en: "QA & release record" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/docs/qa/OCR_BENCHMARK.md", doc: true, label: { ko: "OCR 벤치마크", en: "OCR benchmark" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/.github/workflows/android-ci.yml", doc: true, label: { ko: "CI 설정", en: "CI workflow" } }],
+        links: [{ href: "https://m.onestore.co.kr/v2/ko-kr/app/0001003331", label: { ko: "ONEstore에서 보기", en: "View on ONEstore" } }, { href: "https://play.google.com/store/apps/details?id=app.fridgedday", label: { ko: "Google Play에서 보기", en: "View on Google Play" } }, { href: "https://www.mangomarket.ai.kr/service/fridgedday", label: { ko: "검은망고에서 보기", en: "View on Black Mango" } }, { href: "https://github.com/jgjoe/fridge-d-day", label: "GitHub" }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", doc: true, label: { ko: "QA와 릴리스 기록", en: "QA & release record" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/docs/qa/OCR_BENCHMARK.md", doc: true, label: { ko: "OCR 벤치마크", en: "OCR benchmark" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/.github/workflows/android-ci.yml", doc: true, label: { ko: "CI 설정", en: "CI workflow" } }],
         media: { type: "gallery", inlineCount: 2, label: { ko: "오늘도 신선 대표 화면", en: "Fridge D-Day highlights" }, images: [
           { src: "/today-fresh-1.png", alt: { ko: "오늘도 신선 Today 화면", en: "Fridge D-Day Today screen" } },
           { src: "/today-fresh-2.png", alt: { ko: "오늘도 신선 Scan 화면", en: "Fridge D-Day Scan screen" } },
@@ -526,7 +526,7 @@ export const portfolio = {
       {
         anchor: "project-movie-diary", title: { ko: "오늘극장", en: "DiaryFilm" },
         subtitle: { ko: "일기를 읽고 오늘 볼 영화를 고르는 웹 서비스", en: "A web app that picks films from a diary entry" },
-        background: { ko: "개인 프로젝트입니다. 감정 한 단어로 추천하던 2025년 버전을, 일기 본문에서 상황과 취향을 읽어 영화 최대 3편과 한국 OTT를 추천하는 무광고 웹으로 2026년 12월 다시 만들었습니다. 1인·소규모 팀 서비스 마켓 검은망고에서 먼저 입점 안내를 받아, 개편판을 등록하고 공개했습니다.", en: "A personal project. I rebuilt my 2025 single-mood version into an ad-free web app (Dec. 2026) that reads a diary to suggest up to three films with Korean OTT info. Black Mango, a marketplace for services by solo makers and small teams, reached out with a listing invitation, and I listed and published the rebuilt version there." },
+        background: { ko: "개인 프로젝트입니다. 감정 한 단어로 추천하던 2025년 버전을, 일기 본문에서 상황과 취향을 읽어 영화 최대 3편과 한국 OTT를 추천하는 무광고 웹으로 2026년 12월 다시 만들었습니다. 1인·소규모 팀 서비스 마켓 검은망고에서 먼저 입점 안내를 받아, 개편판이 정식 공개됐습니다.", en: "A personal project. I rebuilt my 2025 single-mood version into an ad-free web app (Dec. 2026) that reads a diary to suggest up to three films with Korean OTT info. Black Mango, a marketplace for services by solo makers and small teams, reached out with a listing invitation, and the rebuilt version is published there." },
         role: { ko: "일반 일기는 AI가 고른 작품을 TMDB와 한국 관람 등급으로 대조해 보여 주고, 피할 장면이나 아이 동반이 있으면 검수한 180편을 먼저 걸러 AI가 고르게 만들었습니다. 무료 한도를 넘거나 오프라인이면 브라우저 엔진으로 이어지며, 테스트 159건과 교차 검증 176건으로 확인했습니다.", en: "I built it to verify AI picks against TMDB and Korean ratings; entries with exclusions or a child viewer filter 180 checked films first. Past the free quota or offline, a browser engine takes over. I verified it with 159 tests and 176 cross-checks." },
         tech: ["React", "Cloudflare Pages Functions", "Workers AI", "TMDB"],
         printShot: "/today-theater-print.jpg",
