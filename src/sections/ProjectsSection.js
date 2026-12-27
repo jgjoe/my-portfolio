@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { portfolio } from "../portfolioData";
+import { publicAsset } from "../publicAsset";
 import { reveal } from "../motionPresets";
 import SectionHeading from "../components/SectionHeading";
 import ProjectMedia from "../components/ProjectMedia";
@@ -25,8 +26,15 @@ export default function ProjectsSection({ t, view, onOpenMedia, onOpenEvidence }
       <div className="more-work">
         <h3>{t(portfolio.projects.moreTitle)}</h3>
         <div className="archive-grid">
-          {view.more.map((project) => (
-            <ArchiveProject key={project.anchor} project={project} t={t} onOpenMedia={onOpenMedia} />
+          {view.more.map((project, index) => (
+            <ArchiveProject
+              key={project.anchor}
+              project={project}
+              t={t}
+              onOpenMedia={onOpenMedia}
+              /* An odd last card spans both columns instead of leaving half a row empty. */
+              wide={index === view.more.length - 1 && index % 2 === 0}
+            />
           ))}
         </div>
       </div>
@@ -78,9 +86,10 @@ function FeaturedProject({ project, t, onOpenMedia, onOpenEvidence }) {
   );
 }
 
-function ArchiveProject({ project, t, onOpenMedia }) {
+function ArchiveProject({ project, t, onOpenMedia, wide }) {
+  const shot = wide && project.printShot;
   return (
-    <article id={project.anchor} className="archive-card">
+    <article id={project.anchor} className={`archive-card${wide ? " archive-card-wide" : ""}${shot ? " archive-card-with-shot" : ""}`}>
       <h4>
         <span className="project-purpose">{t(project.subtitle)}</span>
         {t(project.title)}
@@ -101,6 +110,15 @@ function ArchiveProject({ project, t, onOpenMedia }) {
         </div>
       )}
       {project.tech.length > 0 && <TechRow tech={project.tech} t={t} />}
+      {shot && (
+        <button
+          type="button"
+          className="archive-shot"
+          onClick={() => onOpenMedia({ src: shot, title: t(project.printShotAlt) })}
+        >
+          <img src={publicAsset(shot)} alt={t(project.printShotAlt)} loading="lazy" />
+        </button>
+      )}
     </article>
   );
 }

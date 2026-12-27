@@ -178,7 +178,7 @@ function ProjectPage({ project, index, t, pageCount }) {
           ) : (
             project.architecture && project.printShot && <PrintMedia media={project.media} t={t} compact />
           )}
-          {project.printStats && project.printStats.placement !== "main" && <PrintStats stats={project.printStats} t={t} />}
+          {project.printStats && !project.printStats.placement && <PrintStats stats={project.printStats} t={t} />}
           <div className="print-tags print-tech">
             {project.tech.map((tech) => (
               <span key={t(tech)}>{t(tech)}</span>
@@ -186,6 +186,8 @@ function ProjectPage({ project, index, t, pageCount }) {
           </div>
         </div>
       </div>
+      {/* Placement keeps the two columns close in height: side by default, main, or a full-width row below both. */}
+      {project.printStats?.placement === "wide" && <PrintStats stats={project.printStats} t={t} />}
 
       <div className="print-evidence-band">
         <h3 className="print-subtitle">{t(project.evidenceTitle || portfolio.ui.evidenceLinks)}</h3>
@@ -208,7 +210,7 @@ function ProjectPage({ project, index, t, pageCount }) {
 function PrintStats({ stats, t }) {
   const unit = typeof stats.unit === "string" ? stats.unit : "";
   return (
-    <div className={`print-stats print-stats-${stats.kind}`}>
+    <div className={`print-stats print-stats-${stats.kind}${stats.placement === "wide" ? " print-stats-wide" : ""}`}>
       <p className="print-stats-title">
         <strong>{t(stats.title)}</strong>
         {stats.kind === "bars" && (
@@ -289,24 +291,24 @@ function AdditionalProjectsPage({ t, view, pages }) {
           <article key={project.anchor} className={`print-archive${isWide ? " print-archive-wide" : ""}${shot ? " print-archive-with-shot" : ""}`}>
             <ArchiveKicker badge={badges[project.anchor]} subtitle={project.subtitle} t={t} />
             <h3>{t(project.title)}</h3>
-            <div>
+            <div className="print-archive-copy">
               {project.background && <p className="print-detail-copy">{t(project.background)}</p>}
               <p className="print-detail-copy"><strong>{t(portfolio.ui.projectRole)}: </strong>{t(project.role)}</p>
-              {(project.links || project.media) && (
-                <PrintLinks
-                  links={[
-                    ...(project.links || []),
-                    ...(project.media ? [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }] : []),
-                  ]}
-                  t={t}
-                />
-              )}
-              {project.tech.length > 0 && (
-                <div className="print-tags print-tech">
-                  {project.tech.map((tech) => <span key={t(tech)}>{t(tech)}</span>)}
-                </div>
-              )}
             </div>
+            {(project.links || project.media) && (
+              <PrintLinks
+                links={[
+                  ...(project.links || []),
+                  ...(project.media ? [{ href: `${PORTFOLIO_URL}${project.media.src.slice(1)}`, label: portfolio.projects.posterOpen }] : []),
+                ]}
+                t={t}
+              />
+            )}
+            {project.tech.length > 0 && (
+              <div className="print-tags print-tech">
+                {project.tech.map((tech) => <span key={t(tech)}>{t(tech)}</span>)}
+              </div>
+            )}
             {shot && (
               <figure className="print-shot print-archive-shot">
                 <img src={publicAsset(shot)} alt={t(project.printShotAlt)} />
@@ -353,7 +355,7 @@ function PracticePage({ t, view, pages }) {
 }
 
 /* The badge (team size, award, lab, upstream merge) rides in the subtitle row so
-   the shared subgrid rows stay subtitle, title, body. */
+   the shared subgrid rows stay subtitle, title, copy, links, tags. */
 function ArchiveKicker({ badge, subtitle, t }) {
   return (
     <p className="print-project-subtitle print-archive-kicker">
@@ -365,7 +367,7 @@ function ArchiveKicker({ badge, subtitle, t }) {
 
 function PrintLinks({ links, t }) {
   return (
-    <div className="print-evidence-links">
+    <div className={`print-evidence-links${links.length > 2 ? " is-three-up" : ""}`}>
       {links.map((link) => {
         const deep = isDeepLink(link);
         return (

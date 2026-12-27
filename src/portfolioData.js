@@ -475,7 +475,7 @@ export const portfolio = {
         ] },
         printStats: {
           kind: "ledger",
-          placement: "main",
+          placement: "wide",
           title: { ko: "출시와 검증 기록", en: "Release and verification record" },
           items: [
             { value: { ko: "2곳", en: "2 stores" }, label: { ko: "ONEstore·Google Play 출시", en: "ONEstore, Google Play" } },
