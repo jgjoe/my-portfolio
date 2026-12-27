@@ -9,6 +9,7 @@ export default function HeroSection({ t, view }) {
       </div>
       <div className="hero-copy">
         <h1>{t(portfolio.hero.title)}</h1>
+        <p className="hero-subtitle">{t(portfolio.hero.subtitle)}</p>
         <div className="hero-actions">
           <a href="#projects" className="button button-primary">{t(portfolio.ui.viewWork)}</a>
           <a href={portfolio.contact.github} target="_blank" rel="noreferrer" className="button button-secondary">

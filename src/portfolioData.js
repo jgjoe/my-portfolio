@@ -31,6 +31,10 @@ export const portfolio = {
       ai: { ko: "신입 개발자 · AI 응용 · AX", en: "Entry-level Developer · Applied AI · AX" },
     },
     title: { ko: "만든 것을 측정하고, 결과를 보고 고칩니다", en: "I build, measure, and refine based on results" },
+    subtitle: {
+      ko: "Oracle 주문 조회 개선, 2.4억 건 데이터 파이프라인, 양대 스토어 앱 출시와 AI 검색 검증을 진행했습니다.",
+      en: "Worked on Oracle query indexing, a 241M-row data pipeline, Android store releases, and evaluated AI search.",
+    },
     openSource: { ko: "오픈소스 수정 반영 사례", en: "Open-source fix merged" },
   },
   proof: {
