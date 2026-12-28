@@ -230,7 +230,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .project-details .detail-title { display: block; margin-top: .2rem; color: var(--ink); }
 .query-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: .7rem; }
 .query-comparison > div { padding: .65rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface-soft); }
-.query-comparison strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.query-comparison strong { color: var(--ink); }
 .query-comparison pre, .open-source-case pre {
   margin: .45em 0; color: var(--ink); font-size: .82em; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal;
 }
@@ -596,6 +596,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
   .print-document, .print-document * { box-shadow: none !important; text-shadow: none !important; }
+  /* Keep tabular-nums out of print: Pretendard's tabular digits reach the PDF as private-use characters, so text
+     extraction loses the numbers. Chromium also sets it on list markers by default. */
+  .print-document ::marker { font-variant-numeric: normal; }
 
   .print-page {
     display: flex; flex-direction: column;
@@ -701,7 +704,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   html[lang="ko"] .print-summary-page .print-credentials { margin-top: 7mm; gap: 5mm 5mm; }
   html[lang="ko"] .print-summary-page .print-credential li { font-size: 9.5pt; line-height: 1.45; }
   html[lang="ko"] .print-summary-page .print-identity { margin-top: 2mm; }
-  .print-proof-metric { margin: .8mm 0 0; color: var(--print-blue-strong); font-size: 11pt; font-weight: 800; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .print-proof-metric { margin: .8mm 0 0; color: var(--print-blue-strong); font-size: 11pt; font-weight: 800; line-height: 1.35; }
   /* Slim open-source summary at the foot of page 1; the full card is on the additional-projects page. */
   .print-oss-banner {
     margin-top: 6mm; padding: 3mm 3.8mm; border: 1px solid var(--print-line); border-radius: 2.5mm;
@@ -821,7 +824,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-stats-legend .is-after::before { background: var(--print-blue); }
   .print-bars { margin: 2mm 0 0; padding: 0; list-style: none; display: grid; gap: 2.4mm; }
   .print-bar-label { margin: 0 0 .9mm; display: flex; align-items: baseline; justify-content: space-between; gap: 2mm; color: var(--print-muted); font-size: 7.6pt; line-height: 1.3; }
-  .print-bar-label strong { flex: none; color: var(--print-ink); font-size: 8.2pt; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .print-bar-label strong { flex: none; color: var(--print-ink); font-size: 8.2pt; font-weight: 800; }
   .print-bar { display: block; min-width: .8mm; height: 2.1mm; border-radius: .5mm; }
   .print-bar.is-before { background: #c4cad3; }
   .print-bar.is-after { margin-top: .7mm; background: var(--print-blue); }
@@ -829,7 +832,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .print-ledger > div { display: flex; flex-direction: column; justify-content: space-between; padding: 1.6mm 2.2mm; border-radius: 1.6mm; background: var(--print-soft); }
   .print-ledger > div:first-child { background: #eff4ff; }
   .print-ledger dt { color: var(--print-muted); font-size: 7pt; line-height: 1.3; }
-  .print-ledger dd { margin: .3mm 0 0; color: var(--print-ink); font-size: 10pt; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .print-ledger dd { margin: .3mm 0 0; color: var(--print-ink); font-size: 10pt; font-weight: 800; line-height: 1.25; }
   .print-stats-wide { margin-top: 4mm; }
   .print-stats-wide .print-ledger { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .print-stats-verdict { margin: 2.2mm 0 0; padding-top: 1.8mm; border-top: 1px solid var(--print-line); display: flex; align-items: baseline; gap: 2mm; color: var(--print-muted); font-size: 7.6pt; line-height: 1.35; }
@@ -912,7 +915,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .pdg-head.is-blue { fill: var(--print-blue); }
   .pdg-name { fill: var(--print-ink); font-size: 12px; font-weight: 700; }
   .pdg-sub, .pdg-label { fill: var(--print-muted); font-size: 10.5px; }
-  .pdg-value { fill: var(--print-blue-strong); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pdg-value { fill: var(--print-blue-strong); font-size: 14px; font-weight: 800; }
   .pdg-mono { fill: var(--print-ink); font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 10px; }
   .pdg-note-box { fill: #ffffff; stroke: var(--print-line); stroke-width: 1; }
   .pdg-note { fill: var(--print-muted); font-size: 10.5px; }
@@ -928,7 +931,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     padding: 2mm 3mm; border-radius: 1.6mm; background: #eff4ff;
   }
   .print-kpi-label { margin: 0; color: var(--print-ink); font-size: 8.2pt; font-weight: 700; line-height: 1.3; }
-  .print-kpi-value { margin: 0; flex: none; display: flex; align-items: baseline; gap: 1.3mm; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .print-kpi-value { margin: 0; flex: none; display: flex; align-items: baseline; gap: 1.3mm; line-height: 1.1; }
   .print-kpi-value .is-before { color: var(--print-muted); font-size: 10.5pt; font-weight: 700; }
   .print-kpi-arrow { color: var(--print-muted); font-size: 9pt; }
   .print-kpi-value strong { color: var(--print-blue-strong); font-size: 18pt; font-weight: 800; letter-spacing: -.01em; }
