@@ -64,7 +64,7 @@ export const portfolio = {
       {
         target: "project-build-health",
         metric: { ko: "논리 읽기 6,285 → 14블록", en: "Logical reads 6,285 → 14" },
-        copy: { ko: "실행계획을 비교해 인덱스를 골랐고, 이어 쿼리를 고쳐 주문 1만 건 회원의 첫 페이지도 8,113 → 55블록으로 줄였습니다.", en: "I picked indexes by execution plan, then a query fix cut a 10,000-order user's first page from 8,113 to 55 blocks." },
+        copy: { ko: "실행계획을 비교해 인덱스를 골랐고, 후속 개선(V3)에서 주문 1만 건 회원의 첫 페이지는 8,113 → 55블록으로 줄었습니다.", en: "I picked indexes by execution plan. In the V3 follow-up, a 10,000-order user's first page fell from 8,113 to 55 blocks." },
         context: { ko: "로컬 Oracle · 생성 주문 60만 건", en: "Local Oracle · 600,000 generated orders" },
       },
       {
@@ -176,7 +176,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 그래서 후속 개선(V3)에서는 첫 페이지에 필요한 행만 읽고 멈추도록 ROWNUM 조건을 적용했습니다. 로컬 Oracle의 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌었고, 첫 페이지 논리 읽기는 8,113에서 55블록으로 줄었습니다.", en: "Even with the indexes in place, the first-page query for a user with 10,000 orders still scanned the full orders table. In a follow-up change (V3), I applied a ROWNUM limit so the query stops once it has the rows for the first page. On 600,000 generated orders in local Oracle, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 후속 개선(V3)에서 첫 페이지에 필요한 행만 읽고 멈추는 ROWNUM 조건을 적용한 결과, 로컬 Oracle의 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌었고, 첫 페이지 논리 읽기는 8,113에서 55블록으로 줄었습니다.", en: "Even with the indexes in place, the first-page query for a user with 10,000 orders still scanned the full orders table. In a follow-up change (V3), a ROWNUM limit stopped the query once it had the rows for the first page. On 600,000 generated orders in local Oracle, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -523,7 +523,7 @@ export const portfolio = {
         anchor: "project-ssodam", title: { ko: "쓰담", en: "SSeudam" },
         subtitle: { ko: "쓰레기 줍기를 유도하는 대화형 로봇", en: "Interactive robot that encourages litter pickup" },
         background: { ko: "11인 팀 프로젝트입니다. 공동 논문이 2024 대학생 논문경진대회 우수논문상을 받았습니다.", en: "This was an 11-person team project. Our joint paper won an Outstanding Paper Award at a 2024 student paper competition." },
-        role: { ko: "객체 탐지 모델 학습과 로봇, 태블릿 연동을 맡았습니다. 학습 자료가 부족해 공개 자료 TACO와 국내 생활폐기물 자료를 조합하자고 제안했고, 팀이 합의해 통합을 이어 갔습니다.", en: "I trained the object detection model and connected it to the robot and tablet. When training data ran short, I proposed combining the public TACO dataset with Korean household-waste data, and the team agreed and went on to integrate them." },
+        role: { ko: "객체 탐지 모델 학습과 로봇, 태블릿 연동을 맡았습니다. 학습 자료가 부족해 공개 자료 TACO와 국내 생활폐기물 자료를 조합하자고 제안했고, 팀이 합의해 인식 파트와 주행 파트의 통합을 이어 갔습니다.", en: "I trained the object detection model and connected it to the robot and tablet. When training data ran short, I proposed combining the public TACO dataset with Korean household-waste data, the team agreed, and we continued integrating object detection with the robot's navigation system." },
         tech: ["YOLOv8", "Android", "OpenCV"],
         media: { src: "/ssodam_poster.jpg", alt: { ko: "쓰담 프로젝트 포스터", en: "SSeudam project poster" } },
       },
