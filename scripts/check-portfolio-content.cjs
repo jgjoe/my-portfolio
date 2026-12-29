@@ -16,6 +16,13 @@ const load = (file) => import(`data:text/javascript;base64,${Buffer.from(read(fi
 const BANNED = ["리드 Gemini", "구현 Codex", "화면 Claude", "Lead: Gemini", "Build: Codex", "UI: Claude", "계획과 정책을 승인", "approved the plan and policy", "AI 에이전트가 비교한", "compared by an AI agent", "load-test-v3.md", "build-your-health/pull/8"];
 const DELEGATING = [/(요구사항|기준|규칙|구현안|범위)[을를]? ?정했/, /승인했/, /승인합니다/, /\bI set (the )?(requirements?|rules|scope|criteria)/i, /\bI approved?\b/i];
 
+// Korean clauses joined by a connective ending rarely need a comma. Contrast or a new subject
+// can justify one, so this only warns when the share of such sentences gets high.
+const CONNECTIVE_COMMA = /(?:[가-힣]+(?:고|며|므로|지만|는데|은데|면|니|자|서|해|돼|려|져|도록)|[가-힣]*(?:받아|찾아|만들어|읽어|넣어|바꿔|줄여|보여)|[한은] 결과),/g;
+const NOT_CONNECTIVE = /^(?:하지만|그렇지만|그러면|반면|그래서|따라서|그리고|그러므로),$|(?:순서|문서|에서|부서|용서|질서|도서|보고서|광고|공고|창고|사고|참고|경고|재고|화면|측면|장면|전면|도면|사용자|관리자|개발자|담당자|지원자|제작자|숫자|이해|피해|올해|고려|배려),$/;
+const MIN_SENTENCE_LENGTH = 12;
+const MAX_COMMA_RATIO = 0.2;
+
 const REQUIRED_TRACKS = ["default", "backend", "data", "ops", "ai"];
 const AI_CASE_COUNT = 3;
 const AI_CASE_FIELDS = ["target", "project", "title", "problem", "check", "decision"];
@@ -42,6 +49,22 @@ function checkLanguages(value, where) {
   Object.entries(value).forEach(([key, item]) => checkLanguages(item, `${where}.${key}`));
 }
 
+function koreanSentences(value) {
+  if (!value || typeof value !== "object") return [];
+  const own = typeof value.ko === "string" ? value.ko.split(/(?<=[.!?])\s+/) : [];
+  const sentences = own.map((text) => text.trim()).filter((text) => text.length >= MIN_SENTENCE_LENGTH && /[다요](?:\s*\([^)]*\))?[.!?]?$/.test(text));
+  return [...sentences, ...Object.values(value).flatMap(koreanSentences)];
+}
+
+function checkConnectiveCommas(value) {
+  const sentences = koreanSentences(value);
+  const hits = sentences.filter((text) => (text.match(CONNECTIVE_COMMA) || []).some((match) => !NOT_CONNECTIVE.test(match)));
+  const ratio = sentences.length ? hits.length / sentences.length : 0;
+  const summary = `국문 연결어미 뒤 쉼표 ${hits.length}/${sentences.length}문장 (${(ratio * 100).toFixed(1)}%)`;
+  if (ratio > MAX_COMMA_RATIO) warnings.push(`src/portfolioData.js ${summary}: ${MAX_COMMA_RATIO * 100}%를 넘습니다`);
+  return summary;
+}
+
 function checkFields(project, fields, group) {
   fields.forEach((field) => {
     const value = project[field];
@@ -57,6 +80,7 @@ const sameSet = (a, b) => a.length === b.length && new Set(a).size === a.length 
   const { featured, more } = portfolio.projects;
 
   checkLanguages(portfolio, "portfolio");
+  const commaSummary = checkConnectiveCommas(portfolio);
   featured.forEach((project) => checkFields(project, ["anchor", "title", "subtitle", "background", "role", "type", "period", "tech", "details", "evidenceNotes", "links", "media"], "대표"));
   more.forEach((project) => checkFields(project, ["anchor", "title", "subtitle", "background", "role", "tech"], "추가"));
 
@@ -102,6 +126,7 @@ const sameSet = (a, b) => a.length === b.length && new Set(a).size === a.length 
 
   warnings.forEach((text) => console.warn(`경고 ${text}`));
   errors.forEach((text) => console.error(`오류 ${text}`));
+  console.log(commaSummary);
   console.log(`포트폴리오 내용 검사: 대표 ${featured.length}, 추가 ${more.length}, 트랙 ${Object.keys(TRACKS).length} / 오류 ${errors.length}, 경고 ${warnings.length}`);
   if (errors.length) process.exit(1);
 })().catch((error) => { console.error(error); process.exit(1); });

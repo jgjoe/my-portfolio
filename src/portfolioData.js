@@ -32,7 +32,7 @@ export const portfolio = {
     },
     title: { ko: "만든 것을 측정하고, 결과를 보고 고칩니다", en: "I build, measure, and refine based on results" },
     subtitle: {
-      ko: "Oracle 주문 조회를 개선하고 2.41억 건 데이터 파이프라인을 만들었으며, 앱을 양대 스토어에 출시하고 AI 검색 방식을 비교했습니다.",
+      ko: "Oracle 주문 조회를 개선하고 2.41억 건 데이터 파이프라인을 만들었습니다. 앱을 양대 스토어에 출시하고 AI 검색 방식을 비교했습니다.",
       en: "I improved Oracle order queries, built a 241M-row data pipeline, released an Android app on two stores, and compared AI search methods.",
     },
     openSource: { ko: "오픈소스 수정 반영 사례", en: "Open-source fix merged" },
@@ -64,18 +64,18 @@ export const portfolio = {
       {
         target: "project-build-health",
         metric: { ko: "논리 읽기 6,285 → 14블록", en: "Logical reads 6,285 → 14" },
-        copy: { ko: "실행계획을 비교해 인덱스를 골랐고, 후속 개선(V3)에서 주문 1만 건 회원의 첫 페이지는 8,113 → 55블록으로 줄었습니다.", en: "I picked indexes by execution plan. In the V3 follow-up, a 10,000-order user's first page fell from 8,113 to 55 blocks." },
+        copy: { ko: "실행계획을 비교해 인덱스를 골랐습니다. 후속 개선(V3)에서 주문 1만 건 회원의 첫 페이지는 8,113 → 55블록으로 줄었습니다.", en: "I picked indexes by execution plan. In the V3 follow-up, a 10,000-order user's first page fell from 8,113 to 55 blocks." },
         context: { ko: "로컬 Oracle · 생성 주문 60만 건", en: "Local Oracle · 600,000 generated orders" },
       },
       {
         target: "project-seoul-bike",
         metric: { ko: "원본 241,350,472건 정합성", en: "241,350,472 source rows reconciled" },
-        copy: { ko: "78개월 원본이 정상 241,320,806건과 격리 29,666건의 합과 일치했고, 실패한 달만 재처리해도 기존 결과가 유지됐습니다.", en: "Over 78 months, 241,320,806 accepted + 29,666 quarantined rows matched the source. Rerunning only failed months left earlier results unchanged." },
+        copy: { ko: "78개월 원본이 정상 241,320,806건과 격리 29,666건의 합과 일치했습니다. 실패한 달만 재처리해도 기존 결과가 유지됐습니다.", en: "Over 78 months, 241,320,806 accepted + 29,666 quarantined rows matched the source. Rerunning only failed months left earlier results unchanged." },
       },
       {
         target: "project-today-fresh",
         metric: { ko: "ONEstore·Google Play 양대 스토어 출시", en: "Released on ONEstore and Google Play" },
-        copy: { ko: "막혔던 사용자 2명이 고친 흐름을 다시 시도해 8/8 완료했고, v2 단위 테스트는 107/107 통과했습니다.", en: "The two blocked users completed 8/8 retries of the fixed flows, and v2 passed 107/107 unit tests." },
+        copy: { ko: "막혔던 사용자 2명이 고친 흐름을 다시 시도해 8/8 완료했습니다. v2 단위 테스트는 107/107 통과했습니다.", en: "The two blocked users completed 8/8 retries of the fixed flows, and v2 passed 107/107 unit tests." },
       },
       {
         target: "project-benefit-compass",
@@ -86,7 +86,7 @@ export const portfolio = {
     openSourceBanner: {
       title: { ko: "오픈소스 업스트림 병합", en: "Merged upstream in open source" },
       lines: [
-        { ko: "pydantic/logfire #2260: 자체 호스팅 서버 주소가 설정돼 있으면 CLI 인증이 그 주소를 쓰도록 한 줄을 고치고 회귀 테스트를 작성했으며, 2026년 10월 업스트림에 병합됐습니다.", en: "pydantic/logfire #2260: I wrote a one-line fix and regression tests so that CLI authentication uses a configured self-hosted server URL. It was merged upstream in October 2026." },
+        { ko: "pydantic/logfire #2260: 자체 호스팅 서버 주소가 설정돼 있으면 CLI 인증이 그 주소를 쓰도록 한 줄을 고치고 회귀 테스트를 작성했습니다. 2026년 10월 업스트림에 병합됐습니다.", en: "pydantic/logfire #2260: I wrote a one-line fix and regression tests so that CLI authentication uses a configured self-hosted server URL. It was merged upstream in October 2026." },
         { ko: "#2426 → #2989: urllib3 요청 계측을 구현했고, 관리자가 원본 저장소 브랜치에 다시 만들어 #2989로 병합했습니다.", en: "#2426 → #2989: I implemented urllib3 request instrumentation; a maintainer recreated it on an upstream branch and merged it as #2989." },
       ],
     },
@@ -102,7 +102,7 @@ export const portfolio = {
   },
   aiPractice: {
     title: { ko: "AI를 개발에 쓰는 방식", en: "How I use AI in development" },
-    intro: { ko: "AI로 만든 결과도 같은 질문과 테스트로 확인하고, 맞지 않으면 방식을 바꿨습니다.", en: "I checked AI output with the same questions and tests, and changed the approach when it fell short." },
+    intro: { ko: "AI로 만든 결과도 같은 질문과 테스트로 확인하고 맞지 않으면 방식을 바꿨습니다.", en: "I checked AI output with the same questions and tests, and changed the approach when it fell short." },
     labels: { problem: { ko: "문제", en: "Problem" }, check: { ko: "검증", en: "Check" }, decision: { ko: "판단", en: "Decision" } },
     projectLink: { ko: "프로젝트 보기", en: "See the project" },
     cases: [
@@ -111,8 +111,8 @@ export const portfolio = {
         project: { ko: "혜택나침반", en: "BenefitCompass" },
         title: { ko: "재순위 모델은 빼고 키워드 보정을 채택", en: "Dropped the reranker, kept keyword boosting" },
         problem: { ko: "정책 13,589개를 검색할 때 정답 정책이 상위 10개 안에 더 자주 나오게 해야 했습니다.", en: "Searches across 13,589 policies needed to place the right policy in the top 10 more often." },
-        check: { ko: "온통청년 60문항과 정부24 21문항을 고정하고, 두 방식을 같은 조건에서 비교했습니다.", en: "I compared both methods under the same conditions on a fixed set of 60 Youth Policy and 21 Gov24 questions." },
-        decision: { ko: "재순위 모델은 온통청년 지표를 떨어뜨려 제외하고, 두 출처 모두 개선된 키워드 보정만 반영했습니다.", en: "The reranker lowered Youth Policy recall, so I left it out and shipped only the keyword boost that improved both sources." },
+        check: { ko: "온통청년 60문항과 정부24 21문항을 고정하고 두 방식을 같은 조건에서 비교했습니다.", en: "I compared both methods under the same conditions on a fixed set of 60 Youth Policy and 21 Gov24 questions." },
+        decision: { ko: "재순위 모델은 온통청년 지표를 떨어뜨려 제외하고 두 출처 모두 개선된 키워드 보정만 반영했습니다.", en: "The reranker lowered Youth Policy recall, so I left it out and shipped only the keyword boost that improved both sources." },
       },
       {
         target: "project-movie-diary",
@@ -127,8 +127,8 @@ export const portfolio = {
         project: "TraceVerity",
         title: { ko: "AI의 조회 권한을 제한하고 근거를 채점", en: "Limited AI access and scored its evidence" },
         problem: { ko: "AI가 업무 로그를 조회하더라도 SQL을 실행하거나 데이터를 바꿀 수 없어야 했습니다.", en: "The AI had to query business logs without being able to run SQL or change data." },
-        check: { ko: "읽기 전용 도구 5개만 열고, 고정 질문 12개를 3회씩 반복해 답의 수치와 근거를 채점했습니다.", en: "I exposed only five read-only tools and scored the figures and evidence in answers to a fixed set of 12 questions, three runs each." },
-        decision: { ko: "틀린 답을 보고 도구 안내를 고쳤고, 정답 수가 직접 연결 24→35/36, MCP 24→36/36으로 올랐습니다.", en: "I revised the tool guidance based on wrong answers; correct answers rose from 24 to 35/36 (direct) and 24 to 36/36 (MCP)." },
+        check: { ko: "읽기 전용 도구 5개만 열고 고정 질문 12개를 3회씩 반복해 답의 수치와 근거를 채점했습니다.", en: "I exposed only five read-only tools and scored the figures and evidence in answers to a fixed set of 12 questions, three runs each." },
+        decision: { ko: "틀린 답을 보고 도구 안내를 고친 뒤 정답 수가 직접 연결 24→35/36, MCP 24→36/36으로 올랐습니다.", en: "I revised the tool guidance based on wrong answers; correct answers rose from 24 to 35/36 (direct) and 24 to 36/36 (MCP)." },
       },
     ],
   },
@@ -138,7 +138,7 @@ export const portfolio = {
       {
         "anchor": "project-build-health",
         "architectureInDetails": false,
-        role: { ko: "JSP와 MySQL로 만든 주문 흐름을 Spring Boot, MyBatis, Oracle로 재구축하고, 조회 3종의 실행계획을 비교해 인덱스를 골랐습니다. 주문 상세 조회에서 DB가 읽은 블록 수(논리 읽기)는 6,285에서 14로 줄었습니다(로컬 Oracle, 생성 주문 60만 건 기준).", en: "I rebuilt the JSP/MySQL order flow on Spring Boot, MyBatis, and Oracle, and chose indexes by comparing execution plans for three queries. Logical reads (DB blocks read) for an order-detail query fell from 6,285 to 14 (local Oracle, 600,000 generated orders)." },
+        role: { ko: "JSP와 MySQL로 만든 주문 흐름을 Spring Boot, MyBatis, Oracle로 재구축하고 조회 3종의 실행계획을 비교해 인덱스를 골랐습니다. 주문 상세 조회에서 DB가 읽은 블록 수(논리 읽기)는 6,285에서 14로 줄었습니다(로컬 Oracle, 생성 주문 60만 건 기준).", en: "I rebuilt the JSP/MySQL order flow on Spring Boot, MyBatis, and Oracle, and chose indexes by comparing execution plans for three queries. Logical reads (DB blocks read) for an order-detail query fell from 6,285 to 14 (local Oracle, 600,000 generated orders)." },
         "title": "Build Your Health",
         "subtitle": {
           "ko": "웹 주문 시스템 재구축과 SQL 인덱스 검증",
@@ -176,7 +176,7 @@ export const portfolio = {
           {
             label: "projectRecovery",
             title: { ko: "주문 내역 첫 페이지 SQL 전후", en: "Order history: first-page SQL before and after" },
-            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 후속 개선(V3)에서 첫 페이지에 필요한 행만 읽고 멈추는 ROWNUM 조건을 적용한 결과, 로컬 Oracle의 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌었고, 첫 페이지 논리 읽기는 8,113에서 55블록으로 줄었습니다.", en: "Even with the indexes in place, the first-page query for a user with 10,000 orders still scanned the full orders table. In a follow-up change (V3), a ROWNUM limit stopped the query once it had the rows for the first page. On 600,000 generated orders in local Oracle, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks." },
+            copy: { ko: "인덱스를 추가한 뒤에도 주문이 1만 건인 회원의 첫 페이지 조회는 주문 테이블 전체를 읽었습니다. 후속 개선(V3)에서 첫 페이지에 필요한 행만 읽고 멈추는 ROWNUM 조건을 적용하자 로컬 Oracle의 생성 주문 60만 건에서 실행계획이 인덱스 범위 스캔으로 바뀌었습니다. 첫 페이지 논리 읽기는 8,113에서 55블록으로 줄었습니다.", en: "Even with the indexes in place, the first-page query for a user with 10,000 orders still scanned the full orders table. In a follow-up change (V3), a ROWNUM limit stopped the query once it had the rows for the first page. On 600,000 generated orders in local Oracle, the plan switched to an index range scan and logical reads fell from 8,113 to 55 blocks." },
             comparison: [
               {
                 label: { ko: "변경 전: 논리 읽기 8,113블록", en: "Before: 8,113 logical reads" },
@@ -204,7 +204,7 @@ export const portfolio = {
               { href: "https://github.com/jgjoe/build-your-health/blob/ebfe1e3/remake/perf/results/v3-orders-final-r1/equivalence.txt", label: { ko: "동일 결과 확인", en: "Result equivalence" } },
             ],
           },
-          { label: "projectLearning", copy: { ko: "인덱스를 고를 때는 비교 기준부터 정하고, 실제 실행계획과 읽기 수를 함께 봐야 합니다.", en: "Choosing an index starts with setting comparison criteria, then looking at actual execution plans and block reads together." } },
+          { label: "projectLearning", copy: { ko: "인덱스를 고를 때는 비교 기준부터 정하고 실제 실행계획과 읽기 수를 함께 봐야 합니다.", en: "Choosing an index starts with setting comparison criteria, then looking at actual execution plans and block reads together." } },
         ],
         "evidenceNotes": [
           {
@@ -352,14 +352,14 @@ export const portfolio = {
       },
       {
         anchor: "project-seoul-bike", title: { ko: "서울 공공자전거 데이터 파이프라인", en: "Seoul Public Bike Data Pipeline" }, type: [{ ko: "개인", en: "Personal" }, { ko: "데이터 품질 / 파이프라인", en: "Data quality / pipeline" }], period: { ko: "2026.09~2026.10", en: "Sep 2026 - Oct 2026" },
-        role: { ko: "공개 대여 기록 78개월을 로컬에서 처리하는 파이프라인을 만들었습니다. 바뀐 원본 파일을 추적하고, 품질 검사에서 걸린 기록은 따로 격리합니다. 검사를 통과한 기록과 제외한 기록을 합치면 원본 건수와 같았고, 실패한 달만 다시 돌려도 이미 처리된 달의 결과는 그대로였습니다.", en: "I built a pipeline that processes 78 months of public rental records locally. It tracks changed source files and quarantines records that fail quality checks. Accepted plus excluded records added up to the source count, and rerunning only the failed months left the already-processed months unchanged." },
+        role: { ko: "공개 대여 기록 78개월을 로컬에서 처리하는 파이프라인을 만들었습니다. 바뀐 원본 파일을 추적하고 품질 검사에서 걸린 기록은 따로 격리합니다. 검사를 통과한 기록과 제외한 기록을 합치면 원본 건수와 같았습니다. 실패한 달만 다시 돌려도 이미 처리된 달의 결과는 그대로였습니다.", en: "I built a pipeline that processes 78 months of public rental records locally. It tracks changed source files and quarantines records that fail quality checks. Accepted plus excluded records added up to the source count, and rerunning only the failed months left the already-processed months unchanged." },
         subtitle: { ko: "대여 기록 정제와 월별 재처리 파이프라인", en: "Rental data cleaning and monthly reprocessing pipeline" },
-        background: { ko: "이미 공개된 대여 파일도 수정되므로, 어떤 원본에서 결과가 나왔는지 추적하고 바뀐 달만 다시 처리해야 했습니다.", en: "Published rental files can change, so I needed to track which source produced each result and reprocess only the months that changed." },
+        background: { ko: "이미 공개된 대여 파일도 수정되므로 어떤 원본에서 결과가 나왔는지 추적하고 바뀐 달만 다시 처리해야 했습니다.", en: "Published rental files can change, so I needed to track which source produced each result and reprocess only the months that changed." },
         tech: ["Python", "DuckDB", "Parquet", "SQL", "Apache Airflow", "Google Cloud Storage", "BigQuery"],
         details: [
           { label: "projectProcess", steps: [
             { ko: "파일 버전과 SHA-256을 기록해 압축 파일이 바뀌어도 실제 내용이 달라진 달만 골랐습니다.", en: "File versions and SHA-256 hashes let me pick only the months whose contents had changed, even when the archive file itself was different." },
-            { ko: "같은 대여로 묶인 기록이 충돌하면 묶음 전체를 격리하고, 검사한 결과만 분석에 쓰도록 했습니다.", en: "When records grouped as the same rental conflicted, I quarantined the whole group and used only validated results for analysis." },
+            { ko: "같은 대여로 묶인 기록이 충돌하면 묶음 전체를 격리하고 검사한 결과만 분석에 쓰도록 했습니다.", en: "When records grouped as the same rental conflicted, I quarantined the whole group and used only validated results for analysis." },
           ] },
           { label: "projectRecovery", copy: { ko: "실제로 실패한 뒤 문제가 난 달만 다시 처리해도 기존 정상 결과가 유지되는 것을 확인했습니다. 대표 2개월은 Google Cloud Storage에 보관하고 BigQuery의 건수와 집계를 로컬 결과와 대조했습니다.", en: "After real failures, I confirmed that reprocessing only the affected months kept validated results intact. For two representative months, I stored outputs in Google Cloud Storage and matched BigQuery counts and aggregates against local results." } },
           { label: "projectLearning", copy: { ko: "복구 절차는 실제 실패 상황에서도 작동하는지 확인해야 한다는 점을 배웠습니다.", en: "I learned that a recovery procedure has to be tested against a real failure." } },
@@ -406,15 +406,15 @@ export const portfolio = {
         tech: ["Spring Boot", "FastAPI", "pgvector", "React", "E5", "Prometheus"],
         details: [
           { label: "projectProcess", steps: [
-            { ko: "공식 정책 13,589개를 한 검색 경로에 담고, 검색된 정책만 근거로 답하도록 만들었습니다.", en: "I put 13,589 official policies behind one search path and grounded answers only in the retrieved policies." },
+            { ko: "공식 정책 13,589개를 한 검색 경로에 담고 검색된 정책만 근거로 답하도록 만들었습니다.", en: "I put 13,589 official policies behind one search path and grounded answers only in the retrieved policies." },
             { ko: "공개 데모와 같은 검색 조건에서 출처별 고정 질문(온통청년 60문항, 정부24 21문항)으로 후보를 비교했습니다.", en: "Under the same search conditions as the public demo, I compared candidates on a fixed question set for each source (60 for Youth Policy, 21 for Gov24)." },
           ] },
-          { label: "projectRecovery", copy: { ko: "후보 문서를 다시 정렬하는 모델은 온통청년 지표를 떨어뜨렸습니다. 반면 단어가 일치하면 가점을 주는 보정은 두 출처의 결과를 모두 개선해, 검증한 검색 경로를 공개 데모에 단계적으로 반영했습니다.", en: "A reranker lowered Youth Policy results. A small boost for keyword matches improved both sources instead, so I rolled the tested search path out to the public demo in stages." } },
+          { label: "projectRecovery", copy: { ko: "후보 문서를 다시 정렬하는 모델은 온통청년 지표를 떨어뜨렸습니다. 반면 단어가 일치하면 가점을 주는 보정은 두 출처의 결과를 모두 개선했습니다. 그래서 검증한 검색 경로를 공개 데모에 단계적으로 반영했습니다.", en: "A reranker lowered Youth Policy results. A small boost for keyword matches improved both sources instead, so I rolled the tested search path out to the public demo in stages." } },
           { label: "projectLearning", copy: { ko: "새 검색 모델을 넣는 것보다 같은 조건에서 두 출처 모두에 도움이 된 변경을 고르는 일이 더 중요했습니다.", en: "Choosing a change that helped both sources under the same test conditions mattered more than adding a new search model." } },
         ],
         evidenceNotes: [
           { label: { ko: "지표 뜻", en: "Metric meaning" }, copy: { ko: "Recall@10은 각 질문의 정답 정책이 상위 10개 검색 결과 안에 포함된 비율입니다.", en: "Recall@10 is the share of queries whose labeled correct policy appears within the top 10 search results." } },
-          { label: { ko: "비교 조건", en: "Comparison" }, copy: { ko: "문서 기반 평가셋의 온통청년 60문항과 정부24 21문항을 고정하고, 공개 데모와 같은 검색 조건에서 키워드 보정 전후와 재순위 모델 후보를 비교했습니다.", en: "Using fixed document-based sets of 60 Youth Policy queries and 21 Gov24 queries, I compared keyword boosting and reranker candidates under the same retrieval conditions as the public demo." } },
+          { label: { ko: "비교 조건", en: "Comparison" }, copy: { ko: "문서 기반 평가셋의 온통청년 60문항과 정부24 21문항을 고정하고 공개 데모와 같은 검색 조건에서 키워드 보정 전후와 재순위 모델 후보를 비교했습니다.", en: "Using fixed document-based sets of 60 Youth Policy queries and 21 Gov24 queries, I compared keyword boosting and reranker candidates under the same retrieval conditions as the public demo." } },
         ],
         architecture: {
           variant: "decision",
@@ -454,22 +454,22 @@ export const portfolio = {
       },
       {
         anchor: "project-today-fresh", title: { ko: "오늘도 신선", en: "Fridge D-Day" }, type: [{ ko: "학부 과제 후 개인", en: "Personal, started as coursework" }, { ko: "Android 공개 출시", en: "Android release" }], period: { ko: "2025.09~2026.10", en: "Sep 2025 - Oct 2026" },
-        role: { ko: "유통기한 관리 앱을 만들어 ONEstore와 Google Play에 출시했습니다. 날짜 인식 결과가 정답과 맞지 않은 버전은 배포를 보류하고 저장 전 확인 단계를 더했으며, 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I built a food-expiry app and released it on ONEstore and Google Play. When one build's date results did not match the labels, I held it back and added a confirm-before-save step. Testing 8 tasks with four users showed which flows blocked them (manual entry, restoring consumed items), and I fixed those." },
+        role: { ko: "유통기한 관리 앱을 만들어 ONEstore와 Google Play에 출시했습니다. 날짜 인식 결과가 정답과 맞지 않은 버전은 배포를 보류하고 저장 전 확인 단계를 더했습니다. 사용자 4명에게 8개 과업을 시험해 막힌 흐름(직접 입력, 소비 완료 복구)을 고쳤습니다.", en: "I built a food-expiry app and released it on ONEstore and Google Play. When one build's date results did not match the labels, I held it back and added a confirm-before-save step. Testing 8 tasks with four users showed which flows blocked them (manual entry, restoring consumed items), and I fixed those." },
         subtitle: { ko: "식품 유통기한 관리 Android 앱", en: "Food expiry tracking Android app" },
-        background: { ko: "유통기한을 일일이 입력하는 부담을 줄이고, 사진과 식품 기록은 기기 안에 두려고 시작했습니다.", en: "I started the app to make expiry dates easier to enter while keeping photos and food records on the device." },
+        background: { ko: "유통기한을 일일이 입력하는 부담을 줄이고 사진과 식품 기록은 기기 안에 두려고 시작했습니다.", en: "I started the app to make expiry dates easier to enter while keeping photos and food records on the device." },
         tech: ["Kotlin", "Jetpack Compose", "Room", "WorkManager", "ML Kit OCR", "MVVM"],
         details: [
           { label: "projectProcess", steps: [
-            { ko: "사진에서 날짜 후보를 읽고, 식품 기록은 기기에 저장하도록 만들었습니다.", en: "I built on-device recognition that reads candidate dates from photos, and kept food records in local storage." },
-            { ko: "Galaxy A32 실기기에서 백업과 복원, 위젯을 확인했습니다. 막혔던 두 사용자에게 고친 네 흐름을 다시 해 보게 했고, 8번 모두 끝까지 완료했습니다.", en: "I checked backup, restore, and the widget on a physical Galaxy A32. The two users who had been blocked retried the four corrected flows and completed all 8 attempts." },
+            { ko: "사진에서 날짜 후보를 읽고 식품 기록은 기기에 저장하도록 만들었습니다.", en: "I built on-device recognition that reads candidate dates from photos, and kept food records in local storage." },
+            { ko: "Galaxy A32 실기기에서 백업과 복원, 위젯을 확인했습니다. 막혔던 두 사용자에게 고친 네 흐름을 다시 해 보게 한 결과 8번 모두 끝까지 완료했습니다.", en: "I checked backup, restore, and the widget on a physical Galaxy A32. The two users who had been blocked retried the four corrected flows and completed all 8 attempts." },
           ] },
-          { label: "projectRecovery", copy: { ko: "고정 라벨 55장 중 15장에서 날짜가 정답과 일치하지 않아 v1.1 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했고, 이어 Google Play에 정식 출시했습니다.", en: "On a fixed set of 55 food labels, 15 gave dates that did not match the ground truth, so I held the v1.1 release. After adding a confirm-before-save step and verifying it with tests, I re-released on ONEstore and then launched on Google Play." } },
+          { label: "projectRecovery", copy: { ko: "고정 라벨 55장 중 15장에서 날짜가 정답과 일치하지 않아 v1.1 배포를 보류했습니다. 저장 전 날짜를 확인하는 단계를 넣어 테스트로 검증한 뒤 ONEstore에 재출시했고 이어 Google Play에 정식 출시했습니다.", en: "On a fixed set of 55 food labels, 15 gave dates that did not match the ground truth, so I held the v1.1 release. After adding a confirm-before-save step and verifying it with tests, I re-released on ONEstore and then launched on Google Play." } },
           { label: "projectLearning", copy: { ko: "실제 사용에서 드러난 불편을 고치고 같은 흐름을 다시 확인하는 일까지가 제품 개발이라고 생각하게 됐습니다.", en: "Product development also includes fixing the issues that real use reveals and checking those same workflows again." } },
         ],
         evidenceNotes: [
           { label: { ko: "OCR 확인", en: "OCR check" }, copy: { ko: "서로 다른 한국 식품 라벨 55장으로 OCR 변경 전후를 비교해 인식 결과가 떨어지지 않았는지 확인했습니다.", en: "I compared OCR results before and after the change on the same 55 distinct Korean food labels to check for regressions." } },
           { label: { ko: "수정 확인", en: "Fix check" }, copy: { ko: "처음에는 4명이 8개 과업씩 모두 32번 수행했습니다. 이때 결함을 겪은 2명이 수정한 흐름 4개를 다시 시도해 8번 모두 완료했습니다.", en: "Four users each ran 8 tasks, for 32 initial observations. The 2 users who hit defects then retried the 4 corrected flows and completed all 8 attempts." } },
-          { label: { ko: "v2.0.0 출시 후보 검증", en: "v2.0.0 release-candidate checks" }, copy: { ko: "JVM 단위 테스트 107/107과 Galaxy A32 실기기 계측(OCR 외) 65/65를 통과했고, lint 오류는 0건이었습니다.", en: "The release candidate passed 107/107 JVM unit tests and 65/65 on-device instrumentation tests on a Galaxy A32 (excluding OCR), with 0 lint errors." } },
+          { label: { ko: "v2.0.0 출시 후보 검증", en: "v2.0.0 release-candidate checks" }, copy: { ko: "JVM 단위 테스트 107/107과 Galaxy A32 실기기 계측(OCR 외) 65/65를 통과했고 lint 오류는 0건이었습니다.", en: "The release candidate passed 107/107 JVM unit tests and 65/65 on-device instrumentation tests on a Galaxy A32 (excluding OCR), with 0 lint errors." } },
         ],
         links: [{ href: "https://m.onestore.co.kr/v2/ko-kr/app/0001003331", label: { ko: "ONEstore에서 보기", en: "View on ONEstore" } }, { href: "https://play.google.com/store/apps/details?id=app.fridgedday", label: { ko: "Google Play에서 보기", en: "View on Google Play" } }, { href: "https://www.mangomarket.ai.kr/service/fridgedday", label: { ko: "검은망고에서 보기", en: "View on Black Mango" } }, { href: "https://github.com/jgjoe/fridge-d-day", label: "GitHub" }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/QA_RELEASE_RECORD.md", doc: true, label: { ko: "QA와 릴리스 기록", en: "QA & release record" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/docs/qa/OCR_BENCHMARK.md", doc: true, label: { ko: "OCR 벤치마크", en: "OCR benchmark" } }, { href: "https://github.com/jgjoe/fridge-d-day/blob/main/.github/workflows/android-ci.yml", doc: true, label: { ko: "CI 설정", en: "CI workflow" } }],
         media: { type: "gallery", inlineCount: 2, label: { ko: "오늘도 신선 대표 화면", en: "Fridge D-Day highlights" }, images: [
@@ -487,7 +487,7 @@ export const portfolio = {
             { value: "107/107", label: { ko: "JVM 단위 테스트", en: "JVM unit tests" } },
             { value: "65/65", label: { ko: "A32 실기기 계측(OCR 외)", en: "A32 device tests (excl. OCR)" } },
           ],
-          note: { ko: "단위·실기기 계측은 v2.0.0 출시 후보 기준이며, 실기기 계측에는 OCR 검사가 포함되지 않습니다.", en: "Unit and on-device results are for the v2.0.0 release candidate; the on-device suite excludes OCR." },
+          note: { ko: "단위 테스트와 실기기 계측은 v2.0.0 출시 후보 기준이며 실기기 계측에는 OCR 검사가 포함되지 않습니다.", en: "Unit and on-device results are for the v2.0.0 release candidate; the on-device suite excludes OCR." },
         },
       },
     ],
@@ -498,7 +498,7 @@ export const portfolio = {
         anchor: "project-kubernetes", title: { ko: "로컬 Kubernetes 배포 실패·롤백 실습", en: "Local Kubernetes Rollout Failure & Rollback Lab" },
         subtitle: { ko: "내 PC의 kind 클러스터에서 실패한 배포를 되돌린 기록", en: "Rolling back a failed rollout on a kind cluster on my PC" },
         background: { ko: "같은 이미지에 태그와 설정만 바꿔 가며 배포 동작을 시험했습니다.", en: "I used one image and changed only its tags and config to exercise rollout behavior." },
-        role: { ko: "일부러 잘못 지정한 검사 경로로 배포를 실패시키고, 상태와 이벤트, 로그에서 원인(HTTP 404)을 찾아 직전 정상 배포로 되돌린 뒤 HTTP 응답을 확인했습니다.", en: "I made a rollout fail with a deliberately wrong probe path, found the cause (HTTP 404) in status, events, and logs, rolled back to the last healthy deployment, and checked the HTTP response." },
+        role: { ko: "일부러 잘못 지정한 검사 경로로 배포를 실패시키고 상태와 이벤트, 로그에서 원인(HTTP 404)을 찾았습니다. 이어 직전 정상 배포로 되돌린 뒤 HTTP 응답을 확인했습니다.", en: "I made a rollout fail with a deliberately wrong probe path, found the cause (HTTP 404) in status, events, and logs, rolled back to the last healthy deployment, and checked the HTTP response." },
         tech: ["Kubernetes", { ko: "kind (로컬 실습)", en: "kind (local lab)" }, "Docker", "Spring Boot"],
         links: [{ href: "https://github.com/jgjoe/kubernetes-ops-lab", label: "GitHub" }, { href: "https://github.com/jgjoe/kubernetes-ops-lab/blob/main/docs/runbook.md", label: { ko: "실습 기록", en: "Lab record" } }],
       },
@@ -514,7 +514,7 @@ export const portfolio = {
         anchor: "project-gildong", title: { ko: "길동이", en: "GildongE" },
         subtitle: { ko: "AI 차량 어시스턴트의 차량 데이터 API", en: "Vehicle data APIs for an AI assistant" },
         background: { ko: "6인 팀 프로젝트(2025.03~2025.06)로, 심화 캡스톤디자인 경진대회에서 은상을 받았습니다.", en: "This six-person team project (Mar 2025 - Jun 2025) won silver in the Advanced Capstone Design Competition." },
-        role: { ko: "차량 데이터 5개 도메인의 REST API와 MongoDB 모델을 만들었고, 요청과 응답, 오류 형식을 OpenAPI 3.0 문서로 고정해 팀과 공유했습니다. 앱 알림용 SSE는 팀 프로젝트와 별도로 만든 개인 확장입니다.", en: "I built the REST APIs and MongoDB models for five vehicle data domains and standardized the request, response, and error formats in an OpenAPI 3.0 document shared with the team. The SSE for app alerts is an individual extension, separate from the team project." },
+        role: { ko: "차량 데이터 5개 도메인의 REST API와 MongoDB 모델을 만들었습니다. 요청과 응답, 오류 형식은 OpenAPI 3.0 문서로 고정해 팀과 공유했습니다. 앱 알림용 SSE는 팀 프로젝트와 별도로 만든 개인 확장입니다.", en: "I built the REST APIs and MongoDB models for five vehicle data domains and standardized the request, response, and error formats in an OpenAPI 3.0 document shared with the team. The SSE for app alerts is an individual extension, separate from the team project." },
         tech: ["Java 17", "Spring Boot", "MongoDB", "OpenAPI"],
         links: [{ href: "https://github.com/jgjoe/gildonge-backend", label: { ko: "GitHub (백엔드)", en: "GitHub (backend)" } }, { href: "https://github.com/jgjoe/gildonge-alert", label: { ko: "GitHub (개인 확장)", en: "GitHub (individual extension)" } }],
         media: { src: "/gildongE_poster.jpg", alt: { ko: "길동이 프로젝트 포스터", en: "GildongE project poster" } },
@@ -531,7 +531,7 @@ export const portfolio = {
         anchor: "project-movie-diary", title: { ko: "오늘극장", en: "DiaryFilm" },
         subtitle: { ko: "일기를 읽고 오늘 볼 영화를 고르는 웹 서비스", en: "A web app that picks films from a diary entry" },
         background: { ko: "개인 프로젝트입니다. 감정 한 단어로 추천하던 2025년 버전을 2026년 12월 무광고 웹으로 다시 만들었습니다. 일기 본문에서 상황과 취향을 읽어 영화 최대 3편과 한국 OTT를 추천합니다. 1인 제작자와 소규모 팀의 서비스를 다루는 마켓 검은망고에서 먼저 입점 안내를 받아, 개편판이 정식 공개됐습니다.", en: "In December 2026 I rebuilt this personal project, which picked films from a single mood word in 2025, as an ad-free web app. It reads a diary entry and suggests up to three films with their Korean streaming availability. Black Mango, a marketplace for services by solo makers and small teams, reached out with a listing invitation, and the rebuilt version is published there." },
-        role: { ko: "일반 일기는 AI가 고른 작품을 TMDB와 한국 관람 등급으로 대조해 보여 줍니다. 피할 장면이 있거나 아이와 함께 볼 때는 검수한 180편을 먼저 거른 뒤 그 안에서 AI가 추천하게 만들었습니다. 무료 한도를 넘거나 오프라인이면 브라우저 엔진으로 이어지며, 테스트 159건과 교차 검증 176건으로 확인했습니다.", en: "For ordinary entries, the app checks AI picks against TMDB and Korean ratings before showing them. When there are scenes to avoid or a child is watching, it first filters 180 reviewed films and the AI picks from those. Past the free quota or offline, a browser engine takes over. I verified it with 159 tests and 176 cross-checks." },
+        role: { ko: "일반 일기는 AI가 고른 작품을 TMDB와 한국 관람 등급으로 대조해 보여 줍니다. 피할 장면이 있거나 아이와 함께 볼 때는 검수한 180편을 먼저 거른 뒤 그 안에서 AI가 추천하게 만들었습니다. 무료 한도를 넘거나 오프라인이면 브라우저 엔진으로 이어지며 테스트 159건과 교차 검증 176건으로 확인했습니다.", en: "For ordinary entries, the app checks AI picks against TMDB and Korean ratings before showing them. When there are scenes to avoid or a child is watching, it first filters 180 reviewed films and the AI picks from those. Past the free quota or offline, a browser engine takes over. I verified it with 159 tests and 176 cross-checks." },
         tech: ["React", "Cloudflare Pages Functions", "Workers AI", "TMDB"],
         printShot: "/today-theater-print.jpg",
         printShotAlt: { ko: "예시 일기를 적어 둔 오늘극장 첫 화면과 오늘의 상영작 고르기 버튼", en: "DiaryFilm home screen with a sample diary entry and the button that picks today's films" },
