@@ -54,7 +54,7 @@ export const portfolio = {
     ],
   },
   printSummary: {
-    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Docker", "Kotlin", "Android (Jetpack Compose)"],
+    skills: ["Java", "Spring Boot", "Oracle", "SQL", "Python", "DuckDB", "Apache Airflow", "BigQuery", "RAG · pgvector", { ko: "Kubernetes (로컬 kind 실습)", en: "Kubernetes (local kind lab)" }, "Linux (Ubuntu VM)", "Docker", "Kotlin", "Android (Jetpack Compose)"],
     identity: { ko: "만든 것을 측정하고, 실행계획과 건수 대조, 사용자 관찰에서 나온 결과로 고칩니다.", en: "I build, measure, and refine based on execution plans, record counts, and user observation." },
     quickRefs: {
       openSource: { ko: "오픈소스 logfire #2260·#2989", en: "Open source: logfire #2260 · #2989" },
@@ -506,8 +506,8 @@ export const portfolio = {
         anchor: "project-traceverity", title: "TraceVerity",
         subtitle: { ko: "공개 업무 로그의 처리 시간과 재작업을 보는 분석 도구", en: "Analytics for processing times and rework in public business logs" },
         background: { ko: "공개 예제 데이터(BPIC12, Help Desk)로 진행한 개인 프로젝트입니다.", en: "This personal project uses public example datasets (BPIC12, Help Desk)." },
-        role: { ko: "업무 로그의 처리 시간과 재작업을 한곳에서 계산해 웹과 AI가 같은 결과를 쓰게 했고 공개 로그 2종의 지표는 독립 계산과 모두 일치했습니다. 이어 독립 Ubuntu 24.04 가상머신에 방화벽과 Nginx, systemd, Bash 자동화를 구성하고 장애 4종의 복구와 API 응답 일치를 검증했습니다.", en: "I unified processing-time and rework calculations so web and AI views share the same results, matching independent calculations on two public logs. I then deployed it on an isolated Ubuntu 24.04 VM with firewall rules, Nginx, systemd, and Bash automation, verifying recovery across four fault scenarios with matching API responses." },
-        tech: ["Python", "DuckDB", "FastAPI", "MCP", "Linux (Ubuntu VM)", "Nginx"],
+        role: { ko: "업무 로그의 처리 시간과 재작업을 한곳에서 계산해 웹과 AI가 같은 결과를 쓰게 했고 공개 로그 2종의 지표는 독립 계산과 모두 일치했습니다. 이어 독립 Ubuntu 24.04 가상머신에 방화벽과 Nginx, systemd, Bash 자동화를 구성하고 장애 4종의 복구와 API 응답 일치를 검증했습니다.", en: "I unified processing-time and rework calculations for web and AI views, matching independent checks on two public logs. I also deployed it on an isolated Ubuntu 24.04 VM with UFW, Nginx, systemd, and Bash automation, verifying recovery across four fault drills." },
+        tech: ["Python", "DuckDB", "FastAPI", "MCP", "Ubuntu Linux", "Nginx"],
         links: [{ href: "https://github.com/jgjoe/traceverity", label: "GitHub" }, { href: "https://github.com/jgjoe/traceverity/blob/ecb7504/docs/V2-VERIFICATION.md", label: { ko: "검증 요약", en: "Verification summary" } }, { href: "https://github.com/jgjoe/traceverity/blob/main/docs/V3-LINUX-OPS.md", label: { ko: "Linux 운영과 복구", en: "Linux ops & recovery" } }],
       },
       {
