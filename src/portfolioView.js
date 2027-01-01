@@ -20,22 +20,22 @@ export const TRACKS = {
   },
   backend: {
     featured: [BYH, BIKE, BENEFIT, FRESH],
-    more: [GILDONG, TRACE, MOVIE, KUBERNETES, SSODAM],
-    proof: [BYH, GILDONG, BIKE, BENEFIT],
+    more: [GILDONG, TRACE, KUBERNETES, SSODAM, MOVIE],
+    proof: [BYH, GILDONG, BIKE, TRACE],
   },
   data: {
     featured: [BIKE, BYH, BENEFIT, FRESH],
-    more: [TRACE, GILDONG, MOVIE, SSODAM, KUBERNETES],
+    more: [TRACE, GILDONG, SSODAM, KUBERNETES, MOVIE],
     proof: [BIKE, BYH, TRACE, BENEFIT],
   },
   ops: {
     featured: [BYH, BIKE, BENEFIT, FRESH],
-    more: [KUBERNETES, TRACE, GILDONG, MOVIE, SSODAM],
-    proof: [BYH, KUBERNETES, BIKE, BENEFIT],
+    more: [TRACE, KUBERNETES, GILDONG, SSODAM, MOVIE],
+    proof: [BYH, TRACE, KUBERNETES, BIKE],
   },
   ai: {
     featured: [BENEFIT, BYH, BIKE, FRESH],
-    more: [MOVIE, TRACE, SSODAM, GILDONG, KUBERNETES],
+    more: [TRACE, SSODAM, GILDONG, KUBERNETES, MOVIE],
     proof: [BENEFIT, MOVIE, TRACE, BYH],
   },
 };
